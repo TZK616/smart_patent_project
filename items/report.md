@@ -314,8 +314,12 @@ Feature Category: Firebase Integration <br>
 
 This shall include an agreed procedure for situations including (but not limited to):
 - A member is sick in the final week of the project.
+   - Please do a proper handover, update everyone on the current progress, and have others take care of the remaining work.
 - A member didn't complete the assigned task which should've been completed before the checkpoint, and the checkpoint is approaching.
+   - Establish an internal checkpoint on April 19th, prior to the official one, to review everyone's progress. If anyone is unable to complete their tasks, we can reassign their work as needed.
 - A member is unreachable (didn't respond messages in your agreed communication channels and emails in two days).
+   - Our group doesn’t have this kind of problem because we know each other’s addresses. If we can’t reach someone by any means, we’ll call the police. If someone is intentionally ignoring messages, we’ll consider adjusting their contribution in the report.
 - The team have different understandings toward the requirement of the assignment.
+   - Have a meeting in advance to discuss and summarize the common ground. For the differences, we can vote as a team. All our discussions are for the team’s best interest, and based on that, we aim to maintain a good working relationship. Nothing should be taken personally.
 
 
