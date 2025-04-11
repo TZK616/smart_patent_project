@@ -13,6 +13,7 @@ Stand up Procedure:
 
 ## Agenda Items
 | Number   |                                                                  Item   |
+|:---------|--------------------------------:|
 | [01]     |[Overall review of the project]                                          |
 | [02]     |[Braining storming & discussion: what are we going to build together?]   |
 | [03]     |[Set up a schedule of development activities]                            |
