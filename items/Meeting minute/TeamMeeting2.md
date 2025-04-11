@@ -50,8 +50,8 @@ Stand up Procedure:
     - [Transaction-Approval] (hard): If the approver does not approve within 60 days, the request will be automatically rejected.
     - [Interact-Noti] (medium)：A notification will be sent to the approver when they have more than 5 pending cases awaiting approval. Urgent notifications will be triggered under the following conditions:(1)The approver has at least one case that has not been approved for over 30 days;(2)A case submitted by a client has been approved.
 - The UI is shown as below.
-![Meeting2-UI1.png](media%2F_examples%2FMeeting2-UI1.png)
-![Meeting2-UI2.png](media%2F_examples%2FMeeting2-UI2.png)
+![Meeting2-UI1.png](../media/Screenshots/Meeting2-UI1.png)
+![Meeting2-UI2.png](../media/Screenshots/Meeting2-UI2.png)
 
 ### Matters to be confirmed
 - The final UML diagram.
