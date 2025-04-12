@@ -22,3 +22,27 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 }
+
+
+//Test purpose MainActivity starts here
+//package com.example.smartpatentapplication;
+//
+//import android.content.Intent;
+//import android.os.Bundle;
+//
+//import androidx.activity.EdgeToEdge;
+//import androidx.appcompat.app.AppCompatActivity;
+//
+//public class MainActivity extends AppCompatActivity {
+//
+//    @Override
+//    protected void onCreate(Bundle savedInstanceState) {
+//        super.onCreate(savedInstanceState);
+//        EdgeToEdge.enable(this);
+//        Intent intent = new Intent(this, PatentActivity.class);
+//        intent.putExtra("EXTRA_MODE", PatentFormMode.EDITABLE_VIEW.name());
+//        startActivity(intent);
+//        finish();
+//    }
+//}
+//Test purpose MainActivity ends here
