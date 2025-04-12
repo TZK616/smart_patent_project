@@ -17,11 +17,14 @@
             android:exported="false"
             android:label="@string/title_activity_applicate_profile"
             android:theme="@style/Theme.SmartPatentApplication" />
+<!--        <activity-->
+<!--            android:name=".ApplicationProfile"-->
+<!--            android:exported="false" />-->
+<!--        <activity-->
+<!--            android:name=".MainActivity2"-->
+<!--            android:exported="false" />-->
         <activity
-            android:name=".ApplicationProfile"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity2"
+            android:name=".PatentActivity"
             android:exported="false" />
         <activity
             android:name=".MainActivity"
