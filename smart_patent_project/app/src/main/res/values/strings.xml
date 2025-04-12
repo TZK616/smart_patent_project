@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">SmartPatentApplication</string>
+    <string name="title_activity_applicate_profile">ApplicateProfile</string>
 </resources>
