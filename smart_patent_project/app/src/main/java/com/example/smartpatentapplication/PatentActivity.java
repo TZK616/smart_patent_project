@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.Toast;
+import android.widget.ImageView;
 
 import com.google.android.material.button.MaterialButton;
 
@@ -137,6 +138,15 @@ public class PatentActivity extends AppCompatActivity {
 
                 break;
         }
+
+        ImageView homeBtn = findViewById(R.id.btn_home);
+        homeBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(PatentActivity.this, MainActivity.class);
+            // 可选：清除回退栈，防止按返回键再回到这个页面
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
 
 //        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
 //            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
