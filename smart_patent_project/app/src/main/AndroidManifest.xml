@@ -13,6 +13,17 @@
         android:theme="@style/Theme.SmartPatentApplication"
         tools:targetApi="31">
         <activity
+            android:name=".ApplicantProfile"
+            android:exported="false"
+            android:label="@string/title_activity_applicate_profile"
+            android:theme="@style/Theme.SmartPatentApplication" />
+        <activity
+            android:name=".ApplicationProfile"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity2"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
