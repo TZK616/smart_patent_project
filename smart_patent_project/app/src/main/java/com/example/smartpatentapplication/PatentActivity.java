@@ -173,3 +173,4 @@ public class PatentActivity extends AppCompatActivity {
         finish();
     }
 }
+
