@@ -55,11 +55,11 @@ Stand up Procedure:
     - [FB-Auth] (Easy) – Assignee: Jingwen Zhang
     - [FB-Persist] (Easy) – Assignee: Wenyu Dai
 
-- Chosen colour theme:
-![Meeting3-Colour-Theme.png](../media/Screenshots/Meeting3-Colour-Theme.png)
-
 - Finalized UML diagram:
 ![Meeting3-UML.png](../media/Screenshots/Meeting3-UML.png)
+
+- Chosen colour theme:
+![Meeting3-Colour-Theme.png](../media/Screenshots/Meeting3-Colour-Theme.png)
 
 
 ### Matters to be confirmed
