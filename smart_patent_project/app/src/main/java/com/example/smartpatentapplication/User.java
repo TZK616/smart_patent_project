@@ -1,14 +1,6 @@
 package com.example.smartpatentapplication;
 
 import android.graphics.Bitmap;
-
-
-/***
- * This class stores a user's data and information
- * @author Tilun Meng
- * @version 1.0
- * @since 12 Apr
- */
 public class User {
     String username;
     UserRole role;

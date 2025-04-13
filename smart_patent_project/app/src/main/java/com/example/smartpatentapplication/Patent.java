@@ -1,6 +1,5 @@
 package com.example.smartpatentapplication;
 
-import java.text.SimpleDateFormat;
 import java.util.Date;
 
 /**
@@ -170,12 +169,6 @@ public class Patent {
 
     public PatentStatus getStatus() {
         return status;
-    }
-
-    public long subDateInLong(){
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        String formatted = sdf.format(this.getSubmitDate());
-        return Long.parseLong(formatted);
     }
 
 }
