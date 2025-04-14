@@ -5,11 +5,12 @@ import java.util.Arrays;
 import java.util.List;
 public class QueryTokenizer {
     public String sanitize(String query) {
-        return null;
+        return query.replaceAll("[^a-zA-Z0-9\\s]", "").toLowerCase();
     }
 
     // 将查询语句拆分为 token（词语）列表
     public List<String> tokenize(String query) {
-        return null;
+        String sanitized = sanitize(query);
+        return Arrays.asList(sanitized.trim().split("\\s+"));
     }
 }
