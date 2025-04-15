@@ -54,6 +54,10 @@ public class AVLTree {
     }
 
     public AVLNode insert(AVLNode node, Patent p) {
+        if (p == null || p.getSubmitDate() == null) {
+            throw new IllegalArgumentException("Patent must not be null and must have a submitDate.");
+        }
+
         if (node == null){
             return new AVLNode(p);
         }
@@ -98,7 +102,11 @@ public class AVLTree {
     private void inOrderHelper(AVLNode node, List<Patent> list) {
         if (node != null) {
             inOrderHelper(node.left, list);
-            list.add(node.p);
+            if (node.p != null) {
+                list.add(node.p);
+            } else {
+                System.out.println(" Warning: AVLNode.p is null at key = " + node.key);
+            }
             inOrderHelper(node.right, list);
         }
     }

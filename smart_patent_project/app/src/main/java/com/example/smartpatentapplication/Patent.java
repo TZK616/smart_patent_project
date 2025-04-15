@@ -30,12 +30,31 @@ public class Patent {
     // The current status of the patent
     private PatentStatus status;
 
+    // id
+    private long applicateNumber ;
+
     /**
      * Constructor to create a new Patent with a title and applicant.
      */
     public Patent(String title, User applicant) {
         this.title = title;
         this.applicant = applicant;
+    }
+
+    /**
+     *  create new patent when read the json or firebase / now its just fit json and not final version
+     */
+    public Patent(String title ,User applicant, long applicateNumber, Date submitDate ,Date checkDate ,PatentStatus status) {
+        this.title = title ;
+        this.applicant = applicant ;
+        this.applicateNumber = applicateNumber ;
+        this.submitDate = submitDate ;
+        this.status = status ;
+        if(status == PatentStatus.APPROVED){
+            this.approveDate = checkDate ;
+        } else if (status == PatentStatus.WITHDRAWN) {
+            this.withdrawDate = checkDate ;
+        }
     }
 
     /**
@@ -176,6 +195,12 @@ public class Patent {
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
         String formatted = sdf.format(this.getSubmitDate());
         return Long.parseLong(formatted);
+    }
+    /**
+     *  just for Junit Test , do not use in android
+     */
+    public void setSubmitDate(Date submitDate) {
+        this.submitDate = submitDate;
     }
 
 }
