@@ -2,6 +2,7 @@ package com.example.smartpatentapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
@@ -22,23 +23,30 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        LinearLayout layout = findViewById(R.id.layout_patent_search);
+        Log.d("MainActivity", "Starting...");
 
-        layout.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, PatentSearchService.class);
-            startActivity(intent);
-        });
-
+        // ✅ 初始化倒排索引（带文件大小检查）
         if (globalIndexTree == null) {
             File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
 
-            if (localIndex.exists()) {
+            if (localIndex.exists() && localIndex.length() > 10) {
+                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
                 globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
             } else {
+                Log.d("MainActivity", "Loading index from assets");
                 globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
                 InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
+                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
             }
         }
+
+        // ✅ 点击跳转到专利搜索界面
+        LinearLayout layout = findViewById(R.id.layout_patent_search);
+        layout.setOnClickListener(v -> {
+            Log.d("MainActivity", "Launching PatentSearchService...");
+            Intent intent = new Intent(MainActivity.this, PatentSearchService.class);
+            startActivity(intent);
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

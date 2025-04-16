@@ -172,9 +172,23 @@ public class Patent {
         return status;
     }
 
-    public long subDateInLong(){
+//    public long subDateInLong(){
+//        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+//        String formatted = sdf.format(this.getSubmitDate());
+//        return Long.parseLong(formatted);
+//    }
+
+    public long subDateInLong() { // 检查空指针！！！！！！！！！！！！！！！！！
+        Date date = this.getApproveDate(); // 优先使用批准时间
+        if (date == null) {
+            date = this.getSubmitDate(); // 回退到提交时间
+        }
+        if (date == null) {
+            return 0L; // 如果都没有，返回 0 表示空
+        }
+
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        String formatted = sdf.format(this.getSubmitDate());
+        String formatted = sdf.format(date);
         return Long.parseLong(formatted);
     }
 
