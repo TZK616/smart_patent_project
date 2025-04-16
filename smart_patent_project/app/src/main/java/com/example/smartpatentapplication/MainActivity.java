@@ -1,6 +1,8 @@
 package com.example.smartpatentapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -8,13 +10,36 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.File;
+
 public class MainActivity extends AppCompatActivity {
+
+    public static InvertedIndexAVLTree globalIndexTree;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        LinearLayout layout = findViewById(R.id.layout_patent_search);
+
+        layout.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, PatentSearchService.class);
+            startActivity(intent);
+        });
+
+        if (globalIndexTree == null) {
+            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
+
+            if (localIndex.exists()) {
+                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
+            } else {
+                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
+                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
+            }
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

@@ -1,9 +1,16 @@
 package com.example.smartpatentapplication;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 class InvertedIndexAVLTree {
+
+    private boolean autoSaveEnabled = false;
+
+
     class Node {
         String keyword;
         Set<String> patentIDs; // or List<Patent>
@@ -21,6 +28,17 @@ class InvertedIndexAVLTree {
 
     public void insert(String keyword, String patentID) {
         root = insert(root, keyword, patentID);
+    }
+
+    public void exportToMap(Map<String, List<String>> outputMap) {
+        exportRecursive(root, outputMap);
+    }
+
+    private void exportRecursive(Node node, Map<String, List<String>> map) {
+        if (node == null) return;
+        exportRecursive(node.left, map);
+        map.put(node.keyword, new ArrayList<>(node.patentIDs));
+        exportRecursive(node.right, map);
     }
 
     private Node insert(Node node, String keyword, String patentID) {
@@ -42,6 +60,19 @@ class InvertedIndexAVLTree {
 
         return balance(node);
     }
+
+    public void setAutoSaveEnabled(boolean enabled) {
+        this.autoSaveEnabled = enabled;
+    }
+
+    //这个是外部调用的接口函数
+    public void insert(String keyword, String patentID, String filePath) {
+        root = insert(root, keyword, patentID);
+        if (autoSaveEnabled && filePath != null && !filePath.isEmpty()) {
+            InvertedIndexSaver.saveToFile(this, filePath);
+        }
+    }
+
 
     public Set<String> search(String keyword) {
         Node node = searchNode(root, keyword);

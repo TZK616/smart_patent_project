@@ -1,6 +1,8 @@
 package com.example.smartpatentapplication;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 public class SearchFilter {
     private List<Integer> activeYears = new ArrayList<>();
@@ -14,5 +16,18 @@ public class SearchFilter {
 
     public List<Integer> getYears() {
         return new ArrayList<>(activeYears); // 避免外部修改原始列表
+    }
+
+    public boolean matches(Patent patent) {
+        if (activeYears.isEmpty()) return true;
+
+        Date approveDate = patent.getApproveDate();
+        if (approveDate == null) return false;
+
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(approveDate);
+        int year = cal.get(Calendar.YEAR);
+
+        return activeYears.contains(year);
     }
 }
