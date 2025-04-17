@@ -16,6 +16,8 @@ import org.junit.runner.RunWith;
 import java.util.List;
 import androidx.test.core.app.ApplicationProvider;
 
+import static org.junit.Assert.*;
+
 
 
 @RunWith(AndroidJUnit4.class)
@@ -23,33 +25,35 @@ public class UserDAOTest {
 
     private Context context;
     private UserDAO userDAO;
+    private final String TEST_USERNAME = "meng1@patent.edu";
 
     @Before
     public void setup() {
         context = ApplicationProvider.getApplicationContext();
-        userDAO = new UserDAO(context);
+        userDAO = new UserDAO(context, TEST_USERNAME);
     }
 
     @Test
-    public void testLoadUsersFromJson() {
-        User u = userDAO.getUserByUsername("meng1@patent.edu");
-        assertNotNull(u);
+    public void testLoadSpecificUserFromJson() {
+        User u = userDAO.getUser();
+        assertNotNull("User should not null", u);
         assertEquals(UserRole.APPLICANT, u.getRole());
-        assertEquals("meng1@patent.edu", u.getUsername());
-        assertNotNull(u.getProfilePic());
+        assertEquals(TEST_USERNAME, u.getUsername());
+        assertNotNull("Can't get User profile picture", u.getProfilePic());
     }
-
 
     @Test
     public void testUpdateTree() {
-        User u = userDAO.getUserByUsername("meng1@patent.edu");
+        User u = userDAO.getUser();
         AVLTree tree = userDAO.updateTree(context, u);
         List<Patent> patents = tree.inOrder(tree.root);
-        assertNotNull(patents);
-        assertTrue(patents.size() > 0);
-        assertEquals(tree.root.p.getTitle(), "smart patent app");
 
+        assertNotNull("Patent should not null", patents);
+        assertFalse("Patent should not empty", patents.isEmpty());
+        assertEquals("smart patent app", tree.root.p.getTitle());
     }
-
-
 }
+
+
+
+

@@ -3,6 +3,7 @@ package com.example.smartpatentapplication;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.util.JsonReader;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -10,6 +11,7 @@ import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -17,10 +19,10 @@ import java.util.*;
 
 public class UserDAO {
 
-    private List<User> users;
+    private User user;
 
-    public UserDAO(Context context) {
-        users = loadUsersFromJson(context);
+    public UserDAO(Context context,String username) {
+        user = loadUsersFromJson(context,username);
     }
 
     /**
@@ -28,34 +30,63 @@ public class UserDAO {
      * @param context
      * @return all the users store in json
      */
-    private List<User> loadUsersFromJson(Context context) {
-        List<User> userList = new ArrayList<>();
+    public User loadUsersFromJson(Context context, String targetUsername) {
         try {
             InputStream is = context.getAssets().open("user_data.json");
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            String jsonStr = new String(buffer, StandardCharsets.UTF_8);
-            JSONArray jsonArray = new JSONArray(jsonStr);
-            for (int i = 0; i < jsonArray.length(); i++) {
-                JSONObject obj = jsonArray.getJSONObject(i);
+            JsonReader reader = new JsonReader(new InputStreamReader(is, StandardCharsets.UTF_8));
 
-                User user = new User();
-                user.setUsername(obj.getString("username"));
-                user.setPassword(obj.getString("password"));
-                user.setRole(UserRole.valueOf(obj.getString("role").toUpperCase()));
-                user.setAddress(obj.getString("address"));
-                Bitmap bitmap = loadBitmapFromDrawable(context, obj.getString("avatar"));
-                user.setProfilePic(bitmap);
+            reader.beginArray(); // 开始解析数组
+            while (reader.hasNext()) {
+                // 每次读取一个对象
+                reader.beginObject();
+                String username = null, password = null, role = null, address = null, avatarName = null;
 
-                userList.add(user);
+                while (reader.hasNext()) {
+                    String name = reader.nextName();
+                    switch (name) {
+                        case "username":
+                            username = reader.nextString();
+                            break;
+                        case "password":
+                            password = reader.nextString();
+                            break;
+                        case "role":
+                            role = reader.nextString();
+                            break;
+                        case "address":
+                            address = reader.nextString();
+                            break;
+                        case "avatar":
+                            avatarName = reader.nextString();
+                            break;
+                        default:
+                            reader.skipValue();
+                            break;
+                    }
+                }
+                reader.endObject();
+
+                if (username != null && username.equals(targetUsername)) {
+                    // 创建 User 对象并返回
+                    User user = new User();
+                    user.setUsername(username);
+                    user.setPassword(password);
+                    user.setRole(UserRole.valueOf(role.toUpperCase()));
+                    user.setAddress(address);
+                    Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
+                    user.setProfilePic(bitmap);
+
+                    reader.close(); // 找到后关闭流
+                    return user;
+                }
             }
+            reader.endArray();
+            reader.close();
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        return userList;
+        return null;
     }
 
     /**
@@ -79,14 +110,6 @@ public class UserDAO {
         }
     }
 
-    public User getUserByUsername(String username){
-        for (User u : users) {
-            if (u.getUsername().equals(username)) {
-                return u ;
-            }
-        }
-        return null ;
-    }
 
     public AVLTree updateTree(Context context,User u) {
         // update the patents of the user
@@ -156,12 +179,9 @@ public class UserDAO {
     /**
      *  just for test  -----------------------------------
      */
-    public List<User> getUsers() {
-        return users;
+    public User getUser() {
+        return user;
     }
-
-
-
 
 }
 
