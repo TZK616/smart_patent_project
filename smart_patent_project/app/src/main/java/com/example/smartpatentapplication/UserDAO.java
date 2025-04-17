@@ -35,9 +35,9 @@ public class UserDAO {
             InputStream is = context.getAssets().open("user_data.json");
             JsonReader reader = new JsonReader(new InputStreamReader(is, StandardCharsets.UTF_8));
 
-            reader.beginArray(); // 开始解析数组
+            reader.beginArray(); 
             while (reader.hasNext()) {
-                // 每次读取一个对象
+              
                 reader.beginObject();
                 String username = null, password = null, role = null, address = null, avatarName = null;
 
@@ -67,7 +67,7 @@ public class UserDAO {
                 reader.endObject();
 
                 if (username != null && username.equals(targetUsername)) {
-                    // 创建 User 对象并返回
+                    
                     User user = new User();
                     user.setUsername(username);
                     user.setPassword(password);
@@ -76,7 +76,7 @@ public class UserDAO {
                     Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
                     user.setProfilePic(bitmap);
 
-                    reader.close(); // 找到后关闭流
+                    reader.close(); 
                     return user;
                 }
             }
