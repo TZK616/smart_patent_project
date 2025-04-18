@@ -19,11 +19,11 @@ public class PatentTest {
      */
     @Before
     public void setUp() {
-        Hannah = new User();
+        Hannah = new User("Hannah",UserRole.APPLICANT);
         Hannah.setUsername("Hannah");
         Hannah.setRole(UserRole.APPLICANT);
 
-        Rafayel = new User();
+        Rafayel = new User("Rafayel",UserRole.APPROVER);
         Rafayel.setUsername("Rafayel");
         Rafayel.setRole(UserRole.APPROVER);
 
