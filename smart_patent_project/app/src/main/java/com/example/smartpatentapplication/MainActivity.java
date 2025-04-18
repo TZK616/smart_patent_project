@@ -1,11 +1,14 @@
 package com.example.smartpatentapplication;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -14,6 +17,10 @@ import androidx.core.view.WindowInsetsCompat;
 import java.io.File;
 
 public class MainActivity extends AppCompatActivity {
+    private static final int LOGIN_REQUEST_CODE = 1001;
+    private Button iconBeforeLogin;
+    private ImageView iconAfterLogin;
+
 
     public static InvertedIndexAVLTree globalIndexTree;
 
@@ -22,6 +29,13 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        iconBeforeLogin=findViewById(R.id.btn_login);
+        iconAfterLogin=findViewById(R.id.profileImage);
+
+        iconBeforeLogin.setVisibility(View.VISIBLE);
+        iconAfterLogin.setVisibility(View.GONE);
+
 
         Log.d("MainActivity", "Starting...");
 
@@ -53,6 +67,24 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button login=findViewById(R.id.btn_login);
+        login.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent=new Intent(MainActivity.this, LogInActivity.class);
+                startActivityForResult(intent, LOGIN_REQUEST_CODE);
+            }
+        });
+    }
+
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data){
+        Log.d("DEBUG", "onActivityResult triggered");
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode==LOGIN_REQUEST_CODE && resultCode==RESULT_OK){
+            iconBeforeLogin.setVisibility(View.GONE);
+            iconAfterLogin.setVisibility(View.VISIBLE);
+        }
     }
 }
 
