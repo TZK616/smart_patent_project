@@ -1,10 +1,14 @@
 package com.example.smartpatentapplication;
 
+import android.content.Context;
+
 public class UserSession {
     UserState userState;
     User user;
+    Context context;
 
-    public UserSession(){
+    public UserSession(Context context){
+        this.context=context;
         UserState defaultState=new GuestState(this);
         setState(defaultState);
     }
