@@ -25,13 +25,13 @@ public class PatentSearch {
 
 //    public PatentSearch(FirebaseService firebase) {
 //        this.firebase = firebase;
-//        this.knownKeywords = new ArrayList<>(); // 或者从 Firebase 加载关键词
+//        this.knownKeywords = new ArrayList<>();
 //    }
 
     public List<Patent> search(ParsedQuery query, SearchFilter filter, String sort) {
         Map<String, Integer> patentFrequency = new HashMap<>();
 
-        // 1. 收集关键词匹配的 patentID 并统计出现频率
+        // Collect the patentids that match the keywords and calculate the occurrence frequency
         for (String kw : query.getKeyword()) {
             Set<String> ids = indexTree.search(kw);
             for (String id : ids) {
@@ -39,7 +39,7 @@ public class PatentSearch {
             }
         }
 
-        // 2. 构造最大堆按频率排序（默认按相关性）
+        // Construct the maximum heap and sort by frequency (default by relevance)
         PriorityQueue<Map.Entry<String, Integer>> pq = new PriorityQueue<>(
                 (a, b) -> b.getValue() - a.getValue()
         );
@@ -48,7 +48,7 @@ public class PatentSearch {
         List<Patent> results = new ArrayList<>();
         Calendar cal = Calendar.getInstance();
 
-        // 3. 遍历已排序的 patentIDs，筛选有效项
+        // Traverse the sorted patentIDs and filter out the valid items
         while (!pq.isEmpty()) {
             String patentId = pq.poll().getKey();
             Patent patent = getPatentById(patentId);
@@ -69,7 +69,7 @@ public class PatentSearch {
 
         // 4. sort by choosen way
         if ("bytime".equalsIgnoreCase(sort)) {
-            results.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // time des
+            results.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // time dsc
         }
 
         return results;
@@ -80,12 +80,12 @@ public class PatentSearch {
     }
 
     public List<String> suggestCorrections(String query) {
-        // 返回拼写建议
+        // Return spelling suggestions
         return new ArrayList<>();
     }
 
     public List<String> findSimilarTokens(String input) {
-        // 返回相似词
+        // Return similar words
         return new ArrayList<>();
     }
 }
