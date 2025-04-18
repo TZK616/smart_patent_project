@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 
 public class GuestState extends UserState{
-
     public GuestState(UserSession userSession) {
         super(userSession);
     }
@@ -21,6 +20,7 @@ public class GuestState extends UserState{
         UserDAO loader=new UserDAO(userSession.context,username);
         User user=loader.getUser();
         if(user!=null && password.equals(user.getPassword())){
+            userSession.user=user;
             if (user.getRole() == UserRole.APPLICANT) {
                 UserState nextState = new ApplicationState(user, userSession);
                 userSession.setState(nextState);

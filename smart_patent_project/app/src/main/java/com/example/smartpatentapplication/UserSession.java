@@ -6,11 +6,20 @@ public class UserSession {
     UserState userState;
     User user;
     Context context;
+    private static UserSession instance;
+    Patent patent;
 
     public UserSession(Context context){
         this.context=context;
         UserState defaultState=new GuestState(this);
         setState(defaultState);
+    }
+
+    public static UserSession getInstance(Context context){
+        if (instance==null){
+            instance = new UserSession(context);
+        }
+        return instance;
     }
 
     public void setState(UserState state){
@@ -22,12 +31,9 @@ public class UserSession {
     public boolean login(String username,String password){
        UserState newState=UserStateFactory.createUserState(user,this);
        setState(newState);
-       boolean loginOk = newState.login(username,password);
-       if (loginOk) {
-            this.user = user;
-       }
-       return loginOk;
+       return newState.login(username,password);
     }
+
     public boolean request(Patent patent){
         return userState.request(patent);
     }
@@ -49,5 +55,11 @@ public class UserSession {
         return logoutOK;
     }
 
+    public void setPatent(Patent patent) {
+        this.patent = patent;
+    }
 
+    public Patent getPatent() {
+        return patent;
+    }
 }
