@@ -6,18 +6,22 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    private static final int LOGIN_REQUEST_CODE = 1001;
     private Button iconBeforeLogin;
     private ImageView iconAfterLogin;
+    private ActivityResultLauncher<Intent> loginLauncher;
 
 
     @Override
@@ -38,24 +42,45 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
+        loginLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK) {
+                        iconBeforeLogin.setVisibility(View.GONE);
+                        iconAfterLogin.setVisibility(View.VISIBLE);
+                    }
+                }
+        );
         Button login=findViewById(R.id.btn_login);
         login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent=new Intent(MainActivity.this, LogInActivity.class);
-                startActivityForResult(intent, LOGIN_REQUEST_CODE);
+                loginLauncher.launch(intent);
+            }
+        });
+
+        CardView register=findViewById(R.id.card_register);
+        register.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                UserSession userSession=UserSession.getInstance(MainActivity.this);
+                UserState userState=userSession.userState;
+                if (userState instanceof GuestState){
+                    Toast.makeText(MainActivity.this, "Please log in!", Toast.LENGTH_SHORT).show();
+                    Intent intent=new Intent(MainActivity.this, LogInActivity.class);
+                    loginLauncher.launch(intent);
+                }
+                else if (userState instanceof ApplicationState){
+                    //will be done by hannah
+                }
+                else{
+                    Toast.makeText(MainActivity.this, "You cannot register patent!", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
 
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data){
-        Log.d("DEBUG", "onActivityResult triggered");
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode==LOGIN_REQUEST_CODE && resultCode==RESULT_OK){
-            iconBeforeLogin.setVisibility(View.GONE);
-            iconAfterLogin.setVisibility(View.VISIBLE);
-        }
-    }
 }
 
 //Test purpose coding for combined xml patent views starts here

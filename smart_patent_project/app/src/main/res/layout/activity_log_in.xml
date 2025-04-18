@@ -15,7 +15,7 @@
         android:layout_marginEnd="80dp"
         android:ems="10"
         android:inputType="text|textEmailAddress"
-        android:text="user name"
+        android:hint="username"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -28,7 +28,7 @@
         android:layout_marginEnd="80dp"
         android:ems="10"
         android:inputType="text"
-        android:text="password"
+        android:hint="password"
         android:textSize="20sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/userName" />
@@ -59,10 +59,10 @@
 
     <ImageView
         android:id="@+id/home"
-        android:layout_width="76dp"
-        android:layout_height="76dp"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginStart="12dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/home" />
