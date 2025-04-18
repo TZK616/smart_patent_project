@@ -1,13 +1,13 @@
 package com.example.smartpatentapplication;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Toast;
-
+import android.widget.LinearLayout;
+import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -18,11 +18,15 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.File;
+
 public class MainActivity extends AppCompatActivity {
     private Button iconBeforeLogin;
     private ImageView iconAfterLogin;
     private ActivityResultLauncher<Intent> loginLauncher;
 
+
+    public static InvertedIndexAVLTree globalIndexTree;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +39,32 @@ public class MainActivity extends AppCompatActivity {
 
         iconBeforeLogin.setVisibility(View.VISIBLE);
         iconAfterLogin.setVisibility(View.GONE);
+
+
+        Log.d("MainActivity", "Starting...");
+
+        // Initialize the inverted index (with file size check)
+        if (globalIndexTree == null) {
+            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
+
+            if (localIndex.exists() && localIndex.length() > 10) {
+                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
+                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
+            } else {
+                Log.d("MainActivity", "Loading index from assets");
+                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
+                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
+                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
+            }
+        }
+
+        // Click to jump to the patent search interface
+        LinearLayout layout = findViewById(R.id.layout_patent_search);
+        layout.setOnClickListener(v -> {
+            Log.d("MainActivity", "Launching PatentSearchService...");
+            Intent intent = new Intent(MainActivity.this, PatentSearchService.class);
+            startActivity(intent);
+        });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());

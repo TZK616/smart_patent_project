@@ -191,9 +191,23 @@ public class Patent {
         return status;
     }
 
-    public long subDateInLong(){
+//    public long subDateInLong(){
+//        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
+//        String formatted = sdf.format(this.getSubmitDate());
+//        return Long.parseLong(formatted);
+//    }
+
+    public long subDateInLong() { // Check the null pointer ！！！！！！！！！！！！！！！！！
+        Date date = this.getApproveDate(); // Give priority to using the approved time
+        if (date == null) {
+            date = this.getSubmitDate(); // Roll back to the submission time
+        }
+        if (date == null) {
+            return 0L; // If none of them exist, a return of 0 indicates that it is empty
+        }
+
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        String formatted = sdf.format(this.getSubmitDate());
+        String formatted = sdf.format(date);
         return Long.parseLong(formatted);
     }
     /**
