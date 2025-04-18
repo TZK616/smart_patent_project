@@ -11,7 +11,7 @@ public class QueryParser {
             "the", "a", "an", "of", "in", "on", "at", "by", "for", "and", "or", "but", "to", "with", "from"
     ));
     public ParsedQuery parse(List<String> tokens) {
-        // 示例逻辑（你可根据需要替换为实际的解析逻辑）
+
         List<String> keywords = new ArrayList<>();
         Integer startYear = null;
         Integer endYear = null;

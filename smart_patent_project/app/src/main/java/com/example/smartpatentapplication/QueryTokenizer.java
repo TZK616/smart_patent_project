@@ -8,7 +8,7 @@ public class QueryTokenizer {
         return query.replaceAll("[^a-zA-Z0-9\\s]", "").toLowerCase();
     }
 
-    // 将查询语句拆分为 token（词语）列表
+    // Split the query statement into a list of tokens
     public List<String> tokenize(String query) {
         String sanitized = sanitize(query);
         return Arrays.asList(sanitized.trim().split("\\s+"));

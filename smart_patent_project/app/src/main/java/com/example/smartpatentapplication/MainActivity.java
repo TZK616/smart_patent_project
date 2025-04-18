@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("MainActivity", "Starting...");
 
-        // 初始化倒排索引（带文件大小检查）
+        // Initialize the inverted index (with file size check)
         if (globalIndexTree == null) {
             File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
 
@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
             }
         }
 
-        // 点击跳转到专利搜索界面
+        // Click to jump to the patent search interface
         LinearLayout layout = findViewById(R.id.layout_patent_search);
         layout.setOnClickListener(v -> {
             Log.d("MainActivity", "Launching PatentSearchService...");

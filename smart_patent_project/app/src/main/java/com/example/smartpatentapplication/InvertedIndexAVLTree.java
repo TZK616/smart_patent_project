@@ -65,7 +65,7 @@ class InvertedIndexAVLTree {
         this.autoSaveEnabled = enabled;
     }
 
-    //这个是外部调用的接口函数
+    //This is an interface function called externally
     public void insert(String keyword, String patentID, String filePath) {
         root = insert(root, keyword, patentID);
         if (autoSaveEnabled && filePath != null && !filePath.isEmpty()) {
@@ -91,75 +91,75 @@ class InvertedIndexAVLTree {
         return node == null ? 0 : node.height;
     }
 
-    // 获取平衡因子
+    // Obtain the balance factor
     private int getBalanceFactor(Node node) {
         return node == null ? 0 : getHeight(node.left) - getHeight(node.right);
     }
 
-    // 右旋
+    // right rotation
     private Node rotateRight(Node y) {
         Node x = y.left;
         Node T2 = x.right;
 
-        // 执行旋转
+        // do rotate
         x.right = y;
         y.left = T2;
 
-        // 更新高度
+        // update height
         y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
         x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
 
         return x;
     }
 
-    // 左旋
+    // left rotate
     private Node rotateLeft(Node x) {
         Node y = x.right;
         Node T2 = y.left;
 
-        // 执行旋转
+        // do rotate
         y.left = x;
         x.right = T2;
 
-        // 更新高度
+        // update height
         x.height = Math.max(getHeight(x.left), getHeight(x.right)) + 1;
         y.height = Math.max(getHeight(y.left), getHeight(y.right)) + 1;
 
         return y;
     }
 
-    // 平衡处理
+    // deal balance
     private Node balance(Node node) {
         if (node == null) return null;
 
-        // 更新当前节点高度
+        // update current node height
         node.height = 1 + Math.max(getHeight(node.left), getHeight(node.right));
 
         int balance = getBalanceFactor(node);
 
-        // 左左情况
+        // left left
         if (balance > 1 && getBalanceFactor(node.left) >= 0) {
             return rotateRight(node);
         }
 
-        // 左右情况
+        // left right
         if (balance > 1 && getBalanceFactor(node.left) < 0) {
             node.left = rotateLeft(node.left);
             return rotateRight(node);
         }
 
-        // 右右情况
+        // right right
         if (balance < -1 && getBalanceFactor(node.right) <= 0) {
             return rotateLeft(node);
         }
 
-        // 右左情况
+        // right left
         if (balance < -1 && getBalanceFactor(node.right) > 0) {
             node.right = rotateRight(node.right);
             return rotateLeft(node);
         }
 
-        // 已经平衡
+        // already balanced
         return node;
     }
 }

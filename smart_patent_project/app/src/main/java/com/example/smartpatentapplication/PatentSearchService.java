@@ -105,7 +105,7 @@ public class PatentSearchService extends AppCompatActivity {
             } catch (Exception ignored) {}
 
             // 4. get sort way
-            String sortType = spinnerSort.getSelectedItem().toString();  // "时间" 或 "相关性"
+            String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" 或 "byrelevance"
 
             // 5. build SearchFilter
             SearchFilter filter = new SearchFilter();
@@ -129,8 +129,8 @@ public class PatentSearchService extends AppCompatActivity {
             for (Patent p : matched) {
                 cards.add(new PatentCard(
                         p.getTitle(),
-                        p.subDateInLong() + "",                       // 显示申请号（可自定义）
-                        p.getApplicant().getUsername()                // 假设 User 有 getUsername()
+                        p.subDateInLong() + "",
+                        p.getApplicant().getUsername()
                 ));
             }
             adapter.notifyDataSetChanged();

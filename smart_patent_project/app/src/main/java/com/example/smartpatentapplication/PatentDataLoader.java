@@ -23,7 +23,7 @@ public class PatentDataLoader {
         Map<String, Patent> patentMap = new HashMap<>();
 
         try {
-            // 1. 打开 assets/patent_data.json
+            // 1. Open assets/patent data.json
             AssetManager assetManager = context.getAssets();
             InputStream is = assetManager.open("patent_data.json");
             BufferedReader reader = new BufferedReader(new InputStreamReader(is));
@@ -35,12 +35,12 @@ public class PatentDataLoader {
 
             String jsonString = jsonBuilder.toString();
 
-            // 2. 反序列化为 List<JsonPatentData>
+            // 2. Deserialize to List<JsonPatentData>
             Gson gson = new Gson();
             Type listType = new TypeToken<List<JsonPatentData>>() {}.getType();
             List<JsonPatentData> rawList = gson.fromJson(jsonString, listType);
 
-            // 3. 转换为 List<Patent>
+            // 3. convert to List<Patent>
             for (JsonPatentData json : rawList) {
                 Patent patent = convertToPatent(json);
                 patentMap.put(json.getApplicationNumber(), patent);
@@ -53,12 +53,12 @@ public class PatentDataLoader {
         return patentMap;
     }
 
-    // 将 JsonPatentData 转换为 Patent 实例
+    // Convert JsonPatentData to a Patent instance
     private static Patent convertToPatent(JsonPatentData json) {
         User applicant = new User(json.getApplicantName(),UserRole.APPLICANT);
         Patent patent = new Patent(json.getTitle(), applicant);
 
-        // 设置状态为 APPROVED，并尝试注入 publication date 为 approveDate
+        // Set the status to APPROVED and attempt to inject publication date as approveDate
         patent.setPatentStatus(PatentStatus.APPROVED);
         try {
             Date approveDate = new SimpleDateFormat("dd/MM/yyyy").parse(json.getPublicationDate());

@@ -15,7 +15,7 @@ public class SearchFilter {
     }
 
     public List<Integer> getYears() {
-        return new ArrayList<>(activeYears); // 避免外部修改原始列表
+        return new ArrayList<>(activeYears); // Avoid external modifications to the original list
     }
 
     public boolean matches(Patent patent) {

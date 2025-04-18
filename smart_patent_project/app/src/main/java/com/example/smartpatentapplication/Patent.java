@@ -197,13 +197,13 @@ public class Patent {
 //        return Long.parseLong(formatted);
 //    }
 
-    public long subDateInLong() { // 检查空指针！！！！！！！！！！！！！！！！！
-        Date date = this.getApproveDate(); // 优先使用批准时间
+    public long subDateInLong() { // Check the null pointer ！！！！！！！！！！！！！！！！！
+        Date date = this.getApproveDate(); // Give priority to using the approved time
         if (date == null) {
-            date = this.getSubmitDate(); // 回退到提交时间
+            date = this.getSubmitDate(); // Roll back to the submission time
         }
         if (date == null) {
-            return 0L; // 如果都没有，返回 0 表示空
+            return 0L; // If none of them exist, a return of 0 indicates that it is empty
         }
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
