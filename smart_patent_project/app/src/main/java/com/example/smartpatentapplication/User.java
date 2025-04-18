@@ -16,6 +16,11 @@ public class User {
     Bitmap profilePic;
     AVLTree caseSeqs;
 
+    public User(String applicant, UserRole userRole) {
+        this.username = applicant;
+        this.role = userRole;
+    }
+
     public String getUsername() {
         return username;
     }
