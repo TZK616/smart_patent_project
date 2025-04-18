@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -34,11 +36,23 @@ public class LogInActivity extends AppCompatActivity {
         });
 
         Button successLogin=findViewById(R.id.logInButton);
+        TextView usernameEdit=findViewById(R.id.userName);
+        TextView passwordEdit=findViewById(R.id.userPassword);
+        UserSession userSession=UserSession.getInstance(this);
         successLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                setResult(RESULT_OK);
-                finish();
+                String username=usernameEdit.getText().toString();
+                String password=passwordEdit.getText().toString();
+                boolean successLogin=userSession.login(username,password);
+                if (successLogin) {
+                    Toast.makeText(LogInActivity.this, "Login Succeeded!", Toast.LENGTH_SHORT).show();
+                    setResult(RESULT_OK);
+                    finish();
+                }
+                else{
+                    Toast.makeText(LogInActivity.this, "Login Failed!", Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
