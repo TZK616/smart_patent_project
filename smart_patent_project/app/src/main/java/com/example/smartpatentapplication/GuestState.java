@@ -6,12 +6,8 @@ public class GuestState extends UserState{
     }
 
     @Override
-    public boolean search() {
-        return true;
-    }
-
-    @Override
-    public boolean login(User user) {
+    public boolean login(String username,String password) {
+        User user=null;//need to modify
         if (user.getRole()==UserRole.APPLICANT){
             UserState nextState=new ApplicationState(user,userSession);
             userSession.setState(nextState);

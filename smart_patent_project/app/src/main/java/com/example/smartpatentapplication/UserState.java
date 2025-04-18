@@ -7,8 +7,8 @@ public abstract class UserState {
         this.userSession=userSession;
     }
 
-    public abstract boolean search();
-    public abstract boolean login(User user);
+    public void search(){}
+    public abstract boolean login(String username,String password);
     public abstract boolean request(Patent patent);
     public abstract boolean withdraw(Patent patent);
     public abstract boolean approve(Patent patent);

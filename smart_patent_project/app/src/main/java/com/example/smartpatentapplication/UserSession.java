@@ -13,13 +13,12 @@ public class UserSession {
         this.userState=state;
     }
 
-    public boolean search(){
-        return userState.search();
-    }
-    public boolean login(User user){
+    public void search(){}
+    
+    public boolean login(String username,String password){
        UserState newState=UserStateFactory.createUserState(user,this);
        setState(newState);
-       boolean loginOk = newState.login(user);
+       boolean loginOk = newState.login(username,password);
        if (loginOk) {
             this.user = user;
        }
