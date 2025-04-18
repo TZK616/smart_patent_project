@@ -18,5 +18,6 @@ public class AVLNode {
     public AVLNode(Patent p) {
         this.key = p.subDateInLong() ;
         this.height = 1;
+        this.p = p ;
     }
 }
