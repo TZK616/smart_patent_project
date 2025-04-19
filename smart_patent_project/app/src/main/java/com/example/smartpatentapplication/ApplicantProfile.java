@@ -1,24 +1,46 @@
 package com.example.smartpatentapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.ImageView;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.cardview.widget.CardView;
 
 public class ApplicantProfile extends AppCompatActivity {
+
+    private User currentUser;
+    private UserSession userSession;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_applicant_profile);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        userSession = UserSession.getInstance(getApplicationContext());
+
+        currentUser = userSession.user;
+
+        TextView nameText = findViewById(R.id.ApplicateName);
+        ImageView avatarImage = findViewById(R.id.applicationPicture);
+        CardView historyCard = findViewById(R.id.applicantPatenList);
+        ImageView homeBtn = findViewById(R.id.btn_home);
+
+        avatarImage.setImageResource(R.drawable.profile);
+
+        if (currentUser != null) {
+            nameText.setText(currentUser.getUsername());
+        }
+
+        historyCard.setOnClickListener(v -> {
+            Intent intent = new Intent(ApplicantProfile.this, ApplicantPatentLog.class);
+            startActivity(intent);
+        });
+
+        homeBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(ApplicantProfile.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
         });
     }
 }

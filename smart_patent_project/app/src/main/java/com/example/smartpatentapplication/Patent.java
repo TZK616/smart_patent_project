@@ -210,6 +210,11 @@ public class Patent {
         String formatted = sdf.format(date);
         return Long.parseLong(formatted);
     }
+
+    public long getApplicateNumber() {
+        return applicateNumber;
+    }
+
     /**
      *  just for Junit Test , do not use in android
      */
