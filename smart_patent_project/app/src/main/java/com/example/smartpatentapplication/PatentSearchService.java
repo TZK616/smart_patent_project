@@ -3,6 +3,8 @@ package com.example.smartpatentapplication;
 import static android.text.util.Rfc822Tokenizer.tokenize;
 
 import android.os.Bundle;
+import android.util.Log;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
 
@@ -82,12 +84,37 @@ public class PatentSearchService extends AppCompatActivity {
 
 
         TextInputEditText queryInput = findViewById(R.id.textInputEditText);
-        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "bytime" 或 "byrelevance"
+        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "bytime" or "byrelevance"
+
+        String[] sortOptions = {"bytime", "byrelevance"};
+        ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, sortOptions);
+        sortAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerSort.setAdapter(sortAdapter);
+
+        spinnerSort.setSelection(1);
+
         Spinner spinnerStartYear = findViewById(R.id.spinner2);   // start year: e.g. "2020"
+
+        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
+
+        // Suppose we start from 2000 to the current year
+        List<String> yearList = new ArrayList<>();
+        for (int year = 2000; year <= currentYear; year++) {
+            yearList.add(String.valueOf(year));
+        }
+        yearList.add(0, "Select Year");
+
+        // Create an Adapter
+        ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, yearList);
+        yearAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerStartYear.setAdapter(yearAdapter);
+        spinnerStartYear.setSelection(0);
+
         Button searchButton = findViewById(R.id.button);
 
 
         searchButton.setOnClickListener(v -> {
+            Log.d("PatentSearch", "Search button clicked");
             // 1. get search string
             String rawQuery = queryInput.getText().toString().trim();
 
@@ -97,15 +124,17 @@ public class PatentSearchService extends AppCompatActivity {
 
             // 3. get start year
             Integer startYear = null;
-            try {
-                String selectedYear = spinnerStartYear.getSelectedItem().toString();
-                if (!selectedYear.isEmpty()) {
+            String selectedYear = spinnerStartYear.getSelectedItem().toString();
+            if (!selectedYear.equals("Select Year")) {
+                try {
                     startYear = Integer.parseInt(selectedYear);
+                } catch (NumberFormatException e) {
+                    Log.e("PatentSearch", "Invalid year selected: " + selectedYear);
                 }
-            } catch (Exception ignored) {}
+            }
 
             // 4. get sort way
-            String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" 或 "byrelevance"
+            String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
 
             // 5. build SearchFilter
             SearchFilter filter = new SearchFilter();
@@ -138,7 +167,8 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
         // 3. set Adapter
-        PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
+        //PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
+        adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
     }
