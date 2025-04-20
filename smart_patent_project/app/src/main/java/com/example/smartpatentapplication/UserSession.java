@@ -15,6 +15,10 @@ public class UserSession {
         setState(defaultState);
     }
 
+    public String getLoggedInUsername() {
+        return (user != null) ? user.getUsername() : null;
+    }
+
     public static UserSession getInstance(Context context){
         if (instance==null){
             instance = new UserSession(context);
