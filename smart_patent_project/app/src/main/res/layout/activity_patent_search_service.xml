@@ -10,9 +10,10 @@
 
     <ImageView
         android:id="@+id/btn_home"
-        android:layout_width="76dp"
-        android:layout_height="76dp"
-        android:layout_marginTop="8dp"
+        android:layout_width="52dp"
+        android:layout_height="51dp"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="28dp"
         android:background="#FFFFFF"
         android:contentDescription="Home"
         android:src="@drawable/home"
@@ -21,8 +22,8 @@
 
     <TextView
         android:id="@+id/text_title"
-        android:layout_width="280dp"
-        android:layout_height="52dp"
+        android:layout_width="229dp"
+        android:layout_height="48dp"
         android:layout_marginStart="12dp"
         android:background="#FFFFFF"
         android:gravity="center"
@@ -32,99 +33,108 @@
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/btn_home"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.244"
         app:layout_constraintStart_toEndOf="@id/btn_home"
-        app:layout_constraintTop_toTopOf="@id/btn_home" />
+        app:layout_constraintTop_toTopOf="@id/btn_home"
+        app:layout_constraintVertical_bias="0.0" />
 
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/textInputLayout"
-        android:layout_width="275dp"
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/search_bar"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="40dp"
         android:layout_marginTop="10dp"
-        app:layout_constraintStart_toStartOf="@+id/img_search"
-        app:layout_constraintTop_toBottomOf="@+id/btn_home">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/textInputEditText"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Search patents..."
-            android:textColor="#000000"
-            android:textColorHint="#888888"
-            android:textSize="16sp" />
-    </com.google.android.material.textfield.TextInputLayout>
-
-    <Button
-        android:id="@+id/button"
-        android:layout_width="82dp"
-        android:layout_height="50dp"
-        android:layout_marginStart="5dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="5dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:text="Search"
-        android:textSize="14sp"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:backgroundTint="#3cbbf9"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/textInputLayout"
-        app:layout_constraintTop_toBottomOf="@+id/btn_home" />
-
-    <ImageView
-        android:id="@+id/img_search"
-        android:layout_width="35dp"
-        android:layout_height="35dp"
-        android:layout_marginTop="15dp"
-        android:background="#FFFFFF"
-        android:contentDescription="Searchimg"
-        android:src="@drawable/search_img"
+        app:layout_constraintTop_toBottomOf="@id/btn_home"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/btn_home" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/img_search"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="Search icon"
+            android:src="@drawable/searchnew"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/textInputLayout"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/img_search"
+            app:layout_constraintTop_toTopOf="@id/img_search"
+            app:layout_constraintBottom_toBottomOf="@id/img_search"
+            app:layout_constraintEnd_toStartOf="@id/button">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/textInputEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="hint" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/button"
+            android:layout_width="100dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="12dp"
+            android:backgroundTint="#3cbbf9"
+            android:text="Search"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/textInputLayout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/textInputLayout"
+            app:layout_constraintTop_toTopOf="@id/textInputLayout" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Spinner
         android:id="@+id/spinner"
         android:layout_width="81dp"
-        android:layout_height="26dp"
+        android:layout_height="48dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="5dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
-
-    <Spinner
-        android:id="@+id/spinner2"
-        android:layout_width="81dp"
-        android:layout_height="26dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="5dp"
-        app:layout_constraintStart_toEndOf="@+id/textView2"
-        app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/patent_list"
-        android:layout_width="409dp"
-        android:layout_height="543dp"
-        android:layout_marginTop="10dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/spinner" />
+        app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
     <TextView
         android:id="@+id/textView2"
         android:layout_width="64dp"
         android:layout_height="26dp"
-        android:layout_marginStart="140dp"
-        android:layout_marginTop="5dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="11dp"
         android:gravity="center"
         android:text="StartYear"
         android:textColor="#2f5a8a"
         android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintStart_toEndOf="@+id/spinner"
-        app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
+        app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
+    <Spinner
+        android:id="@+id/spinner2"
+        android:layout_width="81dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toEndOf="@+id/textView2"
+        app:layout_constraintTop_toBottomOf="@+id/search_bar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/patent_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:scrollbars="vertical"
+        android:fadeScrollbars="false"
+        app:layout_constraintTop_toBottomOf="@id/spinner"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

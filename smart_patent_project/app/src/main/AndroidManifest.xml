@@ -15,6 +15,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:configChanges="orientation|screenSize"
             android:label="@string/title_activity_patent_search_service" >
                     <intent-filter>
                         <action android:name="android.intent.action.MAIN" />
