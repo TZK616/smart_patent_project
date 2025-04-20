@@ -102,18 +102,13 @@ public class PatentSearchService extends AppCompatActivity {
         for (int year = 2000; year <= currentYear; year++) {
             yearList.add(String.valueOf(year));
         }
+        yearList.add(0, "Select Year");
 
         // Create an Adapter
         ArrayAdapter<String> yearAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, yearList);
         yearAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerStartYear.setAdapter(yearAdapter);
-
-        // If you want to set a default selection of a certain year, for example, 2020:
-        int defaultYear = 2020;
-        int defaultIndex = yearList.indexOf(String.valueOf(defaultYear));
-        if (defaultIndex != -1) {
-            spinnerStartYear.setSelection(defaultIndex);
-        }
+        spinnerStartYear.setSelection(0);
 
         Button searchButton = findViewById(R.id.button);
 
@@ -129,12 +124,14 @@ public class PatentSearchService extends AppCompatActivity {
 
             // 3. get start year
             Integer startYear = null;
-            try {
-                String selectedYear = spinnerStartYear.getSelectedItem().toString();
-                if (!selectedYear.isEmpty()) {
+            String selectedYear = spinnerStartYear.getSelectedItem().toString();
+            if (!selectedYear.equals("Select Year")) {
+                try {
                     startYear = Integer.parseInt(selectedYear);
+                } catch (NumberFormatException e) {
+                    Log.e("PatentSearch", "Invalid year selected: " + selectedYear);
                 }
-            } catch (Exception ignored) {}
+            }
 
             // 4. get sort way
             String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
