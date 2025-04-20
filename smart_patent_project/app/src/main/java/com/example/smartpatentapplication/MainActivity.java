@@ -111,7 +111,6 @@ public class MainActivity extends AppCompatActivity {
                     loginLauncher.launch(intent);
                 }
                 else if (userState instanceof ApplicationState){
-                    //will be done by hannah
                     Toast.makeText(MainActivity.this, "Create new patent!", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(MainActivity.this, PatentActivity.class);
                     startActivity(intent);
