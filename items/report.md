@@ -16,7 +16,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 ## Table of Contents
 
-1. [Schedule of activities]
+1. [Schedule of activities](#schedule-of-activities)
 2. [Team Members and Roles](#team-members-and-roles)
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
@@ -33,10 +33,10 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
-   - Username: comp2100@anu.edu.au	Password: comp2100 [x] // TODO: check if done
-   - Username: comp6442@anu.edu.au	Password: comp6442 [x] // TODO: check if done
+   - Username: comp2100@anu.edu.au	Password: comp2100 [x]
+   - Username: comp6442@anu.edu.au	Password: comp6442 [x]
 
 ## Schedule of activities
 ![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
@@ -92,17 +92,17 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
 
   - **Code and App Design** 
-    - [DAO design pattern, FB data structures, FB persistent data, JSON data preparation]*
-    - [UML design and consolidation and final determination, overseeing the UML and each team member's development and progress]* <br><br>
+    - [DAO design pattern, FB data structures, FB persistent data, JSON data preparation]
+    - [UML design and consolidation and final determination, overseeing the UML and each team member's development and progress] <br><br>
 
   - **Others**: (only if significant and significantly different from an "average contribution") 
-    - [Project management - overseeing development progress, allocation and adjusting tasks allocated to each team member]*
-    - [Chairing team meeting and preparing meeting minute]*
-    - [Overseeing each team member's branch and assessing each team member's merge request]*
-    - [FB data connection and data structure] *
-    - [MainActivity connecting to other pages]*
-    - [Git Lab management]*
-    - [code review]* <br><br>
+    - [Project management - overseeing development progress, allocation and adjusting tasks allocated to each team member]
+    - [Chairing team meeting and preparing meeting minute]
+    - [Overseeing each team member's branch and assessing each team member's merge request]
+    - [FB data connection and data structure]
+    - [MainActivity connecting to other pages]
+    - [Git Lab management]
+    - [code review] <br><br>
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -134,13 +134,13 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
 
 - **Code and App Design**
-    - [Factory design pattern, FB Authority, State design pattern, DAO design pattern]*
-    - [UML initial design]* <br><br>
+    - [Factory design pattern, FB Authority, State design pattern, DAO design pattern]
+    - [UML initial design] <br><br>
 
 - **Others**: (only if significant and significantly different from an "average contribution")
-    - [Preparing meeting minute]*
-    - [Preparing final team report]* 
-    - [Preparing schedule of activities]* <br><br>
+    - [Preparing meeting minute]
+    - [Preparing final team report] 
+    - [Preparing schedule of activities] <br><br>
   
 3. **u7996236, Tilun MENG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -168,12 +168,12 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - build.gradle: [build.gradle.kts](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/build.gradle.kts?ref_type=heads)<br><br>
 
 - **Code and App Design**
-    - [FB data structures, FB persistent data]*
-    - [DAO design pattern]*
-    - [UML initial design]* 
+    - [FB data structures, FB persistent data]
+    - [DAO design pattern]
+    - [UML initial design] 
   
 - **Others**: (only if significant and significantly different from an "average contribution")
-    - [Preparing meeting minute]* <br><br>
+    - [Preparing meeting minute] <br><br>
 
 4. **u7873868, Zikang TANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -196,11 +196,11 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - class item_patent_card: [item_patent_card.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/item_patent_card.xml?ref_type=heads)<br><br>
 
 - **Code and App Design**
-    - [FB data structures, FB persistent data]*
-    - [UML initial design]* <br><br>
+    - [FB data structures, FB persistent data]
+    - [UML initial design] <br><br>
 
 - **Others**: (only if significant and significantly different from an "average contribution")
-    - [Preparing meeting minute]* <br><br>
+    - [Preparing meeting minute] <br><br>
 
 5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -239,96 +239,94 @@ Note that the core criteria of contribution is based on `code contribution` (the
         <br><br>
 
 - **Code and App Design**
-    - [FB data structures, FB persistent data]*
-    - [DAO design pattern]*
-    - [UML initial design]* <br><br>
+    - [FB data structures, FB persistent data]
+    - [DAO design pattern]
+    - [UML initial design] <br><br>
 
 - **Others**: (only if significant and significantly different from an "average contribution")
-    - [Preparing meeting minute]*
-    - [Chairing team meeting]*
-    - [Preparing final team report]*
-    - [Preparing schedule of activities]*<br><br>
+    - [Preparing meeting minute]
+    - [Chairing team meeting]
+    - [Preparing final team report]
+    - [Preparing schedule of activities]<br><br>
 
 ## Application Description
 
 *[What is your application, what does it do? Include photos or diagrams if necessary]*
 
-*Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. The app offers the following key features:*
+Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. The app offers the following key features:
 
-*Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.*
+Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
 
-*Patent Registration: Signed up users (such as lawyers and general users) can submit new patent applications through a guided form.*
+Patent Registration: Signed up users (such as lawyers and general users) can submit new patent applications through a guided form.
 
-*Patent Management: Users can view or withdraw their submitted patent applications, depending on their role and permissions.*
+Patent Management: Users can view or withdraw their submitted patent applications, depending on their role and permissions.
 
-*Login-Based Access Control: Sensitive features like registering patent and managing patent are only available after secure login, while patent search is available to anyone including guest users.*
+Login-Based Access Control: Sensitive features like registering patent and managing patent are only available after secure login, while patent search is available to anyone including guest users.
 
-*This app is ideal for government such as IP Australia to enhance efficiency in terms of managing and overseeing patent registration and management, and for individuals and professionals who want to streamline their patent-related tasks with a smart, structured, and role-aware interface.*
+This app is ideal for government such as IP Australia to enhance efficiency in terms of managing and overseeing patent registration and management, and for individuals and professionals who want to streamline their patent-related tasks with a smart, structured, and role-aware interface.
 
 ![APP.png](media%2F_examples%2FAPP.png)
 
 ### Problem Statement
+The purpose of the Smart Patent Application is to enhance the efficiency, transparency, and accessibility of the government’s patent registration and management process. By providing a digital platform that streamlines patent search, submission, and monitoring, the application reduces administrative burdens, shortens processing times, and minimizes errors associated with manual systems.
 
-*The purpose of the Smart Patent Application is to enhance the efficiency, transparency, and accessibility of the government’s patent registration and management process. By providing a digital platform that streamlines patent search, submission, and monitoring, the application reduces administrative burdens, shortens processing times, and minimizes errors associated with manual systems.*
+This system not only empowers inventors with a more convenient way to interact with the patent system, but also strengthens public trust in government services. Through smart design and user role differentiation, the app supports better communication, faster decision-making, and improved data integrity — ultimately contributing to a more responsive and service-oriented public administration.
 
-*This system not only empowers inventors with a more convenient way to interact with the patent system, but also strengthens public trust in government services. Through smart design and user role differentiation, the app supports better communication, faster decision-making, and improved data integrity — ultimately contributing to a more responsive and service-oriented public administration.*
-
-*By modernizing intellectual property workflows, the application serves the dual purpose of advancing national innovation capabilities and delivering tangible benefits to citizens, aligning with broader goals of digital government transformation and public good.*
+By modernizing intellectual property workflows, the application serves the dual purpose of advancing national innovation capabilities and delivering tangible benefits to citizens, aligning with broader goals of digital government transformation and public good.
 
 ### Application Use Cases and/or Examples
 
 *[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
 
-*Targets Users including general public users and government approvers*
+Targets Users including general public users and government approvers
 
-* *General public users can search for and view existing patents without logging in.*
-* *This is to allow general public users to check if similar ideas have been patented, conduct research, or browse recent innovations.*
-* *Signed up users can submit and manage their own patent applications.*
-* *This is to allow signed up users to register new patents and manage submitted applications, including withdrawing them if needed.
-* *Approvers such as staff from IP Australia can review submitted patent applications and make approval or rejection decisions based on criteria..*
+* General public users can search for and view existing patents without logging in.
+* This is to allow general public users to check if similar ideas have been patented, conduct research, or browse recent innovations.
+* Signed up users can submit and manage their own patent applications.
+* This is to allow signed up users to register new patents and manage submitted applications, including withdrawing them if needed.
+* Approvers such as staff from IP Australia can review submitted patent applications and make approval or rejection decisions based on criteria.
 
-*Use Case 1: Search for an existing patent*
-*Target User: General user (no login required)*
-*Scenario: The target user wants to verify whether a patent already exists for a certain idea or technology.*
-1. *Open the app and access the search bar on the homepage.*
-2. *Enter a keyword or patent number.*
-3. *Browse the list of matching patents and view their details.*
-4. *Outcome: The user gains information on existing patents and avoids duplicate submissions.*
+**Use Case 1**: Search for an existing patent
+Target User: General user (no login required)
+Scenario: The target user wants to verify whether a patent already exists for a certain idea or technology.
+1. Open the app and access the search bar on the homepage.
+2. Enter a keyword or patent number.
+3. Browse the list of matching patents and view their details.
+4. Outcome: The user gains information on existing patents and avoids duplicate submissions.
 
-*Use Case 2: Register a new patent*
-*Target User: signed up user (login required)*
-*Scenario: The target user wants to submit a new patent application.*
-1. *Signed up user logging into their account.*
-2. *Navigate to the “Register Patent” page.*
-3. *Fill in the required details (title etc).*
-4. *Click “Submit” to submit the application request.*
-5. *Outcome: The patent application is submitted and enters the review queue for approval.*
+**Use Case 2**: Register a new patent
+Target User: signed up user (login required)
+Scenario: The target user wants to submit a new patent application.
+1. Signed up user logging into their account.
+2. Navigate to the “Register Patent” page.
+3. Fill in the required details (title etc).
+4. Click “Submit” to submit the application request.
+5. Outcome: The patent application is submitted and enters the review queue for approval.
 
-*Use Case 3: Withdraw a submitted patent application*
-*Target User: signed up user (login required)*
-*Scenario: The target user wants to withdraw a submitted patent application that is no longer needed or was submitted by mistake.*
-1. *Signed up user logging into their account.*
-2. *Navigate to the “Profile” page.*
-3. *Access the list of submitted patents.*
-4. *Select the patent to withdraw.*
-5. *Click the “Withdraw” button.*
-6. *Outcome: The application status is updated to “Withdrawn” and it will not proceed to review.*
+**Use Case 3**: Withdraw a submitted patent application
+Target User: signed up user (login required)
+Scenario: The target user wants to withdraw a submitted patent application that is no longer needed or was submitted by mistake.
+1. Signed up user logging into their account.
+2. Navigate to the “Profile” page.
+3. Access the list of submitted patents.
+4. Select the patent to withdraw.
+5. Click the “Withdraw” button.
+6. Outcome: The application status is updated to “Withdrawn” and it will not proceed to review.
 
-*Use Case 4: Approve or reject patent applications*
-*Target User: approver*
-*Scenario: The approver wants to review and assess submitted patent applications.*
-1. *Approver logging into their account.*
-2. *Navigate to the “Profile” page.*
-3. *Access the list of submitted patents for assessment decisions.*
-4. *Select the patent application to review.*
-5. *Click the “Approve” or "Reject" button.*
-6. *Outcome: The application's status is updated and the applicant is notified of the decision.*
+**Use Case 4**: Approve or reject patent applications
+Target User: approver
+Scenario: The approver wants to review and assess submitted patent applications.
+1. Approver logging into their account.
+2. Navigate to the “Profile” page.
+3. Access the list of submitted patents for assessment decisions.
+4. Select the patent application to review.
+5. Click the “Approve” or "Reject" button.
+6. Outcome: The application's status is updated and the applicant is notified of the decision.
 <hr> 
 
 ### Application UML
 
 ![ClassDiagramExample](media/_examples/UML.png) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
 
 <hr>
 
@@ -341,6 +339,15 @@ This is an important section of your report and should include all technical dec
 - Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
 
 - Details about the design patterns used (where in the code, justification of the choice, etc)
+  - Factory Design Pattern:class UserStateFactory
+    - is used to create different types of UserState objects in the app
+    - When calling the UserStateFactory.createUserState() method, the caller does not need to know any internal logic about how the user's role or login status is evaluated. This abstraction achieves two main design goals: encapsulation of internal logic and clear role separation.
+  - State Design Pattern: class UserState, class GuestState, class ApplicationState, class ApproverState
+    - is used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)
+    - This cleanly separates role-based behavior from UI logic. It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
+  - DAO Design Pattern: class UserDAO
+    - is responsible for abstracting and encapsulating all access to user-related data stored in the database. Data can be accessed indirectly through the UserDAO.
+    - This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
 
 *Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
 
@@ -490,9 +497,9 @@ Feature Category: Firebase Integration <br>
 ## Team Management
 
 ### Meeting Minutes
-* Link to the minutes of your meetings like above. There must be at least 4 team meetings.
-  (each committed within 2 days after the meeting)
-* Your meetings should also have a reasonable date spanning across Week 6 to 11.*
+*Link to the minutes of your meetings like above. There must be at least 4 team meetings.
+  (each committed within 2 days after the meeting)*
+*Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
 - *[Team Meeting 1]([TeamMeeting1.md](Meeting%20minute%2FTeamMeeting1.md))*
