@@ -54,21 +54,24 @@ public class PatentDataLoader {
     }
 
     // Convert JsonPatentData to a Patent instance
-    private static Patent convertToPatent(JsonPatentData json) {
-        User applicant = new User(json.getApplicantName(),UserRole.APPLICANT);
-        Patent patent = new Patent(json.getTitle(), applicant);
 
-        // Set the status to APPROVED and attempt to inject publication date as approveDate
-        patent.setPatentStatus(PatentStatus.APPROVED);
+    private static Patent convertToPatent(JsonPatentData json) {
+        User applicant = new User(json.getApplicantName(), UserRole.APPLICANT);
+        Date approveDate = null;
+
         try {
-            Date approveDate = new SimpleDateFormat("dd/MM/yyyy").parse(json.getPublicationDate());
-            Field field = Patent.class.getDeclaredField("approveDate");
-            field.setAccessible(true);
-            field.set(patent, approveDate);
+            approveDate = new SimpleDateFormat("dd/MM/yyyy").parse(json.getPublicationDate());
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        return patent;
+        return new Patent(
+                json.getTitle(),
+                applicant,
+                json.getApplicationNumber(),
+                null,
+                approveDate,
+                PatentStatus.APPROVED
+        );
     }
 }

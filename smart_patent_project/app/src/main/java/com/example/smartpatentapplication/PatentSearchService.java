@@ -62,7 +62,7 @@ public class PatentSearchService extends AppCompatActivity {
         for (Patent p : defaultList) {
             cards.add(new PatentCard(
                     p.getTitle(),
-                    p.subDateInLong() + "",
+                    p.getApplicateNumber(),
                     p.getApplicant().getUsername()
             ));
         }
@@ -158,7 +158,7 @@ public class PatentSearchService extends AppCompatActivity {
             for (Patent p : matched) {
                 cards.add(new PatentCard(
                         p.getTitle(),
-                        p.subDateInLong() + "",
+                        p.getApplicateNumber() ,
                         p.getApplicant().getUsername()
                 ));
             }

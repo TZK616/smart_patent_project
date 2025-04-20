@@ -31,7 +31,7 @@ public class Patent {
     private PatentStatus status;
 
     // id
-    private long applicateNumber ;
+    private String applicateNumber ;
 
     /**
      * Constructor to create a new Patent with a title and applicant.
@@ -44,7 +44,7 @@ public class Patent {
     /**
      *  create new patent when read the json or firebase / now its just fit json and not final version
      */
-    public Patent(String title ,User applicant, long applicateNumber, Date submitDate ,Date checkDate ,PatentStatus status) {
+    public Patent(String title ,User applicant, String applicateNumber, Date submitDate ,Date checkDate ,PatentStatus status) {
         this.title = title ;
         this.applicant = applicant ;
         this.applicateNumber = applicateNumber ;
@@ -211,7 +211,7 @@ public class Patent {
         return Long.parseLong(formatted);
     }
 
-    public long getApplicateNumber() {
+    public String getApplicateNumber() {
         return applicateNumber;
     }
 
