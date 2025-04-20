@@ -7,7 +7,6 @@ public class ApplicationState extends UserState{
         this.user=user;
     }
 
-
     @Override
     public boolean login(String username,String password) {
         System.out.println("You have logged in!");
