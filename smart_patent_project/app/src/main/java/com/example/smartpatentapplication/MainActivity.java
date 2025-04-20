@@ -10,6 +10,7 @@ import android.widget.LinearLayout;
 import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContract;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -87,6 +88,13 @@ public class MainActivity extends AppCompatActivity {
                 Intent intent=new Intent(MainActivity.this, LogInActivity.class);
                 loginLauncher.launch(intent);
             }
+        });
+
+        // Connect user profile details after clicking profile picture
+        iconAfterLogin.setOnClickListener(v -> {
+            Log.d("MainActivity", "Launching Applicant Profile...");
+            Intent intent = new Intent(MainActivity.this, ApplicantProfile.class);
+            startActivity(intent);
         });
 
         CardView register=findViewById(R.id.card_register);
