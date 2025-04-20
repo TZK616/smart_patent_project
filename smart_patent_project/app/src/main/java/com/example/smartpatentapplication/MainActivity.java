@@ -10,7 +10,6 @@ import android.widget.LinearLayout;
 import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContract;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -110,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
                     Intent intent=new Intent(MainActivity.this, LogInActivity.class);
                     loginLauncher.launch(intent);
                 }
-                else if (userState instanceof ApplicationState) {
+                else if (userState instanceof ApplicantState) {
                     String username = userSession.getLoggedInUsername();
                     if (username == null) {
                         Toast.makeText(MainActivity.this, "Unexpected error: user not found", Toast.LENGTH_SHORT).show();
