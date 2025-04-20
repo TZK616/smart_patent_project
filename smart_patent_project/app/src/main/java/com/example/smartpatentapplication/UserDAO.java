@@ -153,7 +153,7 @@ public class UserDAO {
                 if (AimName.equals(currentUser.getUsername())) {
 
                     String title = obj.getString("Title");
-                    long appNo = Long.parseLong(obj.getString("Application Number"));
+                    String appNo = obj.getString("Application Number");
                     Date submitDate = sdf.parse(obj.getString("Application Date"));
                     Date checkDate = sdf.parse(obj.getString("Publication Date"));
 
