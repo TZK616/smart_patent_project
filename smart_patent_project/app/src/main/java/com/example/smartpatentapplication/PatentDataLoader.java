@@ -18,7 +18,6 @@ import java.util.*;
 public class PatentDataLoader {
     private static Map<String, Patent> cachedPatentMap = null;
 
-    // 主方法：从 JSON 加载所有专利并返回 Map<applicationNumber, Patent>
     public static Map<String, Patent> loadPatentDatabase(Context context) {
         Map<String, Patent> patentMap = new HashMap<>();
 
