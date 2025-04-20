@@ -109,7 +109,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - Feature Login, Extra Feature FB Authority
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
-      - class ApplicationState: [ApplicationState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicationState.java?ref_type=heads)
+      - class ApplicantState: [ApplicantState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java?ref_type=heads)
       - class ApproverState: [ApproverState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java?ref_type=heads)
       - class GuestState: [GuestState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java?ref_type=heads)
       - class UserState: [UserState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java?ref_type=heads)
