@@ -31,7 +31,7 @@
                 android:id="@+id/patent_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Smart AI Patent System"
+                android:text=""
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="#000000" />
@@ -40,7 +40,7 @@
                 android:id="@+id/patent_details"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ID: 202312345 | Applier: Alice"
+                android:text=""
                 android:textSize="14sp"
                 android:textColor="#666666"
                 android:layout_marginTop="4dp" />
