@@ -102,7 +102,7 @@
     </androidx.cardview.widget.CardView>
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/applicantPatenList"
+        android:id="@+id/applicantPatentList"
         android:layout_width="320dp"
         android:layout_height="102dp"
         android:layout_marginStart="36dp"
@@ -117,7 +117,7 @@
         <TextView
             android:id="@+id/textView4"
             android:layout_width="match_parent"
-            android:layout_height="83dp"
+            android:layout_height="72dp"
 
             android:layout_marginBottom="388dp"
             android:gravity="center"

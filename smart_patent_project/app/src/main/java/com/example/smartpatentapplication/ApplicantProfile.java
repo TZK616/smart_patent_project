@@ -23,7 +23,7 @@ public class ApplicantProfile extends AppCompatActivity {
 
         TextView nameText = findViewById(R.id.ApplicateName);
         ImageView avatarImage = findViewById(R.id.applicationPicture);
-        CardView historyCard = findViewById(R.id.applicantPatenList);
+        CardView historyCard = findViewById(R.id.applicantPatentList);
         ImageView homeBtn = findViewById(R.id.btn_home);
 
         avatarImage.setImageResource(R.drawable.profile);

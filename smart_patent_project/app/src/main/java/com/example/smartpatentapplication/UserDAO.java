@@ -75,6 +75,7 @@ public class UserDAO {
                     user.setAddress(address);
                     Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
                     user.setProfilePic(bitmap);
+                    user.setCaseSeqs(updateTree(context, user));
 
                     reader.close(); 
                     return user;
@@ -109,7 +110,6 @@ public class UserDAO {
             return BitmapFactory.decodeResource(context.getResources(), R.drawable.login);
         }
     }
-
 
     public AVLTree updateTree(Context context,User u) {
         // update the patents of the user
