@@ -11,6 +11,11 @@ public class ApplicantProfile extends AppCompatActivity {
 
     private User currentUser;
     private UserSession userSession;
+    private TextView nameText;
+    private ImageView avatarImage;
+    private CardView historyCard;
+    private ImageView homeBtn;
+    private CardView logoutBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,10 +26,11 @@ public class ApplicantProfile extends AppCompatActivity {
 
         currentUser = userSession.user;
 
-        TextView nameText = findViewById(R.id.ApplicateName);
-        ImageView avatarImage = findViewById(R.id.applicationPicture);
-        CardView historyCard = findViewById(R.id.applicantPatentList);
-        ImageView homeBtn = findViewById(R.id.btn_home);
+        nameText = findViewById(R.id.ApplicateName);
+        avatarImage = findViewById(R.id.applicationPicture);
+        historyCard = findViewById(R.id.applicantPatentList);
+        homeBtn = findViewById(R.id.btn_home);
+        logoutBtn = findViewById(R.id.btn_logout);
 
         avatarImage.setImageResource(R.drawable.profile);
 
@@ -40,6 +46,13 @@ public class ApplicantProfile extends AppCompatActivity {
         homeBtn.setOnClickListener(v -> {
             Intent intent = new Intent(ApplicantProfile.this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+        });
+
+        logoutBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(ApplicantProfile.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            userSession.logout();
             startActivity(intent);
         });
     }
