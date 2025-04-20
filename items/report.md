@@ -39,7 +39,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
    - Username: comp6442@anu.edu.au	Password: comp6442 [x] // TODO: check if done
 
 ## Schedule of activities
-![Schedule.png](media%2F_examples%2FSchedule.png)
+![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
