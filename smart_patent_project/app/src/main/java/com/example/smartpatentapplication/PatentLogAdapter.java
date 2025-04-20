@@ -2,6 +2,7 @@ package com.example.smartpatentapplication;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,12 +13,12 @@ import java.util.List;
 
 public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.ViewHolder> {
 
-    private List<Patentlog> patentlog;
+    private List<Patent> patent;
     private Context context;
 
-    public PatentLogAdapter(Context context, List<Patentlog> patentlog) {
+    public PatentLogAdapter(Context context, List<Patent> patent) {
         this.context = context;
-        this.patentlog = patentlog;
+        this.patent = patent;
     }
 
     @Override
@@ -28,20 +29,21 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
 
     @Override
     public void onBindViewHolder(PatentLogAdapter.ViewHolder holder, int position) {
-        Patentlog patent = patentlog.get(position);
-        holder.title.setText(patent.getTitle());
-        holder.details.setText("ID: " + patent.getId() + " | Status: " + patent.getStatus());
+        Log.d("Adapter", "Binding item at position: " + position);
+        Patent patentDetail = patent.get(position);
+        holder.title.setText(patentDetail.getTitle());
+        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + " | Status: " + patentDetail.getStatus());
 
         holder.cardView.setOnClickListener(v -> {
             Intent intent = new Intent(context, PatentActivity.class); //  target page class.
-            intent.putExtra("PATENT_ID", patent.getId());
+            intent.putExtra("PATENT_ID", patentDetail.getApplicateNumber());
             context.startActivity(intent);
         });
     }
 
     @Override
     public int getItemCount() {
-        return patentlog.size();
+        return patent.size();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {

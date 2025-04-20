@@ -1,5 +1,6 @@
 package com.example.smartpatentapplication;
 
+import android.content.Context;
 import android.graphics.Bitmap;
 
 
@@ -15,9 +16,9 @@ public class User {
     String address;
     Bitmap profilePic;
     AVLTree caseSeqs;
-    String password ;
+    String password;
 
-    public User(){}
+    public User() {}
     public User(String applicant, UserRole userRole) {
         this.username = applicant;
         this.role = userRole;

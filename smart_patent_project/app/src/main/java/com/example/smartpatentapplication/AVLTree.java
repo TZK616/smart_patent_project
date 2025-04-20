@@ -99,6 +99,13 @@ public class AVLTree {
         inOrderHelper(node, result);
         return result;
     }
+
+    public List<Patent> inOrder() {
+        List<Patent> result = new ArrayList<>();
+        inOrderHelper(root, result);
+        return result;
+    }
+
     private void inOrderHelper(AVLNode node, List<Patent> list) {
         if (node != null) {
             inOrderHelper(node.left, list);
