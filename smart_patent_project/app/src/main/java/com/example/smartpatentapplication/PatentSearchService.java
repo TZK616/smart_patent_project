@@ -7,6 +7,7 @@ import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -154,6 +155,9 @@ public class PatentSearchService extends AppCompatActivity {
             // 7.  search
             List<Patent> matched = patentSearch.search(parsedQuery, filter, sortType);
 
+            if (matched.isEmpty()) {
+                Toast.makeText(PatentSearchService.this, "No matching patents found", Toast.LENGTH_SHORT).show();
+            }
             // 8. build PatentCard list
             for (Patent p : matched) {
                 cards.add(new PatentCard(
