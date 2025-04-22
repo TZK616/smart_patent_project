@@ -1,4 +1,4 @@
-# [G0 - Team Name] Report
+# [G06 - DHMZT] Report
 
 The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
 
@@ -16,7 +16,8 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 ## Table of Contents
 
-1. [Team Members and Roles](#team-members-and-roles)
+1. [Schedule of activities](#schedule-of-activities)
+2. [Team Members and Roles](#team-members-and-roles)
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
 4. [Application UML](#application-uml)
@@ -34,18 +35,23 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 - Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
    - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
-   - Username: comp2100@anu.edu.au	Password: comp2100 [ ] // TODO: check if done
-   - Username: comp6442@anu.edu.au	Password: comp6442 [ ] // TODO: check if done
+   - Username: comp2100@anu.edu.au	Password: comp2100 [x]
+   - Username: comp6442@anu.edu.au	Password: comp6442 [x]
+
+## Schedule of activities
+![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID   |  Name  |   Role |
-|:------|:------:|-------:|
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
-| [uid] | [name] | [role] |
+| UID        |      Name       |                                                                                                                                                                                                                             Role |
+|:-----------|:---------------:|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| [u7988619] |   [Wenyu DAI]   |                                                         [Project Manager overseeing the entire progress and app development, consolidating UML, data structure, Firebase data, Firebase connection, auto reject, meeting minute] |
+| [u7900816] | [Jingwen ZHANG] |                                                                            [login function, FB authority, state design pattern, factory design pattern, DAO design pattern, preparing final report for the team, meeting minute] |
+| [u7996236] |  [Tilun MENG]   |                                                                                                             [user profile, user data, UI initial design, data stream, auto reject, AVL tree, DAO design pattern, meeting minute] |
+| [u7873868] |  [Zikang TANG]  |                                                                                 [search function including precise search function and fuzzy search function, data structure, data stream, AVL tree, UML design, meeting minute] |
+| [u6285151] |   [Hannah HU]   |                              [patent page, UI initial design, UI consolidation and adjustment, UI orientation, toast function reporting error messages, DAO design pattern, preparing final report for the team, meeting minute] |
+
 
 
 ## Summary of Individual Contributions
@@ -65,72 +71,262 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 *Here is an example: (Note that you should remove the entire section (e.g. "others") if it is not applicable)*
 
-1. **UID1, Name1**  I have 30% contribution, as follows: <br>
+1. **u7988619, Wenyu DAI**  I have 20% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - Feature A1, A2, A3 - class Dummy: [Dummy.java](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java)
-    - XYZ Design Pattern -  class AnotherClass: [functionOne()](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43), [function2()](the-URL)
-    - ... (any other contribution in the code, including UI and data files) ... [Student class](../src/path/to/class/Student.java), ..., etc.*, [LanguageTranslator class](../src/path/to/class/LanguageTranslator.java): function1(), function2(), ... <br><br>
+    - Feature DataFiles, Extra Feature Transaction Approval, Extra Feature FB persistent data 
+      - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
+      - class FirebaseService:  [FirebaseService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebaseService.java?ref_type=heads)
+      - class ApplicantPatentLog: [ApplicantPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantPatentLog.java?ref_type=heads)
+      - class ApplicantProfile: [ApplicantProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantProfile.java?ref_type=heads)
+      - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+    - DAO Design Pattern 
+      -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
+      - class user_data: [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/assets/user_data.json?ref_type=heads)
+      - class patent_data: [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/assets/patent_data.json?ref_type=heads)
+      - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+      - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+      - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+      - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
 
   - **Code and App Design** 
-    - [What design patterns, data structures, did the involved member propose?]*
-    - [UI Design. Specify what design did the involved member propose? What tools were used for the design?]* <br><br>
+    - [DAO design pattern, FB data structures, FB persistent data, JSON data preparation]
+    - [UML design and consolidation and final determination, overseeing the UML and each team member's development and progress] <br><br>
 
   - **Others**: (only if significant and significantly different from an "average contribution") 
-    - [Report Writing?] [Slides preparation?]*
-    - [You are welcome to provide anything that you consider as a contribution to the project or team.] e.g., APK, setups, firebase* <br><br>
+    - [Project management - overseeing development progress, allocation and adjusting tasks allocated to each team member]
+    - [Chairing team meeting and preparing meeting minute]
+    - [Overseeing each team member's branch and assessing each team member's merge request]
+    - [FB data connection and data structure]
+    - [MainActivity connecting to other pages]
+    - [Git Lab management]
+    - [code review] <br><br>
 
-2. **UID2, Name2**  I have xx% contribution, as follows: <br>
-  - ...
+2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature Login, Extra Feature FB Authority
+      - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
+      - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+      - class ApplicantState: [ApplicantState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java?ref_type=heads)
+      - class ApproverState: [ApproverState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java?ref_type=heads)
+      - class GuestState: [GuestState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java?ref_type=heads)
+      - class UserState: [UserState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java?ref_type=heads)
+      - class UserStateFactory: [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
+      - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+      - class AuthenticationService: [AuthenticationService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AuthenticationService.java?ref_type=heads)
+      - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
+    - DAO Design Pattern
+      -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - State Design Pattern
+      - class ApplicationState: [ApplicationState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicationState.java?ref_type=heads)
+      - class ApproverState: [ApproverState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java?ref_type=heads)
+      - class GuestState: [GuestState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java?ref_type=heads)
+      - class UserState: [UserState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java?ref_type=heads)
+      - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+    - Factory Design Pattern
+      - class UserStateFactory: [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
+      - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
+      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+      - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
+      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
 
+- **Code and App Design**
+    - [Factory design pattern, FB Authority, State design pattern, DAO design pattern]
+    - [UML initial design] <br><br>
 
+- **Others**: (only if significant and significantly different from an "average contribution")
+    - [Preparing meeting minute]
+    - [Preparing final team report] 
+    - [Preparing schedule of activities] <br><br>
+  
+3. **u7996236, Tilun MENG**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature Login, Extra Feature FB Authority
+        - class AVLNode: [AVLNode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads)
+        - class AVLTree: [AVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads)
+        - class ApplicantPatentLog: [ApplicantPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantPatentLog.java?ref_type=heads)
+        - class ApplicantProfile: [ApplicantProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantProfile.java?ref_type=heads)
+        - class PatentLog: [PatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLog.java?ref_type=heads)
+        - class PatentLogAdapter: [PatentLogAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
+        - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
+        - class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+        - class UserRole: [UserRole.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserRole.java?ref_type=heads)
+        - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
+        - class UserTest: [UserTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads)
+        - class AVLTreeTest: [AVLTreeTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/AVLTreeTest.java?ref_type=heads)
+    - DAO Design Pattern
+        -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
+        - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+        - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+        - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+        - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+        - class item_patent_log: [item_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/item_patent_log.xml?ref_type=heads)
+        - build.gradle: [build.gradle.kts](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/build.gradle.kts?ref_type=heads)<br><br>
+
+- **Code and App Design**
+    - [FB data structures, FB persistent data]
+    - [DAO design pattern]
+    - [UML initial design] 
+  
+- **Others**: (only if significant and significantly different from an "average contribution")
+    - [Preparing meeting minute] <br><br>
+
+4. **u7873868, Zikang TANG**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature Login, Extra Feature FB Authority
+        - class InvertedIndexAVLTree: [InvertedIndexAVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads)
+        - class InvertedIndexLoader: [InvertedIndexLoader.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexLoader.java?ref_type=heads)
+        - class InvertedIndexSaver: [InvertedIndexSaver.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexSaver.java?ref_type=heads)
+        - class JsonPatentData: [JsonPatentData.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/JsonPatentData.java?ref_type=heads)
+        - class ParsedQuery: [ParsedQuery.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ParsedQuery.java?ref_type=heads)
+        - class PatentCard: [PatentCard.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentCard.java?ref_type=heads)
+        - class PatentCardAdapter: [PatentCardAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentCardAdapter.java?ref_type=heads)
+        - class PatentDataLoader: [PatentDataLoader.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentDataLoader.java?ref_type=heads)
+        - class PatentSearch: [PatentSearch.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentSearch.java?ref_type=heads)
+        - class PatentSearchService: [PatentSearchService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentSearchService.java?ref_type=heads)
+        - class QueryTokenizer: [QueryTokenizer.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryTokenizer.java?ref_type=heads)
+        - class QueryParser: [QueryParser.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryParser.java?ref_type=heads)
+        - class SearchFilter: [SearchFilter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/SearchFilter.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
+        - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_patent_search_service.xml?ref_type=heads)
+        - class item_patent_card: [item_patent_card.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/item_patent_card.xml?ref_type=heads)<br><br>
+
+- **Code and App Design**
+    - [FB data structures, FB persistent data]
+    - [UML initial design] <br><br>
+
+- **Others**: (only if significant and significantly different from an "average contribution")
+    - [Preparing meeting minute] <br><br>
+
+5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
+- **Code Contribution in the final App**
+    - Feature Login, Extra Feature FB Authority
+        - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
+        - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
+        - class PatentActivity: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
+        - class PatentFormMode: [PatentFormMode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentFormMode.java?ref_type=heads)
+        - class PatentStatus: [JsonPatentData.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentStatus.java?ref_type=heads)
+        - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
+        - class PatentTest: [PatentTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/PatentTest.java?ref_type=heads)
+    - DAO Design Pattern
+        -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
+        - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+        - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+        - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+        - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
+        - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_approver_view.xml?ref_type=heads)
+        - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_editable_view.xml?ref_type=heads)
+        - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_form_view.xml?ref_type=heads)
+        - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_public_view.xml?ref_type=heads)
+        - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_submitted_view.xml?ref_type=heads)
+        - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_patent_search_service.xml?ref_type=heads)
+        - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
+        - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+        - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+        - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
+        - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_approver_view.xml?ref_type=heads)
+        - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_editable_view.xml?ref_type=heads)
+        - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_form_view.xml?ref_type=heads)
+        - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_public_view.xml?ref_type=heads)
+        - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_submitted_view.xml?ref_type=heads)
+        - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_patent_search_service.xml?ref_type=heads)
+        - build.gradle: [build.gradle.kts](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/build.gradle.kts?ref_type=heads)
+        <br><br>
+
+- **Code and App Design**
+    - [FB data structures, FB persistent data]
+    - [DAO design pattern]
+    - [UML initial design] <br><br>
+
+- **Others**: (only if significant and significantly different from an "average contribution")
+    - [Preparing meeting minute]
+    - [Chairing team meeting]
+    - [Preparing final team report]
+    - [Preparing schedule of activities]<br><br>
 
 ## Application Description
 
 *[What is your application, what does it do? Include photos or diagrams if necessary]*
 
-*Here is a pet specific application example*
+Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. The app offers the following key features:
 
-*PetBook is a social media application specifically targetting pet owners... it provides... certified practitioners, such as veterians are indicated by a label next to their profile...*
+Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
+
+Patent Registration: Signed up users (such as lawyers and general users) can submit new patent applications through a guided form.
+
+Patent Management: Users can view or withdraw their submitted patent applications, depending on their role and permissions.
+
+Login-Based Access Control: Sensitive features like registering patent and managing patent are only available after secure login, while patent search is available to anyone including guest users.
+
+This app is ideal for government such as IP Australia to enhance efficiency in terms of managing and overseeing patent registration and management, and for individuals and professionals who want to streamline their patent-related tasks with a smart, structured, and role-aware interface.
+
+![APP.png](media%2F_examples%2FAPP.png)
 
 ### Problem Statement
+The purpose of the Smart Patent Application is to enhance the efficiency, transparency, and accessibility of the government’s patent registration and management process. By providing a digital platform that streamlines patent search, submission, and monitoring, the application reduces administrative burdens, shortens processing times, and minimizes errors associated with manual systems.
 
-*[Problem statement that defines the purpose of your App]*
+This system not only empowers inventors with a more convenient way to interact with the patent system, but also strengthens public trust in government services. Through smart design and user role differentiation, the app supports better communication, faster decision-making, and improved data integrity — ultimately contributing to a more responsive and service-oriented public administration.
 
+By modernizing intellectual property workflows, the application serves the dual purpose of advancing national innovation capabilities and delivering tangible benefits to citizens, aligning with broader goals of digital government transformation and public good.
 
 ### Application Use Cases and/or Examples
 
 *[Provide use cases and examples of people using your application. Who are the target users of your application? How do the users use your application?]*
 
-*Here is a pet training application example*
+Targets Users including general public users and government approvers
 
-*Molly wants to inquiry about her cat, McPurr's recent troublesome behaviour*
-1. *Molly notices that McPurr has been hostile since...*
-2. *She makes a post about... with the tag...*
-3. *Lachlan, a vet, writes a reply to Molly's post...*
-4. ...
-5. *Molly gives Lachlan's reply a 'tick' response*
+* General public users can search for and view existing patents without logging in.
+* This is to allow general public users to check if similar ideas have been patented, conduct research, or browse recent innovations.
+* Signed up users can submit and manage their own patent applications.
+* This is to allow signed up users to register new patents and manage submitted applications, including withdrawing them if needed.
+* Approvers such as staff from IP Australia can review submitted patent applications and make approval or rejection decisions based on criteria.
 
-*Here is a map navigation application example*
+**Use Case 1**: Search for an existing patent
+Target User: General user (no login required)
+Scenario: The target user wants to verify whether a patent already exists for a certain idea or technology.
+1. Open the app and access the search bar on the homepage.
+2. Enter a keyword or patent number.
+3. Browse the list of matching patents and view their details.
+4. Outcome: The user gains information on existing patents and avoids duplicate submissions.
 
-*Targets Users: Drivers*
+**Use Case 2**: Register a new patent
+Target User: signed up user (login required)
+Scenario: The target user wants to submit a new patent application.
+1. Signed up user logging into their account.
+2. Navigate to the “Register Patent” page.
+3. Fill in the required details (title etc).
+4. Click “Submit” to submit the application request.
+5. Outcome: The patent application is submitted and enters the review queue for approval.
 
-* *Users can use it to navigate in order to reach the destinations.*
-* *Users can learn the traffic conditions*
-* ...
+**Use Case 3**: Withdraw a submitted patent application
+Target User: signed up user (login required)
+Scenario: The target user wants to withdraw a submitted patent application that is no longer needed or was submitted by mistake.
+1. Signed up user logging into their account.
+2. Navigate to the “Profile” page.
+3. Access the list of submitted patents.
+4. Select the patent to withdraw.
+5. Click the “Withdraw” button.
+6. Outcome: The application status is updated to “Withdrawn” and it will not proceed to review.
 
-*Target Users: Those who want to find some good restaurants*
-
-* *Users can find nearby restaurants and the application can give recommendations*
-* ...
-
-*List all the use cases in text descriptions or create use case diagrams. Please refer to https://www.visual-paradigm.com/guide/uml-unified-modeling-language/what-is-use-case-diagram/ for use case diagram.*
-
+**Use Case 4**: Approve or reject patent applications
+Target User: approver
+Scenario: The approver wants to review and assess submitted patent applications.
+1. Approver logging into their account.
+2. Navigate to the “Profile” page.
+3. Access the list of submitted patents for assessment decisions.
+4. Select the patent application to review.
+5. Click the “Approve” or "Reject" button.
+6. Outcome: The application's status is updated and the applicant is notified of the decision.
 <hr> 
 
 ### Application UML
 
-![ClassDiagramExample](media/_examples/ClassDiagramExample.png) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
+![ClassDiagramExample](media/_examples/UML.png) <br>
 
 <hr>
 
@@ -143,6 +339,15 @@ This is an important section of your report and should include all technical dec
 - Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
 
 - Details about the design patterns used (where in the code, justification of the choice, etc)
+  - Factory Design Pattern:class UserStateFactory
+    - is used to create different types of UserState objects in the app
+    - When calling the UserStateFactory.createUserState() method, the caller does not need to know any internal logic about how the user's role or login status is evaluated. This abstraction achieves two main design goals: encapsulation of internal logic and clear role separation.
+  - State Design Pattern: class UserState, class GuestState, class ApplicationState, class ApproverState
+    - is used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)
+    - This cleanly separates role-based behavior from UI logic. It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
+  - DAO Design Pattern: class UserDAO
+    - is responsible for abstracting and encapsulating all access to user-related data stored in the database. Data can be accessed indirectly through the UserDAO.
+    - This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
 
 *Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
 
@@ -292,16 +497,14 @@ Feature Category: Firebase Integration <br>
 ## Team Management
 
 ### Meeting Minutes
-* Link to the minutes of your meetings like above. There must be at least 4 team meetings.
-  (each committed within 2 days after the meeting)
-* Your meetings should also have a reasonable date spanning across Week 6 to 11.*
+*Link to the minutes of your meetings like above. There must be at least 4 team meetings.
+  (each committed within 2 days after the meeting)*
+*Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- *[Team Meeting 1](link_to_md_file.md)*
-- ...
-- ...
-- [Team Meeting 4](link_to_md_file.md)
-- ... (Add any descriptions if needed) ...
+- *[Team Meeting 1]([TeamMeeting1.md](Meeting%20minute%2FTeamMeeting1.md))*
+- *[Team Meeting 1]([TeamMeeting2.md](Meeting%20minute%2FTeamMeeting2.md))*
+- *[Team Meeting 1]([TeamMeeting3.md](Meeting%20minute%2FTeamMeeting3.md))*
 
 <hr>
 

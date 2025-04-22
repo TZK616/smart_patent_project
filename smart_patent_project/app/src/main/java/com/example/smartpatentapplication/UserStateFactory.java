@@ -7,7 +7,7 @@ public class UserStateFactory {
         }
         switch (user.getRole()){
             case APPLICANT:
-                return new ApplicationState(user,userSession);
+                return new ApplicantState(user,userSession);
             case APPROVER:
                 return new ApproverState(user,userSession);
             default:

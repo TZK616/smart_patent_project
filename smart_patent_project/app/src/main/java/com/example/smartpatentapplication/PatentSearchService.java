@@ -2,10 +2,12 @@ package com.example.smartpatentapplication;
 
 import static android.text.util.Rfc822Tokenizer.tokenize;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.Toast;
 
@@ -29,18 +31,26 @@ public class PatentSearchService extends AppCompatActivity {
     private PatentSearch patentSearch;
     private QueryTokenizer queryTokenizer;
     private QueryParser queryParser;
-    private PatentCardAdapter adapter; //
+    private PatentCardAdapter adapter;
+    private ImageView homeBtn;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_patent_search_service);
+
+        // click home button to go back to home page
+        homeBtn = findViewById(R.id.btn_home);
+        homeBtn.setOnClickListener(v -> {
+            Intent intent = new Intent(PatentSearchService.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+        });
 
         // !!!!!
         //InvertedIndexAVLTree indexTree = new InvertedIndexAVLTree();
         InvertedIndexAVLTree indexTree = MainActivity.globalIndexTree;
-
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_patent_search_service);
 
         Map<String, Patent> patentMap = PatentDataLoader.loadPatentDatabase(getApplicationContext());
 

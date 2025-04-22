@@ -27,25 +27,18 @@
             android:exported="false"
             android:label="@string/title_activity_applicate_profile"
             android:theme="@style/Theme.SmartPatentApplication" />
-        <!--        <activity-->
-        <!--            android:name=".ApplicationProfile"-->
-        <!--            android:exported="false" />-->
-        <!--        <activity-->
-        <!--            android:name=".MainActivity2"-->
-        <!--            android:exported="false" />-->
         <activity
             android:name=".PatentActivity"
             android:exported="false" />
         <activity
             android:name=".PatentSearchService"
             android:exported="false"/>
-        <activity android:name=".LogInActivity" />
-<!--            <intent-filter>-->
-<!--                <action android:name="android.intent.action.MAIN" />-->
-
-<!--                <category android:name="android.intent.category.LAUNCHER" />-->
-<!--            </intent-filter>-->
-<!--        </activity>-->
+        <activity
+            android:name=".LogInActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ApplicantPatentLog"
+            android:exported="false" />
     </application>
 
 </manifest>

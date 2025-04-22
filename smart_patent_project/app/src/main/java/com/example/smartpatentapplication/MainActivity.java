@@ -23,7 +23,9 @@ public class MainActivity extends AppCompatActivity {
     private Button iconBeforeLogin;
     private ImageView iconAfterLogin;
     private ActivityResultLauncher<Intent> loginLauncher;
-
+    private UserSession userSession;
+    private UserState userState;
+    private User user;
 
     public static InvertedIndexAVLTree globalIndexTree;
 
@@ -89,25 +91,55 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // Connect user profile details after clicking profile picture
+        iconAfterLogin.setOnClickListener(v -> {
+            Log.d("MainActivity", "Launching Applicant Profile...");
+            Intent intent = new Intent(MainActivity.this, ApplicantProfile.class);
+            startActivity(intent);
+        });
+
         CardView register=findViewById(R.id.card_register);
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                UserSession userSession=UserSession.getInstance(MainActivity.this);
-                UserState userState=userSession.userState;
+                userSession=UserSession.getInstance(MainActivity.this);
+                userState=userSession.userState;
                 if (userState instanceof GuestState){
                     Toast.makeText(MainActivity.this, "Please log in!", Toast.LENGTH_SHORT).show();
                     Intent intent=new Intent(MainActivity.this, LogInActivity.class);
                     loginLauncher.launch(intent);
                 }
-                else if (userState instanceof ApplicationState){
-                    //will be done by hannah
+                else if (userState instanceof ApplicantState) {
+                    String username = userSession.getLoggedInUsername();
+                    if (username == null) {
+                        Toast.makeText(MainActivity.this, "Unexpected error: user not found", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
+                    Intent intent = new Intent(MainActivity.this, PatentActivity.class);
+                    intent.putExtra("EXTRA_MODE", PatentFormMode.EDITABLE_VIEW.name());
+                    intent.putExtra("LOGGED_IN_USERNAME", username);
+                    startActivity(intent);
                 }
                 else{
                     Toast.makeText(MainActivity.this, "You cannot register patent!", Toast.LENGTH_SHORT).show();
                 }
             }
         });
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        userSession=UserSession.getInstance(MainActivity.this);
+        user = userSession.user;
+        if (user == null) {
+            iconBeforeLogin.setVisibility(View.VISIBLE);
+            iconAfterLogin.setVisibility(View.GONE);
+        } else {
+            iconBeforeLogin.setVisibility(View.GONE);
+            iconAfterLogin.setVisibility(View.VISIBLE);
+        }
     }
 
 }
