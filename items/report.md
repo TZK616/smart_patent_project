@@ -326,7 +326,7 @@ Scenario: The approver wants to review and assess submitted patent applications.
 
 ### Application UML
 
-![ClassDiagramExample](media/_examples/UML.png) <br>
+![ClassDiagramExample](media/_examples/UMLupdated.png) <br>
 
 <hr>
 
