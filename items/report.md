@@ -369,9 +369,40 @@ Here is a partial (short) example for the subsection `Data Structures`:*
       * *We don't need to access the item by index for xxx feature because...*
       * For the (part), the data ... (characteristics) ...
 
-2. ...
+2. **Inverted Index AVL Tree**
+    * **Objective**: Used for storing keywords and their corresponding patent IDs to support fast keyword search and boolean queries.
+    * **Code Locations**:
+        * Defined in [`InvertedIndexAVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java#L9-165)
+        * Logic implemented in methods like [`insertToken(String token, String id)`](url) and [`search(List<String> tokens)`](url)
+    * **Reasons**:
+        * Maintains balanced tree structure with O(log n) complexity for insertions and lookups even as data grows
+        * More suitable than hash structures for ordered traversal, enabling features like autocomplete and range queries
+        * Easily extendable for fuzzy search and typo tolerance (e.g., using Levenshtein distance)
 
-3. ...
+---
+
+3. **Query Tokenizer**
+* **Objective**: Used to split raw user input into standardized tokens such as keywords and logical operators (AND, OR, NOT)
+* **Code Locations**:
+* Defined in [`QueryTokenizer.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryTokenizer.java#L6-16)
+* Core method: [`tokenize(String input)`](url)
+* **Reasons**:
+* A critical first step in search logic, ensuring consistent interpretation of user queries
+* Customizable for handling special patterns like quoted phrases, wildcard terms, and fuzzy tokens
+
+---
+
+4. **Query Parser**
+* **Objective**: Used to analyze the token list and determine whether the search query includes temporal constraints (e.g., year filters), enabling conditional filtering of the patent data.
+* **Code Locations**:
+* Defined in [`QueryParser.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryParser.java#L9-46)
+* Core method: [`parse(List<String> tokens)`](url), which returns a `ParsedQuery` object that includes keyword list and optional time filters
+* **Reasons**:
+* Extracts semantic elements from query input to distinguish between pure keyword search and time-constrained queries
+* Enables flexible search logic: if a time constraint is detected, the system filters results by year; otherwise, it searches across the full dataset
+* Improves search relevance by incorporating both textual and temporal dimensions into the query structure
+
+5...
 
 <hr>
 
