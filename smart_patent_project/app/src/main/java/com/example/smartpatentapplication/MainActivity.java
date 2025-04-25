@@ -10,7 +10,6 @@ import android.widget.LinearLayout;
 import android.content.Intent;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContract;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -110,9 +109,16 @@ public class MainActivity extends AppCompatActivity {
                     Intent intent=new Intent(MainActivity.this, LogInActivity.class);
                     loginLauncher.launch(intent);
                 }
-                else if (userState instanceof ApplicationState){
-                    Toast.makeText(MainActivity.this, "Create new patent!", Toast.LENGTH_SHORT).show();
+                else if (userState instanceof ApplicantState) {
+                    String username = userSession.getLoggedInUsername();
+                    if (username == null) {
+                        Toast.makeText(MainActivity.this, "Unexpected error: user not found", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+
                     Intent intent = new Intent(MainActivity.this, PatentActivity.class);
+                    intent.putExtra("EXTRA_MODE", PatentFormMode.EDITABLE_VIEW.name());
+                    intent.putExtra("LOGGED_IN_USERNAME", username);
                     startActivity(intent);
                 }
                 else{

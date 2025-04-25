@@ -1,15 +1,5 @@
 package com.example.smartpatentapplication;
 
-import android.content.Context;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-
 public class GuestState extends UserState{
     public GuestState(UserSession userSession) {
         super(userSession);
@@ -22,7 +12,7 @@ public class GuestState extends UserState{
         if(user!=null && password.equals(user.getPassword())){
             userSession.user=user;
             if (user.getRole() == UserRole.APPLICANT) {
-                UserState nextState = new ApplicationState(user, userSession);
+                UserState nextState = new ApplicantState(user, userSession);
                 userSession.setState(nextState);
                 return true;
             }

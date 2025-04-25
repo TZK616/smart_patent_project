@@ -1,8 +1,8 @@
 package com.example.smartpatentapplication;
 
-public class ApplicationState extends UserState{
+public class ApplicantState extends UserState{
     User user;
-    public ApplicationState(User user,UserSession userSession) {
+    public ApplicantState(User user, UserSession userSession) {
         super(userSession);
         this.user=user;
     }
