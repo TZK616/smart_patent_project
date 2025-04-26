@@ -8,7 +8,7 @@ public abstract class UserState {
     }
 
     public void search(){}
-    public abstract boolean login(String username,String password);
+    public abstract void login(User user);
     public abstract boolean request(Patent patent);
     public abstract boolean withdraw(Patent patent);
     public abstract boolean approve(Patent patent);

@@ -8,9 +8,8 @@ public class ApproverState extends UserState{
     }
 
     @Override
-    public boolean login(String username,String password) {
+    public void login(User user) {
         System.out.println("You have logged in!");
-        return false;
     }
 
     @Override
