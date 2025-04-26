@@ -16,8 +16,6 @@ public class FirebaseService {
 
     private static FirebaseService instance;
     private FirebaseFirestore db;
-
-    // singleton
     private FirebaseService() {
         db = FirebaseFirestore.getInstance();
     }
@@ -31,7 +29,11 @@ public class FirebaseService {
     }
 
     // for async functions
-    public interface FirestoreCallback {
-        void onCallback(List<String> docIds);
+    public interface FirestoreCallback<T> {
+        void onCallback(T result);
+    }
+
+    public FirebaseFirestore getDb() {
+        return db;
     }
 }
