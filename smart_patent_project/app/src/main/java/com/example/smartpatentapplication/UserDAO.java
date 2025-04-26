@@ -23,14 +23,14 @@ import java.util.*;
 public class UserDAO {
     private FirebaseFirestore dataBase;
 
-    private User user;
+//    private User user;
 
     public UserDAO() {
         dataBase=FirebaseFirestore.getInstance();
     }
 
 
-    public User getUserByUsername(String targetUsername){
+    public void getUserByUsername(String targetUsername,UserCallback callback){
         DocumentReference docRef=dataBase.collection("users").document(targetUsername);
         docRef.get().addOnSuccessListener(documentSnapshot -> {
             if (documentSnapshot.exists()){
@@ -39,6 +39,7 @@ public class UserDAO {
                 String role = documentSnapshot.getString("role");
                 String address = documentSnapshot.getString("address");
                 String avatar = documentSnapshot.getString("avatar");
+                User user=new User();
                 user.setUsername(username);
                 user.setPassword(password);
                 user.setRole(UserRole.valueOf(role));
@@ -47,12 +48,18 @@ public class UserDAO {
 //                Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
 //                user.setProfilePic(bitmap);
 //                user.setCaseSeqs(updateTree(context, user));
+                callback.onUserRetrieved(user);
             }
             else{
-                user=null;
+                callback.onUserRetrieved(null);
             }
+        }).addOnFailureListener(e -> {
+            callback.onUserRetrieved(null);
         });
-        return user;
+    }
+
+    public interface UserCallback {
+        void onUserRetrieved(User user);
     }
 
 
@@ -205,9 +212,9 @@ public class UserDAO {
     /**
      *  just for test  -----------------------------------
      */
-    public User getUser() {
-        return user;
-    }
+//    public User getUser() {
+//        return user;
+//    }
 
 }
 

@@ -26,18 +26,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LogInActivity extends AppCompatActivity {
     private FirebaseAuth auth;
-    private FirebaseFirestore dataBase;
-
-    public void onStart() {
-        super.onStart();
-        FirebaseUser currentUser = auth.getCurrentUser();
-        if(currentUser != null){
-            // if user has already logged in,jump to MainActivity
-            Intent intent=new Intent(LogInActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        }
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +38,6 @@ public class LogInActivity extends AppCompatActivity {
             return insets;
         });
         auth=FirebaseAuth.getInstance();
-        dataBase=FirebaseFirestore.getInstance();
 
         ImageView home=findViewById(R.id.home);
         home.setOnClickListener(new View.OnClickListener() {
@@ -76,15 +63,24 @@ public class LogInActivity extends AppCompatActivity {
                         public void onComplete(@NonNull Task<AuthResult> task) {
                             if (task.isSuccessful()) {
                                 Toast.makeText(LogInActivity.this, "Login Succeeded!", Toast.LENGTH_SHORT).show();
-                                User user=authService.authenticate(username);
-                                userSession.login(user);
-                                Intent intent=new Intent(LogInActivity.this, MainActivity.class);
-                                startActivity(intent);
-                                finish();
+                                authService.authenticate(username, new AuthenticationService.AuthenticationCallback() {
+                                    @Override
+                                    public void onAuthenticated(User user) {
+                                        if (user!=null){
+                                            Toast.makeText(LogInActivity.this, "Hello, "+user.getUsername()+"!", Toast.LENGTH_SHORT).show();
+                                            userSession.login(user);
+                                            Intent intent=new Intent(LogInActivity.this, MainActivity.class);
+                                            startActivity(intent);
+                                            finish();
+                                        }
+                                        else{
+                                            Toast.makeText(LogInActivity.this, "User data not found.", Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+                                });
                             }
                             else {
-                                Toast.makeText(LogInActivity.this, "Authentication failed.",
-                                        Toast.LENGTH_SHORT).show();
+                                Toast.makeText(LogInActivity.this, "Authentication failed.", Toast.LENGTH_SHORT).show();
                             }
                         }
                     });

@@ -6,7 +6,16 @@ public class AuthenticationService {
         userDAO=new UserDAO();
     }
 
-    public User authenticate(String username){
-        return userDAO.getUserByUsername(username);
+    public void authenticate(String username, AuthenticationCallback callback){
+        userDAO.getUserByUsername(username, new UserDAO.UserCallback() {
+            @Override
+            public void onUserRetrieved(User user) {
+                callback.onAuthenticated(user);
+            }
+        });
+    }
+
+    public interface AuthenticationCallback {
+        void onAuthenticated(User user);
     }
 }

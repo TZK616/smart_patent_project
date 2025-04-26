@@ -33,8 +33,9 @@ public class UserSession {
     public void search(){}
     
     public void login(User user){
-       UserState newState=UserStateFactory.createUserState(user,this);
-       setState(newState);
+        this.user=user;
+        UserState newState=UserStateFactory.createUserState(user,this);
+        setState(newState);
     }
 
     public void setUser(User user){
