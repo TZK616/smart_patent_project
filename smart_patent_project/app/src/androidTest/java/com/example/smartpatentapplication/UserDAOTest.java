@@ -30,7 +30,7 @@ public class UserDAOTest {
     @Before
     public void setup() {
         context = ApplicationProvider.getApplicationContext();
-        userDAO = new UserDAO(context, TEST_USERNAME);
+//        userDAO = new UserDAO(context, TEST_USERNAME);
     }
 
     @Test
