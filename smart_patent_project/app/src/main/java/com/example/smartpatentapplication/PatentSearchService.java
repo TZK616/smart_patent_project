@@ -20,6 +20,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -52,34 +55,38 @@ public class PatentSearchService extends AppCompatActivity {
         //InvertedIndexAVLTree indexTree = new InvertedIndexAVLTree();
         InvertedIndexAVLTree indexTree = MainActivity.globalIndexTree;
 
-        Map<String, Patent> patentMap = PatentDataLoader.loadPatentDatabase(getApplicationContext());
+        //Map<String, Patent> patentMap = PatentDataLoader.loadPatentDatabase(getApplicationContext());
 
-        patentSearch = new PatentSearch(indexTree, patentMap);
+        //patentSearch = new PatentSearch(indexTree, patentMap);
+        patentSearch = new PatentSearch(indexTree);
         queryTokenizer = new QueryTokenizer();
         queryParser = new QueryParser();
 
-        List<Patent> defaultList = new ArrayList<>(patentMap.values());
+        //show initial state with 20 patents
 
-        defaultList.sort((a, b) -> {
-            if (a.getApproveDate() == null || b.getApproveDate() == null) return 0;
-            return b.getApproveDate().compareTo(a.getApproveDate());
-        });
+//        List<Patent> defaultList = new ArrayList<>(patentMap.values());
+//
+//        defaultList.sort((a, b) -> {
+//            if (a.getApproveDate() == null || b.getApproveDate() == null) return 0;
+//            return b.getApproveDate().compareTo(a.getApproveDate());
+//        });
+//
+//        defaultList = defaultList.subList(0, Math.min(20, defaultList.size()));
+//
+//        List<PatentCard> cards = new ArrayList<>();
+//
+//        cards.clear();
+//        for (Patent p : defaultList) {
+//            cards.add(new PatentCard(
+//                    p.getTitle(),
+//                    p.getApplicateNumber(),
+//                    p.getApplicant().getUsername()
+//            ));
+//        }
 
-        defaultList = defaultList.subList(0, Math.min(20, defaultList.size()));
-
-        List<PatentCard> cards = new ArrayList<>();
-
-        cards.clear();
-        for (Patent p : defaultList) {
-            cards.add(new PatentCard(
-                    p.getTitle(),
-                    p.getApplicateNumber(),
-                    p.getApplicant().getUsername()
-            ));
-        }
         //  1. find RecyclerView
         RecyclerView recyclerView = findViewById(R.id.patent_list);
-        
+        List<PatentCard> cards = new ArrayList<>();
         adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
@@ -163,27 +170,77 @@ public class PatentSearchService extends AppCompatActivity {
 
             cards.clear();
             // 7.  search
-            List<Patent> matched = patentSearch.search(parsedQuery, filter, sortType);
+            List<String> matchedIds = patentSearch.searchForIds(parsedQuery, filter, sortType);
 
-            if (matched.isEmpty()) {
-                Toast.makeText(PatentSearchService.this, "No matching patents found", Toast.LENGTH_SHORT).show();
-            }
-            // 8. build PatentCard list
-            for (Patent p : matched) {
-                cards.add(new PatentCard(
-                        p.getTitle(),
-                        p.getApplicateNumber() ,
-                        p.getApplicant().getUsername()
-                ));
-            }
-            adapter.notifyDataSetChanged();
+            FirebasePatentDAO.getPatentsByIds(matchedIds, patents -> {
+                // 1. select useful patents
+                List<Patent> filtered = new ArrayList<>();
+                for (Patent p : patents) {
+                    if (p.getApproveDate() != null && filter.matches(p)) {
+                        filtered.add(p);
+                    }
+                }
+
+                // 2. sort
+                if ("bytime".equalsIgnoreCase(sortType)) {
+                    filtered.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // by time dsc
+                }
+
+                // 3. build UI cards.
+                for (Patent p : filtered) {
+                    cards.add(new PatentCard(
+                            p.getTitle(),
+                            p.getApplicateNumber(),
+                            p.getApplicant().getUsername()
+                    ));
+                }
+                adapter.notifyDataSetChanged();
+            });
+
+//            if (matched.isEmpty()) {
+//                Toast.makeText(PatentSearchService.this, "No matching patents found", Toast.LENGTH_SHORT).show();
+//            }
+//            // 8. build PatentCard list
+//            for (Patent p : matched) {
+//                cards.add(new PatentCard(
+//                        p.getTitle(),
+//                        p.getApplicateNumber() ,
+//                        p.getApplicant().getUsername()
+//                ));
+//            }
+//            adapter.notifyDataSetChanged();
 
         });
 
-        // 3. set Adapter
         //PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
         adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
+
+        // initially add 20 newest patents
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("patents")
+                .orderBy("publicationDate", Query.Direction.DESCENDING)
+                .limit(20)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    List<PatentCard> initialCards = new ArrayList<>();
+                    for (DocumentSnapshot doc : snapshot) {
+                        Patent p = FirebasePatentDAO.parsePatentFromDoc(doc);
+                        if (p != null && p.getApproveDate() != null) {
+                            initialCards.add(new PatentCard(
+                                    p.getTitle(),
+                                    p.getApplicateNumber(),
+                                    p.getApplicant().getUsername()
+                            ));
+                        }
+                    }
+                    cards.clear();
+                    cards.addAll(initialCards);
+                    adapter.notifyDataSetChanged();
+                })
+                .addOnFailureListener(e -> Log.e("PatentSearch", "Failed to load default list", e));
+
+
     }
 }

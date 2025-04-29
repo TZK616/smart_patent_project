@@ -48,19 +48,24 @@ public class MainActivity extends AppCompatActivity {
         Log.d("MainActivity", "Starting...");
 
         // Initialize the inverted index (with file size check)
-        if (globalIndexTree == null) {
-            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
-
-            if (localIndex.exists() && localIndex.length() > 10) {
-                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
-                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
-            } else {
-                Log.d("MainActivity", "Loading index from assets");
-                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
-                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
-                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
-            }
-        }
+//        if (globalIndexTree == null) {
+//            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
+//
+//            if (localIndex.exists() && localIndex.length() > 10) {
+//                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
+//                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
+//            } else {
+//                Log.d("MainActivity", "Loading index from assets");
+//                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
+//                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
+//                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
+//            }
+//        }
+        Log.d("MainActivity", "Loading index from Firebase...");
+        InvertedIndexFirebaseLoader.loadFromFirebase(tree->{
+            globalIndexTree = tree;
+            Log.d("MainActivity", "Inverted index loaded into memory with keywords.");
+        });
 
         // Click to jump to the patent search interface
         LinearLayout layout = findViewById(R.id.layout_patent_search);
