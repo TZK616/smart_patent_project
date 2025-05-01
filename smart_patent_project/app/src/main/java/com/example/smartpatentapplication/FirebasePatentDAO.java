@@ -112,10 +112,10 @@ public class FirebasePatentDAO {
     public static Patent parsePatentFromDoc(DocumentSnapshot doc) {
         try {
             String id = doc.getId();
-            String title = doc.getString("title");
-            String applicantName = doc.getString("applicantName");
-            String dateStr = doc.getString("publicationDate");
-            String statusStr = doc.getString("status");
+            String title = doc.getString("Title");
+            String applicantName = doc.getString("Applicant Name");
+            String dateStr = doc.getString("Application Date");
+            String statusStr = doc.getString("Status");
 
             Date approveDate = null;
             if (dateStr != null) {
@@ -123,7 +123,9 @@ public class FirebasePatentDAO {
             }
 
             User applicant = new User(applicantName, UserRole.APPLICANT);
-            PatentStatus status = PatentStatus.valueOf(statusStr != null ? statusStr : "APPROVED");
+            PatentStatus status = PatentStatus.valueOf(
+                    statusStr != null ? statusStr.toUpperCase() : "APPROVED"
+            );
 
             return new Patent(title, applicant, id, null, approveDate, status);
 

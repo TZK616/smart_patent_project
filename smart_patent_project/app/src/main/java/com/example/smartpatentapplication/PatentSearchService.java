@@ -36,6 +36,7 @@ public class PatentSearchService extends AppCompatActivity {
     private QueryParser queryParser;
     private PatentCardAdapter adapter;
     private ImageView homeBtn;
+    private List<PatentCard> cards = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -86,7 +87,7 @@ public class PatentSearchService extends AppCompatActivity {
 
         //  1. find RecyclerView
         RecyclerView recyclerView = findViewById(R.id.patent_list);
-        List<PatentCard> cards = new ArrayList<>();
+//        List<PatentCard> cards = new ArrayList<>();
         adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
@@ -135,10 +136,13 @@ public class PatentSearchService extends AppCompatActivity {
             Log.d("PatentSearch", "Search button clicked");
             // 1. get search string
             String rawQuery = queryInput.getText().toString().trim();
+            Log.d("PatentSearch", "Raw query: " + rawQuery);
 
             // 2. tokenize + parse
             List<String> tokens = queryTokenizer.tokenize(rawQuery);
+            Log.d("PatentSearch", "Tokens: " + tokens);
             ParsedQuery parsedQuery = queryParser.parse(tokens);
+            Log.d("PatentSearch", "Parsed query: " + parsedQuery);
 
             // 3. get start year
             Integer startYear = null;
@@ -156,23 +160,57 @@ public class PatentSearchService extends AppCompatActivity {
 
             // 5. build SearchFilter
             SearchFilter filter = new SearchFilter();
-            if (startYear != null) {
-                List<Integer> years = new ArrayList<>();
-                for (int y = startYear; y <= Calendar.getInstance().get(Calendar.YEAR); y++) {
-                    years.add(y);
-                }
-                filter.setYears(years);
-            }
+//            if (startYear != null) {
+//                List<Integer> years = new ArrayList<>();
+//                for (int y = startYear; y <= Calendar.getInstance().get(Calendar.YEAR); y++) {
+//                    years.add(y);
+//                }
+//                filter.setYears(years);
+//            }
+//
+//            // 6. set ParsedQuery startyear
+//            parsedQuery.setStartYear(startYear);
+//            parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
 
-            // 6. set ParsedQuery startyear
-            parsedQuery.setStartYear(startYear);
-            parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
+            if (!"Select Year".equals(selectedYear)) {
+                try {
+                    startYear = Integer.parseInt(selectedYear);
+                    parsedQuery.setStartYear(startYear);
+                    parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
+
+                    List<Integer> years = new ArrayList<>();
+                    for (int y = startYear; y <= parsedQuery.getEndYear(); y++) {
+                        years.add(y);
+                    }
+                    filter.setYears(years);
+                } catch (NumberFormatException e) {
+                    Log.e("PatentSearch", "Invalid year selected: " + selectedYear);
+                }
+            } else {
+                parsedQuery.setStartYear(null);
+                parsedQuery.setEndYear(null);
+                // 这句很关键：清除年份过滤条件
+                filter.setYears(new ArrayList<>());
+            }
 
             cards.clear();
             // 7.  search
             List<String> matchedIds = patentSearch.searchForIds(parsedQuery, filter, sortType);
+            Log.d("PatentSearch", "Matched patent IDs: " + matchedIds);
+
+            if (matchedIds == null || matchedIds.isEmpty()) {
+                Log.d("PatentSearch", "No matches found.");
+                List<String> suggestions = patentSearch.suggestCorrections(rawQuery);
+                if (!suggestions.isEmpty()) {
+                    String suggestedQuery = String.join(" ", suggestions);
+                    Toast.makeText(this, "No results. Did you mean: " + suggestedQuery + "?", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(this, "No matching patents found", Toast.LENGTH_SHORT).show();
+                }
+            }
 
             FirebasePatentDAO.getPatentsByIds(matchedIds, patents -> {
+                Log.d("PatentSearch", "Firebase returned " + patents.size() + " patents");
                 // 1. select useful patents
                 List<Patent> filtered = new ArrayList<>();
                 for (Patent p : patents) {
@@ -187,13 +225,16 @@ public class PatentSearchService extends AppCompatActivity {
                 }
 
                 // 3. build UI cards.
+                //for (Patent p : patents) {
                 for (Patent p : filtered) {
+                    Log.d("PatentSearch", "Adding card for: " + p.getTitle());
                     cards.add(new PatentCard(
                             p.getTitle(),
                             p.getApplicateNumber(),
                             p.getApplicant().getUsername()
                     ));
                 }
+                Log.d("PatentSearch", "Total cards in list: " + cards.size());
                 adapter.notifyDataSetChanged();
             });
 
@@ -213,14 +254,14 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
         //PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
-        adapter = new PatentCardAdapter(this, cards);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(adapter);
+//        adapter = new PatentCardAdapter(this, cards);
+//        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+//        recyclerView.setAdapter(adapter);
 
         // initially add 20 newest patents
         FirebaseFirestore db = FirebaseFirestore.getInstance();
         db.collection("patents")
-                .orderBy("publicationDate", Query.Direction.DESCENDING)
+                .orderBy("Application Date", Query.Direction.DESCENDING)
                 .limit(20)
                 .get()
                 .addOnSuccessListener(snapshot -> {
