@@ -33,7 +33,10 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
         Log.d("Adapter", "Binding item at position: " + position);
         Patent patentDetail = patent.get(position);
         holder.title.setText(patentDetail.getTitle());
-        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + " | Status: " + patentDetail.getStatus());
+
+        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\nApplicant: " + patentDetail.getApplicant().getUsername() + " \nStatus: " + patentDetail.getStatus());
+
+
 
         holder.cardView.setOnClickListener(v -> {
             userSession = UserSession.getInstance(context.getApplicationContext());
