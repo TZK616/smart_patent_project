@@ -42,6 +42,9 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             userSession = UserSession.getInstance(context.getApplicationContext());
             userSession.setPatent(patentDetail);
             Intent intent = new Intent(context, PatentActivity.class); //  target page class.
+            intent.putExtra("EXTRA_USERNAME", userSession.getLoggedInUsername());
+            intent.putExtra("EXTRA_TITLE", patentDetail.getTitle());
+            intent.putExtra("EXTRA_APPLICANT", patentDetail.getApplicant().getUsername());
             intent.putExtra("PATENT_ID", patentDetail.getApplicateNumber());
             context.startActivity(intent);
         });

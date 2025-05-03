@@ -30,28 +30,40 @@ public class PatentActivity extends AppCompatActivity {
     private Patent currentPatent;
     private User currentUser;
 
+    private PatentFormMode determineViewMode(User user, Patent patent) {
+        if (user == null || patent == null) return PatentFormMode.PUBLIC_VIEW;
+
+        boolean isApplicant = user.getUsername().equals(patent.getApplicant().getUsername());
+        boolean isApprover = user.getRole() == UserRole.APPROVER;
+
+        switch (patent.getStatus()) {
+            case SUBMITTED:
+                return isApprover ? PatentFormMode.APPROVER_VIEW
+                        : isApplicant ? PatentFormMode.SUBMITTED_VIEW : PatentFormMode.PUBLIC_VIEW;
+            case APPROVED:
+            case REJECTED:
+            case WITHDRAWN:
+                return PatentFormMode.PUBLIC_VIEW;
+            default:
+                return isApplicant ? PatentFormMode.EDITABLE_VIEW : PatentFormMode.PUBLIC_VIEW;
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_patent_form_view);
 
-        PatentFormMode mode = getFormModeFromIntent();
+        UserSession userSession = UserSession.getInstance(this);
+        currentPatent = userSession.getPatent();
 
-        if (mode != PatentFormMode.PUBLIC_VIEW) {
-            String username = getIntent().getStringExtra(EXTRA_USERNAME);
-            Log.d("DEBUG", "Received username from Intent: " + username);
-            System.out.println("Received username from Intent: " + username);
-            if (username != null) {
-                currentUser = loadUserFromJson(username);
-                Log.d("DEBUG", "Loaded user: " + (currentUser == null ? "null" : currentUser.getUsername()));
-            } else {
-                Toast.makeText(this, "No logged in user", Toast.LENGTH_SHORT).show();
-                finish();
-                return;
-            }
+        String username = getIntent().getStringExtra(EXTRA_USERNAME);
+        if (username != null) {
+            currentUser = loadUserFromJson(username);
         }
 
+        PatentFormMode mode = determineViewMode(currentUser, currentPatent);
         showOnly(mode);
 
         switch (mode) {
@@ -139,19 +151,22 @@ public class PatentActivity extends AppCompatActivity {
         TextView titleView = findViewById(R.id.input_title_submitted);
         ImageView profileIcon = findViewById(R.id.btn_profile_submitted);
 
-        Intent intent = getIntent();
-        String title = intent.getStringExtra(EXTRA_TITLE);
-        String applicant = intent.getStringExtra(EXTRA_APPLICANT);
-        applicantView.setText(applicant);
-        titleView.setText(title);
+        UserSession userSession = UserSession.getInstance(this);
+        currentPatent = userSession.getPatent();
+
+        Log.d("PatentDebug", "currentPatent = " + currentPatent);
+        if (currentPatent != null) {
+            Log.d("PatentDebug", "title = " + currentPatent.getTitle());
+            Log.d("PatentDebug", "applicant = " + currentPatent.getApplicant().getUsername());
+            titleView.setText(currentPatent.getTitle());
+            applicantView.setText(currentPatent.getApplicant().getUsername());
+            currentPatent.submit();
+        }
 
         profileIcon.setOnClickListener(v -> {
             Intent submittedIntent = new Intent(PatentActivity.this, ApplicantProfile.class);
             startActivity(submittedIntent);
         });
-
-        currentPatent = new Patent(title, new User(applicant, UserRole.APPLICANT));
-        currentPatent.submit();
 
         MaterialButton withdrawBtn = findViewById(R.id.btn_withdraw_submitted);
         withdrawBtn.setOnClickListener(v -> {
@@ -238,9 +253,13 @@ public class PatentActivity extends AppCompatActivity {
         Intent intent = new Intent(this, PatentActivity.class);
         intent.putExtra(EXTRA_MODE, newMode.name());
         if (currentPatent != null) {
+            UserSession.getInstance(this).setPatent(currentPatent);
+            if (currentUser == null) {
+                currentUser = currentPatent.getApplicant();
+            }
+            intent.putExtra(EXTRA_USERNAME, currentUser.getUsername());
             intent.putExtra(EXTRA_TITLE, currentPatent.getTitle());
             intent.putExtra(EXTRA_APPLICANT, currentPatent.getApplicant().getUsername());
-            intent.putExtra(EXTRA_USERNAME, currentUser != null ? currentUser.getUsername() : "");
         }
         startActivity(intent);
         finish();

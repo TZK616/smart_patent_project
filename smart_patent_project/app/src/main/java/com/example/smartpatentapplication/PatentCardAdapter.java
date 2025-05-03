@@ -33,8 +33,10 @@ public class PatentCardAdapter extends RecyclerView.Adapter<PatentCardAdapter.Vi
         holder.details.setText("ID: " + patent.getId() + " | Applier: " + patent.getApplier());
 
         holder.cardView.setOnClickListener(v -> {
-            Intent intent = new Intent(context, PatentActivity.class); //  target page class.
-            intent.putExtra("PATENT_ID", patent.getId());
+            Intent intent = new Intent(context, PatentActivity.class);
+            intent.putExtra("EXTRA_MODE", PatentFormMode.PUBLIC_VIEW.name());
+            intent.putExtra("EXTRA_TITLE", patent.getTitle());
+            intent.putExtra("EXTRA_APPLICANT", patent.getApplier());
             context.startActivity(intent);
         });
     }
