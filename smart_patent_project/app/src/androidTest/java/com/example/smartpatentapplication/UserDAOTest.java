@@ -1,59 +1,121 @@
 package com.example.smartpatentapplication;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
 
 import android.content.Context;
 
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
-import androidx.test.platform.app.InstrumentationRegistry;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.List;
-import androidx.test.core.app.ApplicationProvider;
-
-import static org.junit.Assert.*;
-
-
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 @RunWith(AndroidJUnit4.class)
 public class UserDAOTest {
 
     private Context context;
-    private UserDAO userDAO;
     private final String TEST_USERNAME = "meng1@patent.edu";
 
     @Before
     public void setup() {
         context = ApplicationProvider.getApplicationContext();
-//        userDAO = new UserDAO(context, TEST_USERNAME);
     }
 
     @Test
-    public void testLoadSpecificUserFromJson() {
-        User u = userDAO.getUser();
-        assertNotNull("User should not null", u);
-        assertEquals(UserRole.APPLICANT, u.getRole());
-        assertEquals(TEST_USERNAME, u.getUsername());
-        assertNotNull("Can't get User profile picture", u.getProfilePic());
+    public void testGetUserByUsername() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        UserDAO dao = new UserDAO();
+
+        dao.getUserByUsername(TEST_USERNAME, user -> {
+            try {
+                assertNotNull("User should not be null", user);
+                assertEquals("Username mismatch", TEST_USERNAME, user.getUsername());
+                assertEquals("User role mismatch", UserRole.APPLICANT, user.getRole());
+                assertNotNull("User address should not be null", user.getAddress());
+            } finally {
+                latch.countDown();
+            }
+        });
+
+        assertTrue("getUserByUsername timed out", latch.await(10, TimeUnit.SECONDS));
     }
 
     @Test
-    public void testUpdateTree() {
-        User u = userDAO.getUser();
-        AVLTree tree = userDAO.updateTree(context, u);
-        List<Patent> patents = tree.inOrder(tree.root);
+    public void testUpdateTreeForUser() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        UserDAO dao = new UserDAO();
 
-        assertNotNull("Patent should not null", patents);
-        assertFalse("Patent should not empty", patents.isEmpty());
-        assertEquals("smart patent app", tree.root.p.getTitle());
+        dao.getUserByUsername(TEST_USERNAME, user -> {
+            assertNotNull("User should not be null", user);
+
+            dao.updateTree(user, tree -> {
+                try {
+                    assertNotNull("Returned AVL tree should not be null", tree);
+                    List<Patent> patents = tree.inOrder(tree.root);
+                    assertNotNull("Patent list should not be null", patents);
+                    assertFalse("Patent list should not be empty", patents.isEmpty());
+
+                    assertEquals("smart patent app", tree.root.p.getTitle());
+                } finally {
+                    latch.countDown();
+                }
+            });
+        });
+
+        assertTrue("updateTree timed out", latch.await(10, TimeUnit.SECONDS));
+    }
+
+    @Test
+    public void testUploadPatent_andUpdateTreeTogetherWithValidId() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        UserDAO dao = new UserDAO();
+
+        // Create a real user object (already exists in Firestore)
+        User user = new User();
+        user.setUsername("hu1@patent.edu");
+        user.setRole(UserRole.APPLICANT);
+        user.setAddress("H Applicant Road Canberra ACT 2600 Australia");
+
+        // Construct a patent and use .submit() to generate valid Application Number
+        Patent patent = new Patent("Love and deep space Rafayel loving me test", user);
+        patent.submit(); // Auto-sets submitDate and generates Application Number
+
+        String generatedAppNumber = patent.getApplicateNumber(); // Save for later comparison
+
+        // Upload the patent
+        dao.uploadPatent(patent);
+
+        // Wait a bit for Firebase to finish uploading
+        Thread.sleep(2000);
+
+        // Retrieve updated AVL tree and validate
+        dao.updateTree(user, tree -> {
+            try {
+                assertNotNull("AVL tree should not be null", tree);
+                List<Patent> patentList = tree.inOrder(tree.root);
+                assertNotNull("Patent list should not be null", patentList);
+
+                boolean found = false;
+                for (Patent p : patentList) {
+                    if (p.getApplicateNumber().equals(generatedAppNumber)) {
+                        found = true;
+                        assertEquals("Title mismatch", "Love and deep space Rafayel loving me test", p.getTitle());
+                        assertEquals("Status mismatch", PatentStatus.SUBMITTED, p.getStatus());
+                        break;
+                    }
+                }
+
+                assertTrue("Patent not found in AVL tree after upload", found);
+            } finally {
+                latch.countDown();
+            }
+        });
+
+        assertTrue("Test timed out", latch.await(10, TimeUnit.SECONDS));
     }
 }
-
-
-
-
