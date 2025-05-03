@@ -53,41 +53,16 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
         // !!!!!
-        //InvertedIndexAVLTree indexTree = new InvertedIndexAVLTree();
         InvertedIndexAVLTree indexTree = MainActivity.globalIndexTree;
 
-        //Map<String, Patent> patentMap = PatentDataLoader.loadPatentDatabase(getApplicationContext());
 
         //patentSearch = new PatentSearch(indexTree, patentMap);
         patentSearch = new PatentSearch(indexTree);
         queryTokenizer = new QueryTokenizer();
         queryParser = new QueryParser();
 
-        //show initial state with 20 patents
-
-//        List<Patent> defaultList = new ArrayList<>(patentMap.values());
-//
-//        defaultList.sort((a, b) -> {
-//            if (a.getApproveDate() == null || b.getApproveDate() == null) return 0;
-//            return b.getApproveDate().compareTo(a.getApproveDate());
-//        });
-//
-//        defaultList = defaultList.subList(0, Math.min(20, defaultList.size()));
-//
-//        List<PatentCard> cards = new ArrayList<>();
-//
-//        cards.clear();
-//        for (Patent p : defaultList) {
-//            cards.add(new PatentCard(
-//                    p.getTitle(),
-//                    p.getApplicateNumber(),
-//                    p.getApplicant().getUsername()
-//            ));
-//        }
-
-        //  1. find RecyclerView
+        //  find RecyclerView
         RecyclerView recyclerView = findViewById(R.id.patent_list);
-//        List<PatentCard> cards = new ArrayList<>();
         adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
@@ -99,7 +74,7 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
 
-        //  2. load data
+        //  load data
 
 
         TextInputEditText queryInput = findViewById(R.id.textInputEditText);
@@ -112,7 +87,7 @@ public class PatentSearchService extends AppCompatActivity {
 
         spinnerSort.setSelection(1);
 
-        Spinner spinnerStartYear = findViewById(R.id.spinner2);   // start year: e.g. "2020"
+        Spinner spinnerStartYear = findViewById(R.id.spinner2);
 
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
 
@@ -134,17 +109,17 @@ public class PatentSearchService extends AppCompatActivity {
 
         searchButton.setOnClickListener(v -> {
             Log.d("PatentSearch", "Search button clicked");
-            // 1. get search string
+            // get search string
             String rawQuery = queryInput.getText().toString().trim();
             Log.d("PatentSearch", "Raw query: " + rawQuery);
 
-            // 2. tokenize + parse
+            // tokenize + parse
             List<String> tokens = queryTokenizer.tokenize(rawQuery);
             Log.d("PatentSearch", "Tokens: " + tokens);
             ParsedQuery parsedQuery = queryParser.parse(tokens);
             Log.d("PatentSearch", "Parsed query: " + parsedQuery);
 
-            // 3. get start year
+            // get start year
             Integer startYear = null;
             String selectedYear = spinnerStartYear.getSelectedItem().toString();
             if (!selectedYear.equals("Select Year")) {
@@ -155,22 +130,11 @@ public class PatentSearchService extends AppCompatActivity {
                 }
             }
 
-            // 4. get sort way
+            // get sort way
             String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
 
-            // 5. build SearchFilter
+            // build SearchFilter
             SearchFilter filter = new SearchFilter();
-//            if (startYear != null) {
-//                List<Integer> years = new ArrayList<>();
-//                for (int y = startYear; y <= Calendar.getInstance().get(Calendar.YEAR); y++) {
-//                    years.add(y);
-//                }
-//                filter.setYears(years);
-//            }
-//
-//            // 6. set ParsedQuery startyear
-//            parsedQuery.setStartYear(startYear);
-//            parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
 
             if (!"Select Year".equals(selectedYear)) {
                 try {
@@ -189,12 +153,11 @@ public class PatentSearchService extends AppCompatActivity {
             } else {
                 parsedQuery.setStartYear(null);
                 parsedQuery.setEndYear(null);
-                // 这句很关键：清除年份过滤条件
                 filter.setYears(new ArrayList<>());
             }
 
             cards.clear();
-            // 7.  search
+            // search
             List<String> matchedIds = patentSearch.searchForIds(parsedQuery, filter, sortType);
             Log.d("PatentSearch", "Matched patent IDs: " + matchedIds);
 
@@ -211,7 +174,7 @@ public class PatentSearchService extends AppCompatActivity {
 
             FirebasePatentDAO.getPatentsByIds(matchedIds, patents -> {
                 Log.d("PatentSearch", "Firebase returned " + patents.size() + " patents");
-                // 1. select useful patents
+                // select useful patents
                 List<Patent> filtered = new ArrayList<>();
                 for (Patent p : patents) {
                     if (p.getApproveDate() != null && filter.matches(p)) {
@@ -219,13 +182,11 @@ public class PatentSearchService extends AppCompatActivity {
                     }
                 }
 
-                // 2. sort
+                // sort
                 if ("bytime".equalsIgnoreCase(sortType)) {
                     filtered.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // by time dsc
                 }
 
-                // 3. build UI cards.
-                //for (Patent p : patents) {
                 for (Patent p : filtered) {
                     Log.d("PatentSearch", "Adding card for: " + p.getTitle());
                     cards.add(new PatentCard(
@@ -238,25 +199,8 @@ public class PatentSearchService extends AppCompatActivity {
                 adapter.notifyDataSetChanged();
             });
 
-//            if (matched.isEmpty()) {
-//                Toast.makeText(PatentSearchService.this, "No matching patents found", Toast.LENGTH_SHORT).show();
-//            }
-//            // 8. build PatentCard list
-//            for (Patent p : matched) {
-//                cards.add(new PatentCard(
-//                        p.getTitle(),
-//                        p.getApplicateNumber() ,
-//                        p.getApplicant().getUsername()
-//                ));
-//            }
-//            adapter.notifyDataSetChanged();
 
         });
-
-        //PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
-//        adapter = new PatentCardAdapter(this, cards);
-//        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-//        recyclerView.setAdapter(adapter);
 
         // initially add 20 newest patents
         FirebaseFirestore db = FirebaseFirestore.getInstance();
