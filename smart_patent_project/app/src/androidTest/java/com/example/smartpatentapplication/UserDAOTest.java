@@ -69,4 +69,53 @@ public class UserDAOTest {
 
         assertTrue("updateTree timed out", latch.await(10, TimeUnit.SECONDS));
     }
+
+    @Test
+    public void testUploadPatent_andUpdateTreeTogetherWithValidId() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        UserDAO dao = new UserDAO();
+
+        // Create a real user object (already exists in Firestore)
+        User user = new User();
+        user.setUsername("hu1@patent.edu");
+        user.setRole(UserRole.APPLICANT);
+        user.setAddress("H Applicant Road Canberra ACT 2600 Australia");
+
+        // Construct a patent and use .submit() to generate valid Application Number
+        Patent patent = new Patent("Love and deep space Rafayel loving me test", user);
+        patent.submit(); // Auto-sets submitDate and generates Application Number
+
+        String generatedAppNumber = patent.getApplicateNumber(); // Save for later comparison
+
+        // Upload the patent
+        dao.uploadPatent(patent);
+
+        // Wait a bit for Firebase to finish uploading
+        Thread.sleep(2000);
+
+        // Retrieve updated AVL tree and validate
+        dao.updateTree(user, tree -> {
+            try {
+                assertNotNull("AVL tree should not be null", tree);
+                List<Patent> patentList = tree.inOrder(tree.root);
+                assertNotNull("Patent list should not be null", patentList);
+
+                boolean found = false;
+                for (Patent p : patentList) {
+                    if (p.getApplicateNumber().equals(generatedAppNumber)) {
+                        found = true;
+                        assertEquals("Title mismatch", "Love and deep space Rafayel loving me test", p.getTitle());
+                        assertEquals("Status mismatch", PatentStatus.SUBMITTED, p.getStatus());
+                        break;
+                    }
+                }
+
+                assertTrue("Patent not found in AVL tree after upload", found);
+            } finally {
+                latch.countDown();
+            }
+        });
+
+        assertTrue("Test timed out", latch.await(10, TimeUnit.SECONDS));
+    }
 }
