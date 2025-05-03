@@ -61,5 +61,6 @@ public class ApplicantProfile extends AppCompatActivity {
             Toast.makeText(this, "Successful logout!", Toast.LENGTH_SHORT).show();
             startActivity(intent);
         });
+
     }
 }
