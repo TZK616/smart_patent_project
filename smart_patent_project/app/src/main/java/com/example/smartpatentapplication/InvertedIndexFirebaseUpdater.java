@@ -18,7 +18,6 @@ public class InvertedIndexFirebaseUpdater {
         ref.update("doc_ids", FieldValue.arrayUnion(patentId))
                 .addOnSuccessListener(aVoid -> Log.d("IndexUpdate", "Added " + patentId + " to " + keyword))
                 .addOnFailureListener(e -> {
-                    // 如果 keyword 不存在，创建新文档
                     Map<String, Object> data = new HashMap<>();
                     data.put("doc_ids", Arrays.asList(patentId));
                     ref.set(data);

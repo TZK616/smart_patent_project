@@ -21,7 +21,7 @@ public class FirebasePatentDAO {
         docRef.get().addOnSuccessListener(snapshot -> {
             if (snapshot.exists()) {
                 String title = snapshot.getString("title");
-                String applicantName = snapshot.getString("applicantName"); // 注意字段名匹配
+                String applicantName = snapshot.getString("applicantName");
                 String publicationDate = snapshot.getString("publicationDate");
 
                 Date approveDate = null;
@@ -53,7 +53,7 @@ public class FirebasePatentDAO {
         List<Patent> results = new ArrayList<>();
         Map<String, Integer> orderMap = new HashMap<>();
         for (int i = 0; i < ids.size(); i++) {
-            orderMap.put(ids.get(i), i); // 记录排序
+            orderMap.put(ids.get(i), i);
         }
 
         List<List<String>> batches = splitIntoBatches(ids, 10);

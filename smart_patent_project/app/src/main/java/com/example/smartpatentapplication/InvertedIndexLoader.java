@@ -29,7 +29,7 @@ public class InvertedIndexLoader {
         InvertedIndexAVLTree tree = new InvertedIndexAVLTree();
 
         try {
-            // 1. Read JSON file from assets
+            // Read JSON file from assets
             AssetManager assetManager = context.getAssets();
             InputStream is = assetManager.open("invertedindexavltree.json");
             BufferedReader reader = new BufferedReader(new InputStreamReader(is));
@@ -42,12 +42,12 @@ public class InvertedIndexLoader {
 
             String json = builder.toString();
 
-            // 2. Parse JSON into Map<String, List<String>>
+            // Parse JSON into Map<String, List<String>>
             Gson gson = new Gson();
             Type mapType = new TypeToken<Map<String, List<String>>>() {}.getType();
             Map<String, List<String>> index = gson.fromJson(json, mapType);
 
-            // 3. Insert into AVL tree
+            // Insert into AVL tree
             for (Map.Entry<String, List<String>> entry : index.entrySet()) {
                 String keyword = entry.getKey();
                 for (String patentId : entry.getValue()) {
