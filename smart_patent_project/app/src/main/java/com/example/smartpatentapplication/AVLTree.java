@@ -118,4 +118,18 @@ public class AVLTree {
         }
     }
 
+    public List<Patent> inOrder(PatentStatus ps) {
+        List<Patent> allPatents = inOrder();
+        List<Patent> filtered = new ArrayList<>();
+
+        for (Patent p : allPatents) {
+            if (p.getStatus() == ps) {
+                filtered.add(p);
+            }
+        }
+
+        return filtered;
+    }
+
+
 }

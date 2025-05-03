@@ -59,7 +59,14 @@ public class ApplicantPatentLog extends AppCompatActivity {
                 RecyclerView patentList = findViewById(R.id.patent_list);
                 patentList.setLayoutManager(new LinearLayoutManager(this));
                 if (patentCaseSeqs != null) {
-                    List<Patent> patentHistory = patentCaseSeqs.inOrder();
+                    List<Patent> patentHistory ;
+                    if(user.getRole() == UserRole.APPROVER){
+                        patentHistory = patentCaseSeqs.inOrder(PatentStatus.SUBMITTED);
+                    }else {
+                        patentHistory = patentCaseSeqs.inOrder();
+                    }
+
+                    //------------------------------
                     Log.d("ApplicantPatentLog", "Patent list size: " + patentHistory.size());
 
                     PatentLogAdapter adapter = new PatentLogAdapter(this, patentHistory);
