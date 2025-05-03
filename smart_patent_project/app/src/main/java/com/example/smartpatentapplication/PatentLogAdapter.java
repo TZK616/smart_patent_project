@@ -15,6 +15,7 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
 
     private List<Patent> patent;
     private Context context;
+    private UserSession userSession;
 
     public PatentLogAdapter(Context context, List<Patent> patent) {
         this.context = context;
@@ -35,6 +36,8 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
         holder.details.setText("ID: " + patentDetail.getApplicateNumber() + " | Status: " + patentDetail.getStatus());
 
         holder.cardView.setOnClickListener(v -> {
+            userSession = UserSession.getInstance(context.getApplicationContext());
+            userSession.setPatent(patentDetail);
             Intent intent = new Intent(context, PatentActivity.class); //  target page class.
             intent.putExtra("PATENT_ID", patentDetail.getApplicateNumber());
             context.startActivity(intent);

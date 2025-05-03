@@ -22,7 +22,7 @@ public class PatentDataLoader {
         Map<String, Patent> patentMap = new HashMap<>();
 
         try {
-            // 1. Open assets/patent data.json
+            // Open assets/patent data.json
             AssetManager assetManager = context.getAssets();
             InputStream is = assetManager.open("patent_data.json");
             BufferedReader reader = new BufferedReader(new InputStreamReader(is));
@@ -34,12 +34,12 @@ public class PatentDataLoader {
 
             String jsonString = jsonBuilder.toString();
 
-            // 2. Deserialize to List<JsonPatentData>
+            // Deserialize to List<JsonPatentData>
             Gson gson = new Gson();
             Type listType = new TypeToken<List<JsonPatentData>>() {}.getType();
             List<JsonPatentData> rawList = gson.fromJson(jsonString, listType);
 
-            // 3. convert to List<Patent>
+            // convert to List<Patent>
             for (JsonPatentData json : rawList) {
                 Patent patent = convertToPatent(json);
                 patentMap.put(json.getApplicationNumber(), patent);

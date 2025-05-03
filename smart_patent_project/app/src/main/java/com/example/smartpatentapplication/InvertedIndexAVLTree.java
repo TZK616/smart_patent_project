@@ -162,4 +162,17 @@ class InvertedIndexAVLTree {
         // already balanced
         return node;
     }
+
+    public String[] getAllKeywords(){
+        List<String> resultList = new ArrayList<>();
+        collectKeywords(root, resultList);
+
+        return resultList.toArray(resultList.toArray(new String[0]));
+    }
+    public void collectKeywords(Node node, List<String> result){
+        if(node == null) return;
+        collectKeywords(node.left, result);
+        result.add(node.keyword);
+        collectKeywords(node.right,result);
+    }
 }
