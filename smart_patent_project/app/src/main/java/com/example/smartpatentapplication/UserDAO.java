@@ -6,6 +6,7 @@ import android.graphics.BitmapFactory;
 import android.util.JsonReader;
 
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import org.json.JSONArray;
@@ -53,6 +54,10 @@ public class UserDAO {
 //                Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
 //                user.setProfilePic(bitmap);
 //                user.setCaseSeqs(updateTree(context, user));
+                updateTree(user, tree -> {
+                    user.setCaseSeqs(tree);
+                    callback.onUserRetrieved(user);
+                });
                 callback.onUserRetrieved(user);
             }
             else{
@@ -67,66 +72,9 @@ public class UserDAO {
         void onUserRetrieved(User user);
     }
 
-
-//    public User loadUsersFromJson(Context context, String targetUsername) {
-//        try {
-//            InputStream is = context.getAssets().open("user_data.json");
-//            JsonReader reader = new JsonReader(new InputStreamReader(is, StandardCharsets.UTF_8));
-//
-//            reader.beginArray();
-//            while (reader.hasNext()) {
-//
-//                reader.beginObject();
-//                String username = null, password = null, role = null, address = null, avatarName = null;
-//
-//                while (reader.hasNext()) {
-//                    String name = reader.nextName();
-//                    switch (name) {
-//                        case "username":
-//                            username = reader.nextString();
-//                            break;
-//                        case "password":
-//                            password = reader.nextString();
-//                            break;
-//                        case "role":
-//                            role = reader.nextString();
-//                            break;
-//                        case "address":
-//                            address = reader.nextString();
-//                            break;
-//                        case "avatar":
-//                            avatarName = reader.nextString();
-//                            break;
-//                        default:
-//                            reader.skipValue();
-//                            break;
-//                    }
-//                }
-//                reader.endObject();
-//
-//                if (username != null && username.equals(targetUsername)) {
-//
-//                    User user = new User();
-//                    user.setUsername(username);
-//                    user.setPassword(password);
-//                    user.setRole(UserRole.valueOf(role.toUpperCase()));
-//                    user.setAddress(address);
-//                    Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
-//                    user.setProfilePic(bitmap);
-//                    user.setCaseSeqs(updateTree(context, user));
-//
-//                    reader.close();
-//                    return user;
-//                }
-//            }
-//            reader.endArray();
-//            reader.close();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//
-//        return null;
-//    }
+    public interface AVLCallback {
+        void onAVLTreeRetrieved(AVLTree tree);
+    }
 
     /**
      *
@@ -149,69 +97,55 @@ public class UserDAO {
         }
     }
 
-    public AVLTree updateTree(Context context,User u) {
-        // update the patents of the user
-        return filterPatentsByUser(context,u);
+    public void updateTree(User u, AVLCallback callback) {
+        filterPatentsByUserFromFirebase(u, callback);
     }
 
     /**
-     *  update avltree from patent_data.json
-     * @param context
+     *  update avltree from Firebase patents collection
      * @param currentUser the user who login
-     * @return the avltree which include all the patents which user have (or the approver's work)
      */
-    public AVLTree filterPatentsByUser(Context context, User currentUser) {
+    public void filterPatentsByUserFromFirebase(User currentUser, AVLCallback callback) {
+        FirebaseFirestore db = FirebaseService.getInstance().getDb();
         AVLTree tree = new AVLTree();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
 
-        try {
-            InputStream is = context.getAssets().open("patent_data.json");
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-
-            String jsonStr = new String(buffer, StandardCharsets.UTF_8);
-            JSONArray arr = new JSONArray(jsonStr);
-
-            for (int i = 0; i < arr.length(); i++) {
-                JSONObject obj = arr.getJSONObject(i);
-
-
-                //String applicantName = obj.getString("Applicant Name");
-                String AimName ;
-                if(currentUser.role == UserRole.APPLICANT){
-                    AimName = obj.getString("Applicant Name");
-                } else if (currentUser.role == UserRole.APPROVER) {
-                    AimName = obj.getString("Assignee");
-                }else {
-                    AimName = null ;
-                }
-
-                if (AimName.equals(currentUser.getUsername())) {
-
-                    String title = obj.getString("Title");
-                    String appNo = obj.getString("Application Number");
-                    Date submitDate = sdf.parse(obj.getString("Application Date"));
-                    Date checkDate = sdf.parse(obj.getString("Publication Date"));
-
-
-                    PatentStatus status = PatentStatus.valueOf(obj.getString("Status").toUpperCase());
-
-
-                    Patent p = new Patent(title, currentUser, appNo, submitDate, checkDate, status);
-                    tree.root = tree.insert(tree.root,p);
-                }
-
-
-            }
-
-        } catch (IOException | JSONException | ParseException e) {
-            e.printStackTrace();
+        String fieldToCheck;
+        if (currentUser.getRole() == UserRole.APPLICANT) {
+            fieldToCheck = "Applicant Name";
+        } else if (currentUser.getRole() == UserRole.APPROVER) {
+            fieldToCheck = "Assignee";
+        } else {
+            callback.onAVLTreeRetrieved(tree);
+            return;
         }
 
-        return tree;
+        db.collection("patents")
+                .whereEqualTo(fieldToCheck, currentUser.getUsername())
+                .get()
+                .addOnSuccessListener(queryDocumentSnapshots -> {
+                    for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
+                        try {
+                            String title = doc.getString("Title");
+                            String appNo = doc.getString("Application Number");
+                            Date submitDate = sdf.parse(doc.getString("Application Date"));
+                            Date checkDate = sdf.parse(doc.getString("Publication Date"));
+                            PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
+
+                            Patent p = new Patent(title, currentUser, appNo, submitDate, checkDate, status);
+                            tree.root = tree.insert(tree.root, p);
+                        } catch (Exception e) {
+                            e.printStackTrace();
+                        }
+                    }
+                    callback.onAVLTreeRetrieved(tree);
+                })
+                .addOnFailureListener(e -> {
+                    e.printStackTrace();
+                    callback.onAVLTreeRetrieved(null);
+                });
     }
+
 
     /**
      * Uploads or updates the given patent in the "patents" collection of Firebase Firestore.
