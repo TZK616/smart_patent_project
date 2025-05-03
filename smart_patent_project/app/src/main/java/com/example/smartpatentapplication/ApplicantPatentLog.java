@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ApplicantPatentLog extends AppCompatActivity {
@@ -59,10 +60,10 @@ public class ApplicantPatentLog extends AppCompatActivity {
                 RecyclerView patentList = findViewById(R.id.patent_list);
                 patentList.setLayoutManager(new LinearLayoutManager(this));
                 if (patentCaseSeqs != null) {
-                    List<Patent> patentHistory ;
+                    List<Patent> patentHistory = new ArrayList<Patent>();
                     if(user.getRole() == UserRole.APPROVER){
                         patentHistory = patentCaseSeqs.inOrder(PatentStatus.SUBMITTED);
-                    }else {
+                    } else if(user.getRole() == UserRole.APPLICANT){
                         patentHistory = patentCaseSeqs.inOrder();
                     }
 
