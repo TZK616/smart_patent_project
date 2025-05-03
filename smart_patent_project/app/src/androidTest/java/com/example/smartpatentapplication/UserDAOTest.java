@@ -3,6 +3,7 @@ package com.example.smartpatentapplication;
 import static org.junit.Assert.*;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
@@ -90,7 +91,8 @@ public class UserDAOTest {
         user.setAddress("H Applicant Road Canberra ACT 2600 Australia");
 
         // Construct a patent and use .submit() to generate valid Application Number
-        Patent patent = new Patent("Love and deep space Rafayel loving me test", user);
+        String title = "Love and deep space Rafayel loving me test";
+        Patent patent = new Patent(title, user);
         patent.submit(); // Auto-sets submitDate and generates Application Number
 
         String generatedAppNumber = patent.getApplicateNumber(); // Save for later comparison
@@ -120,6 +122,7 @@ public class UserDAOTest {
 
                 assertTrue("Patent not found in AVL tree after upload", found);
             } finally {
+                deletePatentByTitle(generatedAppNumber, title);
                 latch.countDown();
 
 //                List<String> tokens = tokenizer.tokenize(patent.getTitle());
@@ -151,6 +154,49 @@ public class UserDAOTest {
         assertTrue("Test timed out", latch.await(10, TimeUnit.SECONDS));
 
     }
+
+    // this is created only for deleting test data, the application does not involve deletion logics
+    public void deletePatentByTitle(String applicateNumber, String title) {
+        List<String> tokens = tokenizer.tokenize(title);
+        ParsedQuery query = parser.parse(tokens);
+        List<String> keywords = query.getKeyword();
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // Step 1: Delete the patent
+        db.collection("patents").document(applicateNumber)
+                .delete()
+                .addOnSuccessListener(unused -> {
+                    // Step 2: Clean up inverted index
+                    CountDownLatch latch = new CountDownLatch(keywords.size());
+
+                    for (String keyword : keywords) {
+                        DocumentReference indexRef = db.collection("inverted_index").document(keyword);
+                        indexRef.get().addOnSuccessListener(snapshot -> {
+                            if (snapshot.exists() && snapshot.contains("doc_ids")) {
+                                List<String> docIds = (List<String>) snapshot.get("doc_ids");
+                                if (docIds.remove(applicateNumber)) {
+                                    Map<String, Object> updated = new HashMap<>();
+                                    updated.put("doc_ids", docIds);
+                                    indexRef.set(updated);
+                                }
+                            }
+                        }).addOnCompleteListener(t -> latch.countDown());
+                    }
+
+                    new Thread(() -> {
+                        try {
+                            latch.await();
+                            Log.d("Delete", "Patent and index entries deleted successfully.");
+                        } catch (InterruptedException e) {
+                            Log.e("Delete", "Index cleanup interrupted.", e);
+                        }
+                    }).start();
+                })
+                .addOnFailureListener(e -> Log.e("Delete", "Failed to delete patent", e));
+    }
+
+
 
     @Test
     public void testUploadPatent_updatesGlobalIndexTree() throws InterruptedException {
