@@ -12,6 +12,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -117,5 +118,25 @@ public class UserDAOTest {
         });
 
         assertTrue("Test timed out", latch.await(10, TimeUnit.SECONDS));
+    }
+
+    @Test
+    public void testUploadPatent_updatesGlobalIndexTree() throws InterruptedException {
+        UserDAO dao = new UserDAO();
+        MainActivity.globalIndexTree = new InvertedIndexAVLTree();
+
+        User user = new User();
+        user.setUsername("hu1@patent.edu");
+        user.setRole(UserRole.APPLICANT);
+
+        Patent patent = new Patent("Test AI Rocket Launch", user);
+        patent.submit();
+
+        dao.uploadPatent(patent);
+
+        Thread.sleep(2000);
+
+        Set<String> results = MainActivity.globalIndexTree.search("ai");
+        assertTrue("Keyword 'ai' should contain the uploaded patent", results.contains(patent.getApplicateNumber()));
     }
 }
