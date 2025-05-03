@@ -6,24 +6,19 @@ public class GuestState extends UserState{
     }
 
     @Override
-    public boolean login(String username,String password) {
-        UserDAO loader=new UserDAO(userSession.context,username);
-        User user=loader.getUser();
-        if(user!=null && password.equals(user.getPassword())){
-            userSession.user=user;
+    public void login(User user) {
+        if(user!=null){
+            userSession.setUser(user);
             if (user.getRole() == UserRole.APPLICANT) {
                 UserState nextState = new ApplicantState(user, userSession);
                 userSession.setState(nextState);
-                return true;
             }
             if (user.getRole() == UserRole.APPROVER) {
                 UserState nextState = new ApproverState(user, userSession);
                 userSession.setState(nextState);
-                return true;
             }
         }
         System.out.println("Login failed!");
-        return false;
     }
 
     @Override

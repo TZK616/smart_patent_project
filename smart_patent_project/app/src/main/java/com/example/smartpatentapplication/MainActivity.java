@@ -17,6 +17,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+
 import java.io.File;
 
 public class MainActivity extends AppCompatActivity {
@@ -45,19 +48,24 @@ public class MainActivity extends AppCompatActivity {
         Log.d("MainActivity", "Starting...");
 
         // Initialize the inverted index (with file size check)
-        if (globalIndexTree == null) {
-            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
-
-            if (localIndex.exists() && localIndex.length() > 10) {
-                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
-                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
-            } else {
-                Log.d("MainActivity", "Loading index from assets");
-                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
-                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
-                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
-            }
-        }
+//        if (globalIndexTree == null) {
+//            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
+//
+//            if (localIndex.exists() && localIndex.length() > 10) {
+//                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
+//                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
+//            } else {
+//                Log.d("MainActivity", "Loading index from assets");
+//                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
+//                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
+//                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
+//            }
+//        }
+        Log.d("MainActivity", "Loading index from Firebase...");
+        InvertedIndexFirebaseLoader.loadFromFirebase(tree->{
+            globalIndexTree = tree;
+            Log.d("MainActivity", "Inverted index loaded into memory with keywords.");
+        });
 
         // Click to jump to the patent search interface
         LinearLayout layout = findViewById(R.id.layout_patent_search);
@@ -73,23 +81,17 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        loginLauncher = registerForActivityResult(
-                new ActivityResultContracts.StartActivityForResult(),
-                result -> {
-                    if (result.getResultCode() == RESULT_OK) {
-                        iconBeforeLogin.setVisibility(View.GONE);
-                        iconAfterLogin.setVisibility(View.VISIBLE);
-                    }
-                }
-        );
+
         Button login=findViewById(R.id.btn_login);
         login.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent intent=new Intent(MainActivity.this, LogInActivity.class);
-                loginLauncher.launch(intent);
+                startActivity(intent);
             }
         });
+
+
 
         // Connect user profile details after clicking profile picture
         iconAfterLogin.setOnClickListener(v -> {
@@ -131,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        userSession=UserSession.getInstance(MainActivity.this);
+        userSession = UserSession.getInstance(MainActivity.this);
         user = userSession.user;
         if (user == null) {
             iconBeforeLogin.setVisibility(View.VISIBLE);
@@ -141,60 +143,5 @@ public class MainActivity extends AppCompatActivity {
             iconAfterLogin.setVisibility(View.VISIBLE);
         }
     }
-
 }
 
-//Test purpose coding for combined xml patent views starts here
-//package com.example.smartpatentapplication;
-//
-//import android.content.Intent;
-//import android.os.Bundle;
-//
-//import androidx.activity.EdgeToEdge;
-//import androidx.appcompat.app.AppCompatActivity;
-//
-//public class MainActivity extends AppCompatActivity {
-//
-//    @Override
-//    protected void onCreate(Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
-//
-//        Intent intent = new Intent(this, PatentActivity.class);
-//        intent.putExtra("EXTRA_MODE", PatentFormMode.EDITABLE_VIEW.name());
-//        intent.putExtra("LOGGED_IN_USERNAME", "hu1@patent.edu");
-//        startActivity(intent);
-//        finish();
-//    }
-//}
-//Test purpose coding for combined xml patent views ends here
-
-
-
-
-
-
-
-
-//Test purpose MainActivity starts here
-//package com.example.smartpatentapplication;
-//
-//import android.content.Intent;
-//import android.os.Bundle;
-//
-//import androidx.activity.EdgeToEdge;
-//import androidx.appcompat.app.AppCompatActivity;
-//
-//public class MainActivity extends AppCompatActivity {
-//
-//    @Override
-//    protected void onCreate(Bundle savedInstanceState) {
-//        super.onCreate(savedInstanceState);
-//        EdgeToEdge.enable(this);
-//        Intent intent = new Intent(this, PatentActivity.class);
-//        intent.putExtra("EXTRA_MODE", PatentFormMode.EDITABLE_VIEW.name());
-//        startActivity(intent);
-//        finish();
-//    }
-//}
-//Test purpose MainActivity ends here

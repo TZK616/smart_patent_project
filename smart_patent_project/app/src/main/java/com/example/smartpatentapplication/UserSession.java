@@ -32,10 +32,14 @@ public class UserSession {
 
     public void search(){}
     
-    public boolean login(String username,String password){
-       UserState newState=UserStateFactory.createUserState(user,this);
-       setState(newState);
-       return newState.login(username,password);
+    public void login(User user){
+        this.user=user;
+        UserState newState=UserStateFactory.createUserState(user,this);
+        setState(newState);
+    }
+
+    public void setUser(User user){
+        this.user=user;
     }
 
     public boolean request(Patent patent){

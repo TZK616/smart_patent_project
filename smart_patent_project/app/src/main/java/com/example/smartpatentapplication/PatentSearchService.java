@@ -20,6 +20,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -33,6 +36,7 @@ public class PatentSearchService extends AppCompatActivity {
     private QueryParser queryParser;
     private PatentCardAdapter adapter;
     private ImageView homeBtn;
+    private List<PatentCard> cards = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,37 +53,16 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
         // !!!!!
-        //InvertedIndexAVLTree indexTree = new InvertedIndexAVLTree();
         InvertedIndexAVLTree indexTree = MainActivity.globalIndexTree;
 
-        Map<String, Patent> patentMap = PatentDataLoader.loadPatentDatabase(getApplicationContext());
 
-        patentSearch = new PatentSearch(indexTree, patentMap);
+        //patentSearch = new PatentSearch(indexTree, patentMap);
+        patentSearch = new PatentSearch(indexTree);
         queryTokenizer = new QueryTokenizer();
         queryParser = new QueryParser();
 
-        List<Patent> defaultList = new ArrayList<>(patentMap.values());
-
-        defaultList.sort((a, b) -> {
-            if (a.getApproveDate() == null || b.getApproveDate() == null) return 0;
-            return b.getApproveDate().compareTo(a.getApproveDate());
-        });
-
-        defaultList = defaultList.subList(0, Math.min(20, defaultList.size()));
-
-        List<PatentCard> cards = new ArrayList<>();
-
-        cards.clear();
-        for (Patent p : defaultList) {
-            cards.add(new PatentCard(
-                    p.getTitle(),
-                    p.getApplicateNumber(),
-                    p.getApplicant().getUsername()
-            ));
-        }
-        //  1. find RecyclerView
+        //  find RecyclerView
         RecyclerView recyclerView = findViewById(R.id.patent_list);
-        
         adapter = new PatentCardAdapter(this, cards);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
@@ -91,7 +74,7 @@ public class PatentSearchService extends AppCompatActivity {
         });
 
 
-        //  2. load data
+        //  load data
 
 
         TextInputEditText queryInput = findViewById(R.id.textInputEditText);
@@ -104,7 +87,7 @@ public class PatentSearchService extends AppCompatActivity {
 
         spinnerSort.setSelection(1);
 
-        Spinner spinnerStartYear = findViewById(R.id.spinner2);   // start year: e.g. "2020"
+        Spinner spinnerStartYear = findViewById(R.id.spinner2);
 
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
 
@@ -126,14 +109,17 @@ public class PatentSearchService extends AppCompatActivity {
 
         searchButton.setOnClickListener(v -> {
             Log.d("PatentSearch", "Search button clicked");
-            // 1. get search string
+            // get search string
             String rawQuery = queryInput.getText().toString().trim();
+            Log.d("PatentSearch", "Raw query: " + rawQuery);
 
-            // 2. tokenize + parse
+            // tokenize + parse
             List<String> tokens = queryTokenizer.tokenize(rawQuery);
+            Log.d("PatentSearch", "Tokens: " + tokens);
             ParsedQuery parsedQuery = queryParser.parse(tokens);
+            Log.d("PatentSearch", "Parsed query: " + parsedQuery);
 
-            // 3. get start year
+            // get start year
             Integer startYear = null;
             String selectedYear = spinnerStartYear.getSelectedItem().toString();
             if (!selectedYear.equals("Select Year")) {
@@ -144,46 +130,102 @@ public class PatentSearchService extends AppCompatActivity {
                 }
             }
 
-            // 4. get sort way
+            // get sort way
             String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
 
-            // 5. build SearchFilter
+            // build SearchFilter
             SearchFilter filter = new SearchFilter();
-            if (startYear != null) {
-                List<Integer> years = new ArrayList<>();
-                for (int y = startYear; y <= Calendar.getInstance().get(Calendar.YEAR); y++) {
-                    years.add(y);
-                }
-                filter.setYears(years);
-            }
 
-            // 6. set ParsedQuery startyear
-            parsedQuery.setStartYear(startYear);
-            parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
+            if (!"Select Year".equals(selectedYear)) {
+                try {
+                    startYear = Integer.parseInt(selectedYear);
+                    parsedQuery.setStartYear(startYear);
+                    parsedQuery.setEndYear(Calendar.getInstance().get(Calendar.YEAR));
+
+                    List<Integer> years = new ArrayList<>();
+                    for (int y = startYear; y <= parsedQuery.getEndYear(); y++) {
+                        years.add(y);
+                    }
+                    filter.setYears(years);
+                } catch (NumberFormatException e) {
+                    Log.e("PatentSearch", "Invalid year selected: " + selectedYear);
+                }
+            } else {
+                parsedQuery.setStartYear(null);
+                parsedQuery.setEndYear(null);
+                filter.setYears(new ArrayList<>());
+            }
 
             cards.clear();
-            // 7.  search
-            List<Patent> matched = patentSearch.search(parsedQuery, filter, sortType);
+            // search
+            List<String> matchedIds = patentSearch.searchForIds(parsedQuery, filter, sortType);
+            Log.d("PatentSearch", "Matched patent IDs: " + matchedIds);
 
-            if (matched.isEmpty()) {
-                Toast.makeText(PatentSearchService.this, "No matching patents found", Toast.LENGTH_SHORT).show();
+            if (matchedIds == null || matchedIds.isEmpty()) {
+                Log.d("PatentSearch", "No matches found.");
+                List<String> suggestions = patentSearch.suggestCorrections(rawQuery);
+                if (!suggestions.isEmpty()) {
+                    String suggestedQuery = String.join(" ", suggestions);
+                    Toast.makeText(this, "No results. Did you mean: " + suggestedQuery + "?", Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(this, "No matching patents found", Toast.LENGTH_SHORT).show();
+                }
             }
-            // 8. build PatentCard list
-            for (Patent p : matched) {
-                cards.add(new PatentCard(
-                        p.getTitle(),
-                        p.getApplicateNumber() ,
-                        p.getApplicant().getUsername()
-                ));
-            }
-            adapter.notifyDataSetChanged();
+
+            FirebasePatentDAO.getPatentsByIds(matchedIds, patents -> {
+                Log.d("PatentSearch", "Firebase returned " + patents.size() + " patents");
+                // select useful patents
+                List<Patent> filtered = new ArrayList<>();
+                for (Patent p : patents) {
+                    if (p.getApproveDate() != null && filter.matches(p)) {
+                        filtered.add(p);
+                    }
+                }
+
+                // sort
+                if ("bytime".equalsIgnoreCase(sortType)) {
+                    filtered.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // by time dsc
+                }
+
+                for (Patent p : filtered) {
+                    Log.d("PatentSearch", "Adding card for: " + p.getTitle());
+                    cards.add(new PatentCard(
+                            p.getTitle(),
+                            p.getApplicateNumber(),
+                            p.getApplicant().getUsername()
+                    ));
+                }
+                Log.d("PatentSearch", "Total cards in list: " + cards.size());
+                adapter.notifyDataSetChanged();
+            });
+
 
         });
 
-        // 3. set Adapter
-        //PatentCardAdapter adapter = new PatentCardAdapter(this, cards);
-        adapter = new PatentCardAdapter(this, cards);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(adapter);
+        // initially add 20 newest patents
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+        db.collection("patents")
+                .orderBy("Application Date", Query.Direction.DESCENDING)
+                .limit(20)
+                .get()
+                .addOnSuccessListener(snapshot -> {
+                    List<PatentCard> initialCards = new ArrayList<>();
+                    for (DocumentSnapshot doc : snapshot) {
+                        Patent p = FirebasePatentDAO.parsePatentFromDoc(doc);
+                        if (p != null && p.getApproveDate() != null) {
+                            initialCards.add(new PatentCard(
+                                    p.getTitle(),
+                                    p.getApplicateNumber(),
+                                    p.getApplicant().getUsername()
+                            ));
+                        }
+                    }
+                    cards.clear();
+                    cards.addAll(initialCards);
+                    adapter.notifyDataSetChanged();
+                })
+                .addOnFailureListener(e -> Log.e("PatentSearch", "Failed to load default list", e));
+
+
     }
 }
