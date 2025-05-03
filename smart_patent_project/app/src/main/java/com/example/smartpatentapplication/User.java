@@ -65,6 +65,13 @@ public class User {
         this.caseSeqs = caseSeqs;
     }
 
+    public void insertPatentToUser(Patent patent){
+        if (caseSeqs == null) {
+            caseSeqs = new AVLTree();
+        }
+        caseSeqs.root =  caseSeqs.insert(caseSeqs.root,patent);
+    }
+
     public boolean equals(User u2) {
         if (this.role != u2.role){
             return false ;

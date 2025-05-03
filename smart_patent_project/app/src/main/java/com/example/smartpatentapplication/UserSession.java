@@ -70,4 +70,12 @@ public class UserSession {
     public Patent getPatent() {
         return patent;
     }
+
+    public void updateUserPatent(Patent p) {
+        if (user != null) {
+            user.insertPatentToUser(p);
+        }
+    }
+
+
 }
