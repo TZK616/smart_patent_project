@@ -7,11 +7,16 @@ import android.content.Context;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.FirebaseFirestore;
+
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -21,6 +26,8 @@ public class UserDAOTest {
 
     private Context context;
     private final String TEST_USERNAME = "meng1@patent.edu";
+    private final QueryTokenizer tokenizer = new QueryTokenizer();
+    private final QueryParser parser = new QueryParser();
 
     @Before
     public void setup() {
@@ -114,10 +121,35 @@ public class UserDAOTest {
                 assertTrue("Patent not found in AVL tree after upload", found);
             } finally {
                 latch.countDown();
+
+//                List<String> tokens = tokenizer.tokenize(patent.getTitle());
+//                ParsedQuery query = parser.parse(tokens);
+//                List<String> keywords = query.getKeyword();
+//
+//                FirebaseFirestore db = FirebaseFirestore.getInstance();
+//                db.collection("patents")
+//                        .document(generatedAppNumber)
+//                        .delete();
+//
+//                //Cleanup: remove from inverted index
+//                for (String keyword : keywords) {
+//                    DocumentReference indexRef = db.collection("inverted_index").document(keyword);
+//                    indexRef.get().addOnSuccessListener(snapshot -> {
+//                        if (snapshot.exists() && snapshot.contains("doc_ids")) {
+//                            List<String> docIds = (List<String>) snapshot.get("doc_ids");
+//                            if (docIds.remove(generatedAppNumber)) {
+//                                Map<String, Object> updated = new HashMap<>();
+//                                updated.put("doc_ids", docIds);
+//                                indexRef.set(updated);
+//                            }
+//                        }
+//                    });
+//                }
             }
         });
 
         assertTrue("Test timed out", latch.await(10, TimeUnit.SECONDS));
+
     }
 
     @Test

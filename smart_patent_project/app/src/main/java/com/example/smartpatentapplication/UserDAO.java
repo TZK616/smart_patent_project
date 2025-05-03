@@ -194,13 +194,16 @@ public class UserDAO {
 
         dataBase.runTransaction(transaction -> {
 
+            if (patentId == null || patentId.trim().isEmpty()) {
+                throw new IllegalArgumentException("Invalid patent ID");
+            }
             DocumentReference patentRef = dataBase.collection("patents").document(patentId);
             transaction.set(patentRef, patentData);
 
             // write in inverted_index
             for (String keyword : keywords) {
                 DocumentReference indexRef = dataBase.collection("inverted_index").document(keyword);
-                DocumentSnapshot snapshot = transaction.get(indexRef); // 强制同步获取旧数据
+                DocumentSnapshot snapshot = transaction.get(indexRef);
 
                 List<String> currentIds;
                 if (snapshot.exists() && snapshot.contains("doc_ids")) {
