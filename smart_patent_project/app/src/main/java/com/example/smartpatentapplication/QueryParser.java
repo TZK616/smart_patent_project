@@ -51,7 +51,7 @@ public class QueryParser {
                 int y2 = Integer.parseInt(years[1]);
                 startYear = Math.min(y1, y2);
                 endYear = Math.max(y1, y2);
-            } else if (!SKIP_WORDS.contains(token)) {
+            }else if (!SKIP_WORDS.contains(token) && (!(token.matches("\\d{3}") || token.matches("\\d{2}") || token.matches("\\d{1}")))) {
                 keywords.add(token);
             }
 
