@@ -24,7 +24,12 @@ import java.util.*;
 public class UserDAO {
     private FirebaseFirestore dataBase;
 
-//    private User user;
+    // A predefined list of approver usernames.
+    // These users are assigned as the assignees for every submitted patent.
+    private static final List<String> APPROVER_USERNAMES = Arrays.asList(
+            "comp6442@anu.edu.au", "dai2@patent.edu", "hu2@patent.edu",
+            "meng2@patent.edu", "tang2@patent.edu", "zhang2@patent.edu"
+    );
 
     public UserDAO() {
         dataBase=FirebaseFirestore.getInstance();
@@ -142,11 +147,46 @@ public class UserDAO {
     }
 
 
-
     /**
-     *    -----------------------------------
+     * Uploads or updates the given patent in the "patents" collection of Firebase Firestore.
+     *
+     * If the patent is newly submitted, it will be created.
+     * If the patent already exists (based on Application Number), its status and other details will be updated.
+     *
+     * The Application Number is used as the unique document ID.
      */
+    public void uploadPatent(Patent patent) {
+        if (patent == null) return;
 
+        Map<String, Object> patentData = new HashMap<>();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+
+        String assigneeStr = String.join(",", APPROVER_USERNAMES);
+
+        patentData.put("Application Number", patent.getApplicateNumber());
+        patentData.put("Title", patent.getTitle());
+        patentData.put("Application Date", sdf.format(patent.getSubmitDate()));
+        patentData.put("Status", patent.getStatus().toString());
+        patentData.put("Assignee", assigneeStr);
+
+        if (patent.getApproveDate() != null) {
+            patentData.put("Publication Date", sdf.format(patent.getApproveDate()));
+        } else {
+            patentData.put("Publication Date", "");
+        }
+
+        patentData.put("Applicant Name", patent.getApplicant().getUsername());
+
+        dataBase.collection("patents")
+                .document(patent.getApplicateNumber())
+                .set(patentData)
+                .addOnSuccessListener(aVoid -> {
+                    System.out.println("Patent successfully uploaded or updated!");
+                })
+                .addOnFailureListener(e -> {
+                    System.out.println("Error uploading patent: " + e.getMessage());
+                });
+    }
 }
 
 

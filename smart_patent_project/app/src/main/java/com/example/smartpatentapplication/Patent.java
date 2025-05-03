@@ -2,6 +2,7 @@ package com.example.smartpatentapplication;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 /**
  * Represents a patent with information about its title, applicant, approver, and key dates.
@@ -63,6 +64,9 @@ public class Patent {
     public void submit() {
         this.submitDate = new Date();
         this.status = PatentStatus.SUBMITTED;
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss", Locale.US);
+        this.applicateNumber = sdf.format(this.submitDate);
     }
 
     /**
@@ -191,12 +195,14 @@ public class Patent {
         return status;
     }
 
-//    public long subDateInLong(){
-//        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-//        String formatted = sdf.format(this.getSubmitDate());
-//        return Long.parseLong(formatted);
-//    }
-
+    /**
+     * Converts the patent's approval date (or submission date if not approved) into a long value.
+     *
+     * The date is formatted as "yyyyMMddHHmmss" and then parsed into a long.
+     * If neither the approval date nor the submission date exists, returns 0.
+     *
+     * @return the formatted date as a long, or 0 if no date is available
+     */
     public long subDateInLong() { // Check the null pointer ！！！！！！！！！！！！！！！！！
         Date date = this.getApproveDate(); // Give priority to using the approved time
         if (date == null) {
