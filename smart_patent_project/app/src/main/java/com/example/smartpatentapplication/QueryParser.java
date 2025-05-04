@@ -22,6 +22,11 @@ public class QueryParser {
         for (int i = 0; i < tokens.size(); i++) {
             String token = tokens.get(i).toLowerCase();
 
+            if ("-".equals(token)) {
+                prevToken = token;
+                continue;
+            }
+
             if (token.matches("\\d{4}")) {
                 int year = Integer.parseInt(token);
 
