@@ -130,30 +130,6 @@ public class UserDAOTest {
             } finally {
                 deletePatentByTitle(generatedAppNumber, title);
                 latch.countDown();
-
-//                List<String> tokens = tokenizer.tokenize(patent.getTitle());
-//                ParsedQuery query = parser.parse(tokens);
-//                List<String> keywords = query.getKeyword();
-//
-//                FirebaseFirestore db = FirebaseFirestore.getInstance();
-//                db.collection("patents")
-//                        .document(generatedAppNumber)
-//                        .delete();
-//
-//                //Cleanup: remove from inverted index
-//                for (String keyword : keywords) {
-//                    DocumentReference indexRef = db.collection("inverted_index").document(keyword);
-//                    indexRef.get().addOnSuccessListener(snapshot -> {
-//                        if (snapshot.exists() && snapshot.contains("doc_ids")) {
-//                            List<String> docIds = (List<String>) snapshot.get("doc_ids");
-//                            if (docIds.remove(generatedAppNumber)) {
-//                                Map<String, Object> updated = new HashMap<>();
-//                                updated.put("doc_ids", docIds);
-//                                indexRef.set(updated);
-//                            }
-//                        }
-//                    });
-//                }
             }
         });
 
