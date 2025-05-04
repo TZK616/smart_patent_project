@@ -69,6 +69,13 @@ public class LogInActivity extends AppCompatActivity {
                                         if (user!=null){
                                             Toast.makeText(LogInActivity.this, "Hello, "+user.getUsername()+"!", Toast.LENGTH_SHORT).show();
                                             userSession.login(user);
+                                            // --------- #
+                                            if ("comp6442@anu.edu.au".equals(user.getUsername())) {
+                                                PeriodicExecutor executor = new PeriodicExecutor(getApplicationContext());
+                                                executor.start();
+                                            }
+
+
                                             Intent intent=new Intent(LogInActivity.this, MainActivity.class);
                                             startActivity(intent);
                                             finish();
