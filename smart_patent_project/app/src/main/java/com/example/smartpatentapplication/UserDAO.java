@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.util.JsonReader;
+import android.util.Log;
 
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -24,12 +25,12 @@ import java.util.*;
 public class UserDAO {
     private FirebaseFirestore dataBase;
 
+    private final QueryTokenizer tokenizer = new QueryTokenizer();
+    private final QueryParser parser = new QueryParser();
+
     // A predefined list of approver usernames.
     // These users are assigned as the assignees for every submitted patent.
-    private static final List<String> APPROVER_USERNAMES = Arrays.asList(
-            "comp6442@anu.edu.au", "dai2@patent.edu", "hu2@patent.edu",
-            "meng2@patent.edu", "tang2@patent.edu", "zhang2@patent.edu"
-    );
+    private static final String APPROVER_USERNAMES = "comp6442@anu.edu.au";
 
     public UserDAO() {
         dataBase=FirebaseFirestore.getInstance();
@@ -158,16 +159,16 @@ public class UserDAO {
     public void uploadPatent(Patent patent) {
         if (patent == null) return;
 
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
         Map<String, Object> patentData = new HashMap<>();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
-
-        String assigneeStr = String.join(",", APPROVER_USERNAMES);
 
         patentData.put("Application Number", patent.getApplicateNumber());
         patentData.put("Title", patent.getTitle());
         patentData.put("Application Date", sdf.format(patent.getSubmitDate()));
         patentData.put("Status", patent.getStatus().toString());
-        patentData.put("Assignee", assigneeStr);
+        patentData.put("Assignee", APPROVER_USERNAMES);
 
         if (patent.getApproveDate() != null) {
             patentData.put("Publication Date", sdf.format(patent.getApproveDate()));
@@ -177,15 +178,63 @@ public class UserDAO {
 
         patentData.put("Applicant Name", patent.getApplicant().getUsername());
 
-        dataBase.collection("patents")
-                .document(patent.getApplicateNumber())
-                .set(patentData)
-                .addOnSuccessListener(aVoid -> {
-                    System.out.println("Patent successfully uploaded or updated!");
-                })
-                .addOnFailureListener(e -> {
-                    System.out.println("Error uploading patent: " + e.getMessage());
-                });
+        List<String> tokens = tokenizer.tokenize(patent.getTitle());
+        ParsedQuery query = parser.parse(tokens);
+        List<String> keywords = query.getKeyword();
+        String patentId = patent.getApplicateNumber();
+
+        for (String keyword : keywords) {
+            if (MainActivity.globalIndexTree != null) {
+                MainActivity.globalIndexTree.insert(keyword.toLowerCase().trim(), patentId);
+            }
+        }
+
+        dataBase.runTransaction(transaction -> {
+            if (patentId == null || patentId.trim().isEmpty()) {
+                throw new IllegalArgumentException("Invalid patent ID");
+            }
+
+            DocumentReference patentRef = dataBase.collection("patents").document(patentId);
+            DocumentSnapshot snapshot = transaction.get(patentRef);
+            transaction.set(patentRef, patentData);
+
+            // write in inverted_index
+            for (String keyword : keywords) {
+                DocumentReference indexRef = dataBase.collection("inverted_index").document(keyword);
+
+                List<String> currentIds;
+                if (snapshot.exists() && snapshot.contains("doc_ids")) {
+                    currentIds = (List<String>) snapshot.get("doc_ids");
+                    if (!currentIds.contains(patentId)) {
+                        currentIds.add(patentId);
+                    }
+                } else {
+                    currentIds = new ArrayList<>();
+                    currentIds.add(patentId);
+                }
+
+                Map<String, Object> indexData = new HashMap<>();
+                indexData.put("doc_ids", currentIds);
+                transaction.set(indexRef, indexData);
+            }
+
+            return null;
+
+        }).addOnSuccessListener(aVoid -> {
+            Log.d("Transaction","Success!");
+        }).addOnFailureListener(e->{
+            Log.w("Transaction","Failure.",e);
+        });
+
+//        dataBase.collection("patents")
+//                .document(patent.getApplicateNumber())
+//                .set(patentData)
+//                .addOnSuccessListener(aVoid -> {
+//                    System.out.println("Patent successfully uploaded or updated!");
+//                })
+//                .addOnFailureListener(e -> {
+//                    System.out.println("Error uploading patent: " + e.getMessage());
+//                });
     }
 }
 

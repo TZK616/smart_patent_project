@@ -7,41 +7,64 @@ import java.util.List;
 import java.util.Set;
 
 public class QueryParser {
-    private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
-            "the", "a", "an", "of", "in", "on", "at", "by", "for", "and", "or", "but", "to", "with", "from"
+    private static final Set<String> SKIP_WORDS = new HashSet<>(Arrays.asList(
+            "the", "a", "an", "of", "in", "on", "at", "by", "for", "and", "or", "but", "to", "with",
+            "before", "after", "from", "since", "until", "in"
     ));
     public ParsedQuery parse(List<String> tokens) {
-
         List<String> keywords = new ArrayList<>();
         Integer startYear = null;
         Integer endYear = null;
 
-        for(String token : tokens){
-            String lower = token.toLowerCase();
-            if(lower.matches("\\d{4}")){
-                int year = Integer.parseInt(lower);
-                if(startYear == null || year < startYear){
-                    startYear = year;
-                }
-                if(endYear == null || endYear < year){
-                    endYear = year;
-                }
+        String prevToken = null;
+        boolean expectToYear = false;
+
+        for (int i = 0; i < tokens.size(); i++) {
+            String token = tokens.get(i).toLowerCase();
+
+            if ("-".equals(token)) {
+                prevToken = token;
+                continue;
             }
-            else if (lower.matches("\\d{4}-\\d{4}")) {
-                String[] years = lower.split("-");
+
+            if (token.matches("\\d{4}")) {
+                int year = Integer.parseInt(token);
+
+                if ("before".equals(prevToken)) {
+                    endYear = year - 1;
+                } else if ("after".equals(prevToken)) {
+                    startYear = year + 1;
+                } else if ("since".equals(prevToken) || "from".equals(prevToken)) {
+                    startYear = year;
+                    expectToYear = "from".equals(prevToken);  // look ahead for "to"
+                } else if ("until".equals(prevToken)) {
+                    endYear = year;
+                } else if (expectToYear) {
+                    endYear = year;
+                    expectToYear = false;
+                } else {
+                    if (startYear == null || year < startYear) {
+                        startYear = year;
+                    }
+                    if (endYear == null || year > endYear) {
+                        endYear = year;
+                    }
+                }
+            } else if (token.matches("\\d{4}-\\d{4}")) {
+                String[] years = token.split("-");
                 int y1 = Integer.parseInt(years[0]);
                 int y2 = Integer.parseInt(years[1]);
                 startYear = Math.min(y1, y2);
                 endYear = Math.max(y1, y2);
+            }else if (!SKIP_WORDS.contains(token) && (!(token.matches("\\d{3}") || token.matches("\\d{2}") || token.matches("\\d{1}")))) {
+                keywords.add(token);
             }
-            else {
-                if(!STOP_WORDS.contains(lower)) {
-                    keywords.add(lower);
-                }
-            }
+
+            prevToken = token;
         }
 
         return new ParsedQuery(keywords, startYear, endYear);
     }
+
 }
 
