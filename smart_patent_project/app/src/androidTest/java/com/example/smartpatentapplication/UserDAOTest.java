@@ -9,12 +9,18 @@ import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.SetOptions;
+import com.google.firebase.firestore.util.Consumer;
 
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -163,11 +169,10 @@ public class UserDAOTest {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
-        // Step 1: Delete the patent
+        // Step 1: Delete the patent document
         db.collection("patents").document(applicateNumber)
                 .delete()
                 .addOnSuccessListener(unused -> {
-                    // Step 2: Clean up inverted index
                     CountDownLatch latch = new CountDownLatch(keywords.size());
 
                     for (String keyword : keywords) {
@@ -175,19 +180,22 @@ public class UserDAOTest {
                         indexRef.get().addOnSuccessListener(snapshot -> {
                             if (snapshot.exists() && snapshot.contains("doc_ids")) {
                                 List<String> docIds = (List<String>) snapshot.get("doc_ids");
-                                if (docIds.remove(applicateNumber)) {
+                                if (docIds.contains(applicateNumber)) {
+                                    docIds.remove(applicateNumber);
                                     Map<String, Object> updated = new HashMap<>();
                                     updated.put("doc_ids", docIds);
-                                    indexRef.set(updated);
+                                    // Use merge to avoid overwriting unrelated fields
+                                    indexRef.set(updated, SetOptions.merge());
                                 }
                             }
-                        }).addOnCompleteListener(t -> latch.countDown());
+                        }).addOnCompleteListener(task -> latch.countDown());
                     }
 
+                    // Wait for all deletions to complete
                     new Thread(() -> {
                         try {
                             latch.await();
-                            Log.d("Delete", "Patent and index entries deleted successfully.");
+                            Log.d("Delete", "Patent and inverted index entries deleted successfully.");
                         } catch (InterruptedException e) {
                             Log.e("Delete", "Index cleanup interrupted.", e);
                         }
