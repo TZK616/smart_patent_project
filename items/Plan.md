@@ -11,7 +11,7 @@
 |         Task         |        Assignee         |  Deadline  |
 |:--------------------:|:-----------------------:|:----------:|
 |  Application tests   | Zikang Tang & Hannah Hu | 2025-05-11 |
-| Transaction-Approval | Yunwu Dai & Tilun Meng  | 2025-05-10 |
+| Transaction-Approval | Wenyu Dai & Tilun Meng  | 2025-05-10 |
 |   LLM Integration    |      Jingwen Zhang      | 2025-05-10 |
 ### Meeting Schedule
 We plan to have meeting on May 9th and 10th to monitor the current progress of the project and address any problems or challenges that have arisen.
