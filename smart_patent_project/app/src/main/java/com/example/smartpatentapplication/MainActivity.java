@@ -109,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
                 if (userState instanceof GuestState){
                     Toast.makeText(MainActivity.this, "Please log in!", Toast.LENGTH_SHORT).show();
                     Intent intent=new Intent(MainActivity.this, LogInActivity.class);
-                    loginLauncher.launch(intent);
+                    startActivity(intent);
                 }
                 else if (userState instanceof ApplicantState) {
                     String username = userSession.getLoggedInUsername();
