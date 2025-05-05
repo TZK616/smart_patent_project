@@ -21,7 +21,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
 4. [Application UML](#application-uml)
-5. [Application Design and Decisions](#application-design-and-decisions)
+5. [Code Design and Decisions](#code-design-and-decisions)
 6. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
 7. [Testing Summary](#testing-summary)
 8. [Implemented Features](#implemented-features)
@@ -32,8 +32,8 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
-- Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+- Firebase Repository Link: <[insert-link-to-firebase-repository OR write "I do not use Firebase"](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
+   - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [x]
    - Username: comp6442@anu.edu.au	Password: comp6442 [x]
@@ -212,6 +212,9 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - class PatentStatus: [JsonPatentData.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentStatus.java?ref_type=heads)
         - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
         - class PatentTest: [PatentTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/PatentTest.java?ref_type=heads)
+        - class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+        - class PatentLogAdapter: [PatentLogAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
+        - class PatentCardAdapter: [PatentCardAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentCardAdapter.java?ref_type=heads)
     - DAO Design Pattern
         -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
@@ -339,15 +342,6 @@ This is an important section of your report and should include all technical dec
 - Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
 
 - Details about the design patterns used (where in the code, justification of the choice, etc)
-  - Factory Design Pattern:class UserStateFactory
-    - is used to create different types of UserState objects in the app
-    - When calling the UserStateFactory.createUserState() method, the caller does not need to know any internal logic about how the user's role or login status is evaluated. This abstraction achieves two main design goals: encapsulation of internal logic and clear role separation.
-  - State Design Pattern: class UserState, class GuestState, class ApplicationState, class ApproverState
-    - is used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)
-    - This cleanly separates role-based behavior from UI logic. It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
-  - DAO Design Pattern: class UserDAO
-    - is responsible for abstracting and encapsulating all access to user-related data stored in the database. Data can be accessed indirectly through the UserDAO.
-    - This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
 
 *Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
 
@@ -361,15 +355,15 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 
 *I used the following data structures in my project:*
 
-1. *LinkedList*
+<!-- 1. *LinkedList*
    * *Objective: used for storing xxxx for xxx feature.*
    * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
    * *Reasons:*
       * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
       * *We don't need to access the item by index for xxx feature because...*
-      * For the (part), the data ... (characteristics) ...
+      * For the (part), the data ... (characteristics) ... -->
 
-2. **Inverted Index AVL Tree**
+1. **Inverted Index AVL Tree**
     * **Objective**: Used for storing keywords and their corresponding patent IDs to support fast keyword search and boolean queries.
     * **Code Locations**:
         * Defined in [`InvertedIndexAVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java#L9-165)
@@ -409,11 +403,36 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 ### Design Patterns
 *[What design patterns did your team utilise? Where and why?]*
 
-1. *xxx Pattern*
+<!-- 1. *xxx Pattern*
    * *Objective: used for storing xxxx for xxx feature.*
    * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
    * *Reasons:*
-      * ...
+      * ... -->
+
+1. *Factory Design Pattern*
+    * *Objective: used to create different types of UserState objects in the app*
+    * *Code Locations: defined in [Class UserStateFactory](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java), [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
+    * *Reasons:*
+      * When calling the UserStateFactory.createUserState() method, the caller does not need to be concerned with the internal logic used to evaluate the user's role or login status. 
+      * This abstraction effectively achieves two key design goals: encapsulating internal logic and maintaining clear separation of responsibilities based on user roles.
+2. *State Design Pattern*
+    * *Objective: used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)*
+    * *Code Locations: defined in [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
+    * *Reasons:*
+      * This cleanly separates role-based behavior from UI logic. 
+      * It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
+3. *DAO Design Pattern*
+    * *Objective: responsible for abstracting and encapsulating all access to user-related data stored in the database*
+    * *Code Locations: defined in [Class UserDAO](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java)*
+    * *Reasons:*
+      * Data can be accessed indirectly through the UserDAO.
+      * This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
+4. *Singleton Design Pattern*
+    * *Objective: ensures that only one user is logged into the application at any given time*
+    * *Code Locations: defined in [Class UserSession](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java)*
+    * *Reasons:*
+      * This enhances maintainability, enforces single-user access, and prevents potential data inconsistencies.
+
 
 <hr>
 
@@ -456,8 +475,33 @@ Production Rules:
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
    * Link to the Firebase repo: ...
 
-3. ...
-   <br>
+6. [UXUI]. The app maintains a consistent design language throughout, including colors, fonts, and UI element styles, to provide a cohesive user experience. The app handles orientation changes (portrait to landscape and vice versa) gracefully, ensuring that the layout adjusts appropriately.
+    *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+    *    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+    *    - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+    *    - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
+    *    - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_approver_view.xml?ref_type=heads)
+    *    - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_editable_view.xml?ref_type=heads)
+    *    - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_form_view.xml?ref_type=heads)
+    *    - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_public_view.xml?ref_type=heads)
+    *    - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_submitted_view.xml?ref_type=heads)
+    *    - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_patent_search_service.xml?ref_type=heads)
+    *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
+    *    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+    *    - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+    *    - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
+    *    - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_approver_view.xml?ref_type=heads)
+    *    - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_editable_view.xml?ref_type=heads)
+    *    - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_form_view.xml?ref_type=heads)
+    *    - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_public_view.xml?ref_type=heads)
+    *    - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_submitted_view.xml?ref_type=heads)
+    *    - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_patent_search_service.xml?ref_type=heads)
+    * Description of feature: The app maintains a consistent design language, including font sizes, color scheme, and element spacing across different user modes (such as editable, submitted, approver, public of patent page views). It also handles orientation changes (portrait/landscape) gracefully, preserving layout structure and user inputs.<br>
+    * Description of your implementation: The use of ConstraintLayout ensures adaptive alignment of components, maintaining structure when screen orientation changes. For example, The app uses a shared XML layout (activity_patent_form_view.xml) with distinct ConstraintLayout sections for each user mode. Each layout section is controlled by showOnly(PatentFormMode mode) in Java code, ensuring only the active view is visible while others are hidden. <br>
+
+7. [UIFeedback].The UI provides clear and informative feedback for user actions, including error messages to guide users effectively.
+   * Description of feature: The UI provides users with clear feedback for every action. When users attempt invalid actions (such as submitting an empty title or withdrawing without permission), the app provides appropriate error messages using Toast. <br>
+   * Description of your implementation: In setupEditableView(), a Toast.makeText is used to prompt the user if the patent title is empty. After successful actions (such as submit, approve, reject, withdraw), visual feedback is immediately given. The feedback ensures users understand the app’s state transitions and constraints without ambiguity. <br>
 
 ### Custom Features
 Feature Category: Privacy <br>
@@ -533,9 +577,10 @@ Feature Category: Firebase Integration <br>
 *Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- *[Team Meeting 1]([TeamMeeting1.md](Meeting%20minute%2FTeamMeeting1.md))*
-- *[Team Meeting 1]([TeamMeeting2.md](Meeting%20minute%2FTeamMeeting2.md))*
-- *[Team Meeting 1]([TeamMeeting3.md](Meeting%20minute%2FTeamMeeting3.md))*
+- [Team Meeting 1](Meeting_minutes/TeamMeeting1.md)
+- [Team Meeting 2](Meeting_minutes/TeamMeeting2.md)
+- [Team Meeting 3](Meeting_minutes/TeamMeeting3.md)
+- [Team Meeting 4](Meeting_minutes/TeamMeeting4.md)
 
 <hr>
 

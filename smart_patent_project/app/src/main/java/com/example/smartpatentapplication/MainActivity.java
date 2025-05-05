@@ -82,6 +82,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
+        //Click to jump to the login interface
         Button login=findViewById(R.id.btn_login);
         login.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -91,6 +92,15 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        //Click to jump to the login interface
+        CardView aiAssistant=findViewById(R.id.card_ai_assistant);
+        aiAssistant.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, AI_Assistant.class);
+                startActivity(intent);
+            }
+        });
 
 
         // Connect user profile details after clicking profile picture
@@ -109,7 +119,7 @@ public class MainActivity extends AppCompatActivity {
                 if (userState instanceof GuestState){
                     Toast.makeText(MainActivity.this, "Please log in!", Toast.LENGTH_SHORT).show();
                     Intent intent=new Intent(MainActivity.this, LogInActivity.class);
-                    loginLauncher.launch(intent);
+                    startActivity(intent);
                 }
                 else if (userState instanceof ApplicantState) {
                     String username = userSession.getLoggedInUsername();
