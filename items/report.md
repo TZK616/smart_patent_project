@@ -38,9 +38,6 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
    - Username: comp2100@anu.edu.au	Password: comp2100 [x]
    - Username: comp6442@anu.edu.au	Password: comp6442 [x]
 
-## Schedule of activities
-![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
-
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
