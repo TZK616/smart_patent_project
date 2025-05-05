@@ -21,7 +21,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
 4. [Application UML](#application-uml)
-5. [Code Design and Decisions](#Code-design-and-decisions)
+5. [Code Design and Decisions](#code-design-and-decisions)
 6. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
 7. [Testing Summary](#testing-summary)
 8. [Implemented Features](#implemented-features)
