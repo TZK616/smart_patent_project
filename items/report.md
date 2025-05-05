@@ -361,13 +361,15 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 
 *I used the following data structures in my project:*
 
-1. *LinkedList*
-   * *Objective: used for storing xxxx for xxx feature.*
-   * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
-   * *Reasons:*
-      * *It is more efficient than Arraylist for insertion with a time complexity O(1)*
-      * *We don't need to access the item by index for xxx feature because...*
-      * For the (part), the data ... (characteristics) ...
+1. **AVL Tree**
+    * **Objective**: Efficiently store and manage Patent objects based on their submission date, enabling quick insertion, balancing, and ordered retrieval.
+    * **Code Locations**:
+        * Defined in [`AVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java#L9-165)
+        * Core logic implemented in: [`public AVLNode insert(AVLNode node, Patent p)`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads) to insert patents while maintaining AVL balance and [`public List<Patent> inOrder()`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads) to retrieve patents in sorted order.
+    * **Reasons**:
+        * Maintains performance over time: unlike lists or basic trees, as AVL tree self-balances, this would avoid degradation in performance.
+        * Enables sorted traversal without needing extra sorting steps.
+        * Modular design: this design can be integrated with other modules like InvertedIndexAVLTree for hybrid search strategies.
 
 2. **Inverted Index AVL Tree**
     * **Objective**: Used for storing keywords and their corresponding patent IDs to support fast keyword search and boolean queries.
