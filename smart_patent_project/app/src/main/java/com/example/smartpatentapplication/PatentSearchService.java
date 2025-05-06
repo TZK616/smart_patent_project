@@ -167,6 +167,11 @@ public class PatentSearchService extends AppCompatActivity {
                 if (!suggestions.isEmpty()) {
                     String suggestedQuery = String.join(" ", suggestions);
                     Toast.makeText(this, "No results. Did you mean: " + suggestedQuery + "?", Toast.LENGTH_LONG).show();
+                    List<String> fuzzyTokens = queryTokenizer.tokenize(suggestedQuery);
+                    ParsedQuery fuzzyParsedQuery = queryParser.parse(fuzzyTokens);
+                    List<String> fuzzyMatchedIds = patentSearch.searchForIds(fuzzyParsedQuery, filter, sortType);
+                    Log.d("PatentSearch", "Fuzzy matched patent IDs: " + fuzzyMatchedIds);
+                    matchedIds = fuzzyMatchedIds;  // 让后面的 Firebase 加载使用模糊匹配结果
                 } else {
                     Toast.makeText(this, "No matching patents found", Toast.LENGTH_SHORT).show();
                 }
