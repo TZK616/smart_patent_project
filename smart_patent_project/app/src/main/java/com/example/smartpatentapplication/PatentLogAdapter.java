@@ -36,8 +36,6 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
 
         holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\nApplicant: " + patentDetail.getApplicant().getUsername() + " \nStatus: " + patentDetail.getStatus());
 
-
-
         holder.cardView.setOnClickListener(v -> {
             userSession = UserSession.getInstance(context.getApplicationContext());
             userSession.setPatent(patentDetail);
@@ -46,6 +44,25 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             intent.putExtra("EXTRA_TITLE", patentDetail.getTitle());
             intent.putExtra("EXTRA_APPLICANT", patentDetail.getApplicant().getUsername());
             intent.putExtra("PATENT_ID", patentDetail.getApplicateNumber());
+
+            User currentUser = userSession.user;
+            PatentFormMode mode;
+
+            if (currentUser != null && currentUser.getUsername().equals(patentDetail.getApplicant().getUsername())) {
+                if (patentDetail.isEditableBy(currentUser)) {
+                    mode = PatentFormMode.EDITABLE_VIEW;
+                } else {
+                    mode = PatentFormMode.SUBMITTED_VIEW;
+                }
+            } else if (patentDetail.canApprove(currentUser)) {
+                mode = PatentFormMode.APPROVER_VIEW;
+            } else {
+                mode = PatentFormMode.PUBLIC_VIEW;
+            }
+
+            Log.d("FishDebug", "Setting EXTRA_MODE to: " + mode);
+            intent.putExtra("EXTRA_MODE", mode.name());
+
             context.startActivity(intent);
         });
     }
