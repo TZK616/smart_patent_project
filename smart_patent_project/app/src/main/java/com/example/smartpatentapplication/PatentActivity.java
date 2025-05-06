@@ -60,10 +60,53 @@ public class PatentActivity extends AppCompatActivity {
 
         String username = getIntent().getStringExtra(EXTRA_USERNAME);
         if (username != null) {
-            currentUser = loadUserFromJson(username);
+            new UserDAO().getUserByUsername(username, user -> {
+                if (user != null) {
+                    currentUser = user;
+
+                    PatentFormMode mode = getFormModeFromIntent();
+                    if (mode == null || mode == PatentFormMode.PUBLIC_VIEW) {
+                        mode = determineViewMode(currentUser, currentPatent);
+                    }
+
+                    Log.d("PatentActivity", "Resolved view mode: " + mode);
+                    showOnly(mode);
+
+                    switch (mode) {
+                        case EDITABLE_VIEW:
+                            setupEditableView();
+                            break;
+                        case SUBMITTED_VIEW:
+                            setupSubmittedView();
+                            break;
+                        case APPROVER_VIEW:
+                            setupApproverView();
+                            break;
+                        case PUBLIC_VIEW:
+                        default:
+                            setupPublicView();
+                            break;
+                    }
+
+                    ImageView homeBtn = findViewById(getHomeButtonId(mode));
+                    if (homeBtn != null) {
+                        homeBtn.setOnClickListener(v -> {
+                            Intent intent = new Intent(PatentActivity.this, MainActivity.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                            startActivity(intent);
+                            finish();
+                        });
+                    }
+                } else {
+                    Toast.makeText(this, "User not found", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
 
-        PatentFormMode mode = determineViewMode(currentUser, currentPatent);
+        PatentFormMode mode = getFormModeFromIntent();
+        if (mode == null || mode == PatentFormMode.PUBLIC_VIEW) {
+            mode = determineViewMode(currentUser, currentPatent);
+        }
         showOnly(mode);
 
         switch (mode) {
