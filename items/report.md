@@ -620,10 +620,10 @@ Feature Category: Firebase Integration <br>
 *Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- [Team Meeting 1](Meeting_minutes/TeamMeeting1.md)
-- [Team Meeting 2](Meeting_minutes/TeamMeeting2.md)
-- [Team Meeting 3](Meeting_minutes/TeamMeeting3.md)
-- [Team Meeting 4](Meeting_minutes/TeamMeeting4.md)
+- [Team Meeting 1](Meeting minutes/TeamMeeting1.md)
+- [Team Meeting 2](Meeting minutes/TeamMeeting2.md)
+- [Team Meeting 3](Meeting minutes/TeamMeeting3.md)
+- [Team Meeting 4](Meeting minutes/TeamMeeting4.md)
 
 <hr>
 
