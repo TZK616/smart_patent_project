@@ -425,7 +425,7 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 Production Rules:
 ```
     <query>       ::= <tokens>
-    <tokens>      ::= <token> <tokens> | ε
+    <tokens>      ::= <token> <tokens> | <token>
     <token>       ::= <keyword> | <year> | <range> | <preposition> | "-"
     <keyword>     ::= any alphanumeric word not in stop words
     <year>        ::= 4-digit number
