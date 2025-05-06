@@ -57,6 +57,10 @@ public class LogInActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String username=usernameEdit.getText().toString();
                 String password=passwordEdit.getText().toString();
+                if (username.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(LogInActivity.this, "Username or password cannot be empty.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 auth.signInWithEmailAndPassword(username, password)
                     .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
@@ -69,12 +73,10 @@ public class LogInActivity extends AppCompatActivity {
                                         if (user!=null){
                                             Toast.makeText(LogInActivity.this, "Hello, "+user.getUsername()+"!", Toast.LENGTH_SHORT).show();
                                             userSession.login(user);
-                                            // --------- #
                                             if ("comp6442@anu.edu.au".equals(user.getUsername())) {
                                                 PeriodicExecutor executor = new PeriodicExecutor(getApplicationContext());
                                                 executor.start();
                                             }
-
 
                                             Intent intent=new Intent(LogInActivity.this, MainActivity.class);
                                             startActivity(intent);
