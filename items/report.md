@@ -21,7 +21,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 2. [Summary of Individual Contributions](#summary-of-individual-contributions)
 3. [Application Description](#application-description)
 4. [Application UML](#application-uml)
-5. [Application Design and Decisions](#application-design-and-decisions)
+5. [Code Design and Decisions](#code-design-and-decisions)
 6. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
 7. [Testing Summary](#testing-summary)
 8. [Implemented Features](#implemented-features)
@@ -32,11 +32,14 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
-- Firebase Repository Link: <insert-link-to-firebase-repository OR write "I do not use Firebase"> // TODO
-   - Confirm: [ ] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
+- Firebase Repository Link: <[insert-link-to-firebase-repository OR write "I do not use Firebase"](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
+   - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [x]
    - Username: comp6442@anu.edu.au	Password: comp6442 [x]
+
+## Schedule of activities
+![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
@@ -339,15 +342,6 @@ This is an important section of your report and should include all technical dec
 - Decisions made (e.g., explain why you chose one or another data structure, why you used a specific data model, etc.)
 
 - Details about the design patterns used (where in the code, justification of the choice, etc)
-  - Factory Design Pattern:class UserStateFactory
-    - is used to create different types of UserState objects in the app
-    - When calling the UserStateFactory.createUserState() method, the caller does not need to know any internal logic about how the user's role or login status is evaluated. This abstraction achieves two main design goals: encapsulation of internal logic and clear role separation.
-  - State Design Pattern: class UserState, class GuestState, class ApplicationState, class ApproverState
-    - is used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)
-    - This cleanly separates role-based behavior from UI logic. It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
-  - DAO Design Pattern: class UserDAO
-    - is responsible for abstracting and encapsulating all access to user-related data stored in the database. Data can be accessed indirectly through the UserDAO.
-    - This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
 
 *Please give clear and concise descriptions for each subsections of this part. It would be better to list all the concrete items for each subsection and give no more than `5` concise, crucial reasons of your design.
 
@@ -371,7 +365,7 @@ Here is a partial (short) example for the subsection `Data Structures`:*
         * Enables sorted traversal without needing extra sorting steps.
         * Modular design: this design can be integrated with other modules like InvertedIndexAVLTree for hybrid search strategies.
 
-2. **Inverted Index AVL Tree**
+1. **Inverted Index AVL Tree**
     * **Objective**: Used for storing keywords and their corresponding patent IDs to support fast keyword search and boolean queries.
     * **Code Locations**:
         * Defined in [`InvertedIndexAVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java#L9-165)
@@ -381,28 +375,6 @@ Here is a partial (short) example for the subsection `Data Structures`:*
         * More suitable than hash structures for ordered traversal, enabling features like autocomplete and range queries
         * Easily extendable for fuzzy search and typo tolerance (e.g., using Levenshtein distance)
 
----
-
-3. **Query Tokenizer**
-* **Objective**: Used to split raw user input into standardized tokens such as keywords and logical operators (AND, OR, NOT)
-* **Code Locations**:
-* Defined in [`QueryTokenizer.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryTokenizer.java#L6-16)
-* Core method: [`tokenize(String input)`](url)
-* **Reasons**:
-* A critical first step in search logic, ensuring consistent interpretation of user queries
-* Customizable for handling special patterns like quoted phrases, wildcard terms, and fuzzy tokens
-
----
-
-4. **Query Parser**
-* **Objective**: Used to analyze the token list and determine whether the search query includes temporal constraints (e.g., year filters), enabling conditional filtering of the patent data.
-* **Code Locations**:
-* Defined in [`QueryParser.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryParser.java#L9-46)
-* Core method: [`parse(List<String> tokens)`](url), which returns a `ParsedQuery` object that includes keyword list and optional time filters
-* **Reasons**:
-* Extracts semantic elements from query input to distinguish between pure keyword search and time-constrained queries
-* Enables flexible search logic: if a time constraint is detected, the system filters results by year; otherwise, it searches across the full dataset
-* Improves search relevance by incorporating both textual and temporal dimensions into the query structure
 
 5...
 
@@ -411,11 +383,36 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 ### Design Patterns
 *[What design patterns did your team utilise? Where and why?]*
 
-1. *xxx Pattern*
+<!-- 1. *xxx Pattern*
    * *Objective: used for storing xxxx for xxx feature.*
    * *Code Locations: defined in [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and [class AnotherClass, lines l1-l2](url); processed using [dataStructureHandlerMethod](url) and ...
    * *Reasons:*
-      * ...
+      * ... -->
+
+1. *Factory Design Pattern*
+    * *Objective: used to create different types of UserState objects in the app*
+    * *Code Locations: defined in [Class UserStateFactory](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java), [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
+    * *Reasons:*
+      * When calling the UserStateFactory.createUserState() method, the caller does not need to be concerned with the internal logic used to evaluate the user's role or login status. 
+      * This abstraction effectively achieves two key design goals: encapsulating internal logic and maintaining clear separation of responsibilities based on user roles.
+2. *State Design Pattern*
+    * *Objective: used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)*
+    * *Code Locations: defined in [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
+    * *Reasons:*
+      * This cleanly separates role-based behavior from UI logic. 
+      * It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
+3. *DAO Design Pattern*
+    * *Objective: responsible for abstracting and encapsulating all access to user-related data stored in the database*
+    * *Code Locations: defined in [Class UserDAO](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java)*
+    * *Reasons:*
+      * Data can be accessed indirectly through the UserDAO.
+      * This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
+4. *Singleton Design Pattern*
+    * *Objective: ensures that only one user is logged into the application at any given time*
+    * *Code Locations: defined in [Class UserSession](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java)*
+    * *Reasons:*
+      * This enhances maintainability, enforces single-user access, and prevents potential data inconsistencies.
+
 
 <hr>
 
@@ -427,13 +424,46 @@ Here is a partial (short) example for the subsection `Data Structures`:*
 
 Production Rules:
 ```
-    <Non-Terminal> ::= <some output>
-    <Non-Terminal> ::= <some output>
+    <query>       ::= <tokens>
+    <tokens>      ::= <token> <tokens> | ε
+    <token>       ::= <keyword> | <year> | <range> | <preposition> | "-"
+    <keyword>     ::= any alphanumeric word not in stop words
+    <year>        ::= 4-digit number
+    <range>       ::= <year> "-" <year>
+    <preposition> ::= "before" | "after" | "from" | "to" | "since" | "until"
 ```
 
 ### <u>Tokenizers and Parsers</u>
 
 *[Where do you use tokenisers and parsers? How are they built? What are the advantages of the designs?]*
+
+Our query processing pipeline consists of two key components:
+
+### Tokenizer
+
+Implemented in the `QueryTokenizer` class:
+
+- Cleans the input string by removing punctuation and converting all characters to lowercase.
+- Splits the sanitized input into individual tokens based on whitespace.
+- Ensures that noisy characters and case sensitivity do not interfere with downstream processing.
+
+**Example:**  
+Input: `"AI patent from 2015 to 2020!"`  
+Output tokens: `["ai", "patent", "from", "2015", "to", "2020"]`
+
+### Parser
+
+Implemented in the `QueryParser` class:
+
+- Uses the token list to identify keywords and infer temporal constraints (e.g., "from 2015", "before 2020").
+- Handles year ranges explicitly (e.g., "2015-2020") and applies contextual logic for prepositions.
+- Filters out non-informative words based on a predefined skip-word list.
+
+**Advantages:**
+
+- Decoupling tokenization and parsing improves modularity and clarity.
+- Robust to a variety of input formats and partially incorrect grammar.
+- Enhances usability by allowing flexible, natural phrasing of search queries.
 
 <hr>
 
@@ -457,6 +487,20 @@ Production Rules:
 2. [DataFiles]. Description  ... ... (...)
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
    * Link to the Firebase repo: ...
+
+
+5. [Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
+* **Code:**
+    - `QueryTokenizer.java`: `tokenize()`
+    - `QueryParser.java`: `parse()`
+    - `ParsedQuery.java`: data structure for parsed output
+    - `PatentSearch.java`: `searchForIds()`
+    - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
+* **Description of feature:**  
+  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries.
+* **Description of your implementation:**  
+  The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
+
 
 6. [UXUI]. The app maintains a consistent design language throughout, including colors, fonts, and UI element styles, to provide a cohesive user experience. The app handles orientation changes (portrait to landscape and vice versa) gracefully, ensuring that the layout adjusts appropriately.
     *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
@@ -486,6 +530,7 @@ Production Rules:
    * Description of feature: The UI provides users with clear feedback for every action. When users attempt invalid actions (such as submitting an empty title or withdrawing without permission), the app provides appropriate error messages using Toast. <br>
    * Description of your implementation: In setupEditableView(), a Toast.makeText is used to prompt the user if the patent title is empty. After successful actions (such as submit, approve, reject, withdraw), visual feedback is immediately given. The feedback ensures users understand the app’s state transitions and constraints without ambiguity. <br>
 
+
 ### Custom Features
 Feature Category: Privacy <br>
 1. [Privacy-Request]. Description of the feature  (easy)
@@ -502,6 +547,21 @@ Feature Category: Firebase Integration <br>
    * Code: [Class X, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
    * [Class B](../src/path/to/class/file.java#L30-85): methods A, B, C, lines of code: 30 to 85
    * Description of your implementation: ... <br>
+
+4. [Search-Invalid]. The system handles partially invalid or misspelled search terms by suggesting corrections and attempting to return meaningful results. (medium)
+* **Code:**
+    - `PatentSearch.java`: `suggestCorrections()`, `findClosestToken()`, `levenshteinDistance()`
+    - `PatentSearchService.java`: fallback logic inside `searchButton.setOnClickListener`
+* **Description of your implementation:**  
+  When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries.
+
+5. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
+    * **Code:**
+        - `SearchFilter.java`: `setYears()`, `matches()`
+        - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
+    * **Description of your implementation:**  
+      Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue).
+
 
 <hr>
 
@@ -560,9 +620,10 @@ Feature Category: Firebase Integration <br>
 *Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- *[Team Meeting 1]([TeamMeeting1.md](Meeting%20minute%2FTeamMeeting1.md))*
-- *[Team Meeting 1]([TeamMeeting2.md](Meeting%20minute%2FTeamMeeting2.md))*
-- *[Team Meeting 1]([TeamMeeting3.md](Meeting%20minute%2FTeamMeeting3.md))*
+- [Team Meeting 1](Meeting_minutes/TeamMeeting1.md)
+- [Team Meeting 2](Meeting_minutes/TeamMeeting2.md)
+- [Team Meeting 3](Meeting_minutes/TeamMeeting3.md)
+- [Team Meeting 4](Meeting_minutes/TeamMeeting4.md)
 
 <hr>
 
