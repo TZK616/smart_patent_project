@@ -486,6 +486,20 @@ Implemented in the `QueryParser` class:
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
    * Link to the Firebase repo: ...
 
+
+5. [Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
+* **Code:**
+    - `QueryTokenizer.java`: `tokenize()`
+    - `QueryParser.java`: `parse()`
+    - `ParsedQuery.java`: data structure for parsed output
+    - `PatentSearch.java`: `searchForIds()`
+    - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
+* **Description of feature:**  
+  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries.
+* **Description of your implementation:**  
+  The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
+
+
 6. [UXUI]. The app maintains a consistent design language throughout, including colors, fonts, and UI element styles, to provide a cohesive user experience. The app handles orientation changes (portrait to landscape and vice versa) gracefully, ensuring that the layout adjusts appropriately.
     *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
     *    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
@@ -513,18 +527,6 @@ Implemented in the `QueryParser` class:
 7. [UIFeedback].The UI provides clear and informative feedback for user actions, including error messages to guide users effectively.
    * Description of feature: The UI provides users with clear feedback for every action. When users attempt invalid actions (such as submitting an empty title or withdrawing without permission), the app provides appropriate error messages using Toast. <br>
    * Description of your implementation: In setupEditableView(), a Toast.makeText is used to prompt the user if the patent title is empty. After successful actions (such as submit, approve, reject, withdraw), visual feedback is immediately given. The feedback ensures users understand the app’s state transitions and constraints without ambiguity. <br>
-
-8.[Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
-* **Code:**
-    - `QueryTokenizer.java`: `tokenize()`
-    - `QueryParser.java`: `parse()`
-    - `ParsedQuery.java`: data structure for parsed output
-    - `PatentSearch.java`: `searchForIds()`
-    - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
-* **Description of feature:**  
-  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries.
-* **Description of your implementation:**  
-  The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
 
 
 ### Custom Features
