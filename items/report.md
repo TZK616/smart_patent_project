@@ -25,7 +25,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 6. [Summary of Known Errors and Bugs](#summary-of-known-errors-and-bugs)
 7. [Testing Summary](#testing-summary)
 8. [Implemented Features](#implemented-features)
-9. [Team Meetings](#team-meetings)
+9. [Team Management](#team-management)
 10. [Conflict Resolution Protocol](#conflict-resolution-protocol)
 
 ## Administrative
@@ -620,10 +620,10 @@ Feature Category: Firebase Integration <br>
 *Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
 
-- [Team Meeting 1](Meeting_minutes/TeamMeeting1.md)
-- [Team Meeting 2](Meeting_minutes/TeamMeeting2.md)
-- [Team Meeting 3](Meeting_minutes/TeamMeeting3.md)
-- [Team Meeting 4](Meeting_minutes/TeamMeeting4.md)
+- [Team Meeting 1](Meeting minute/TeamMeeting1.md)
+- [Team Meeting 2](Meeting minute/TeamMeeting2.md)
+- [Team Meeting 3](Meeting minute/TeamMeeting3.md)
+- [Team Meeting 4](Meeting minute/TeamMeeting4.md)
 
 <hr>
 
