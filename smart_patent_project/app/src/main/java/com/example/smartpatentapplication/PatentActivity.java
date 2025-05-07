@@ -289,16 +289,19 @@ public class PatentActivity extends AppCompatActivity {
     private void setupPublicView() {
         TextView applicantView = findViewById(R.id.input_applicant_public);
         TextView titleView = findViewById(R.id.input_title_public);
-        ImageView profileIcon = findViewById(R.id.btn_profile_public);
+        TextView approvalDateView = findViewById(R.id.input_approval_public);
+
+        String approvalDateStr = getIntent().getStringExtra("EXTRA_APPROVAL_DATE");
+
+        if (approvalDateStr != null) {
+            approvalDateView.setText(approvalDateStr);
+        } else {
+            approvalDateView.setText("Not approved");
+        }
 
         Intent intent = getIntent();
         String title = intent.getStringExtra(EXTRA_TITLE);
         String applicant = intent.getStringExtra(EXTRA_APPLICANT);
-
-        profileIcon.setOnClickListener(v -> {
-            Intent publicIntent = new Intent(PatentActivity.this, ApplicantProfile.class);
-            startActivity(publicIntent);
-        });
 
         applicantView.setText(applicant);
         titleView.setText(title);

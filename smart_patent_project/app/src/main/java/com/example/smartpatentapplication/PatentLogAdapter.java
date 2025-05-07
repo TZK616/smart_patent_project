@@ -61,6 +61,14 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
                 intent.putExtra("EXTRA_DATE", formattedDate);
             }
 
+            Date approveDate = patentDetail.getApproveDate();
+            if (approveDate != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+                String formattedApproveDate = sdf.format(approveDate);
+                intent.putExtra("EXTRA_APPROVAL_DATE", formattedApproveDate);
+            }
+
             if (currentUser != null && currentUser.getUsername().equals(patentDetail.getApplicant().getUsername())) {
                 if (patentDetail.isEditableBy(currentUser)) {
                     mode = PatentFormMode.EDITABLE_VIEW;
