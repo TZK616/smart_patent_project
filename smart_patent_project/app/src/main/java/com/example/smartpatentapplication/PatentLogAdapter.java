@@ -9,7 +9,12 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.card.MaterialCardView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.ViewHolder> {
 
@@ -47,6 +52,14 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
 
             User currentUser = userSession.user;
             PatentFormMode mode;
+
+            Date submitDate = patentDetail.getSubmitDate();
+            if (submitDate != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+                String formattedDate = sdf.format(submitDate);
+                intent.putExtra("EXTRA_DATE", formattedDate);
+            }
 
             if (currentUser != null && currentUser.getUsername().equals(patentDetail.getApplicant().getUsername())) {
                 if (patentDetail.isEditableBy(currentUser)) {

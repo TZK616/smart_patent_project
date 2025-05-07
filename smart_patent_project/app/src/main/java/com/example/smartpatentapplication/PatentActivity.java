@@ -19,6 +19,9 @@ import org.json.JSONObject;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class PatentActivity extends AppCompatActivity {
 
@@ -26,6 +29,7 @@ public class PatentActivity extends AppCompatActivity {
     private static final String EXTRA_TITLE = "EXTRA_TITLE";
     private static final String EXTRA_APPLICANT = "EXTRA_APPLICANT";
     private static final String EXTRA_USERNAME = "LOGGED_IN_USERNAME";
+    private static final String EXTRA_DATE = "EXTRA_DATE";
 
     private Patent currentPatent;
     private User currentUser;
@@ -102,6 +106,9 @@ public class PatentActivity extends AppCompatActivity {
                 }
             });
         }
+
+        String formattedDate = getIntent().getStringExtra("EXTRA_DATE");
+        Log.d("FishDebug", "Received date = " + formattedDate);
 
         PatentFormMode mode = getFormModeFromIntent();
         if (mode == null || mode == PatentFormMode.PUBLIC_VIEW) {
@@ -183,6 +190,7 @@ public class PatentActivity extends AppCompatActivity {
             }
             currentPatent = new Patent(title, currentUser);
             currentPatent.submit();
+            Log.d("FishDebug", "Submit date after submit = " + currentPatent.getSubmitDate());
             Toast.makeText(this, "Submitted!", Toast.LENGTH_SHORT).show();
             new UserDAO().uploadPatent(currentPatent);
             switchToMode(PatentFormMode.SUBMITTED_VIEW);
@@ -192,6 +200,7 @@ public class PatentActivity extends AppCompatActivity {
     private void setupSubmittedView() {
         TextView applicantView = findViewById(R.id.input_applicant_submitted);
         TextView titleView = findViewById(R.id.input_title_submitted);
+        TextView dateView = findViewById(R.id.input_date_submitted);
         ImageView profileIcon = findViewById(R.id.btn_profile_submitted);
 
         UserSession userSession = UserSession.getInstance(this);
@@ -203,7 +212,14 @@ public class PatentActivity extends AppCompatActivity {
             Log.d("PatentDebug", "applicant = " + currentPatent.getApplicant().getUsername());
             titleView.setText(currentPatent.getTitle());
             applicantView.setText(currentPatent.getApplicant().getUsername());
-            currentPatent.submit();
+        }
+
+        if (currentPatent.getSubmitDate() != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+            sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+            String formattedDate = sdf.format(currentPatent.getSubmitDate());
+            dateView.setText(formattedDate);
+            Log.d("FishDebug", "Submit date in SubmittedView = " + currentPatent.getSubmitDate());
         }
 
         profileIcon.setOnClickListener(v -> {
@@ -227,23 +243,31 @@ public class PatentActivity extends AppCompatActivity {
     private void setupApproverView() {
         TextView applicantView = findViewById(R.id.input_applicant_approver);
         TextView titleView = findViewById(R.id.input_title_approver);
+        TextView dateView = findViewById(R.id.input_date_approver);
         ImageView profileIcon = findViewById(R.id.btn_profile_approver);
 
         MaterialButton approveBtn = findViewById(R.id.btn_approve_approver);
         MaterialButton rejectBtn = findViewById(R.id.btn_reject_approver);
 
-        Intent intent = getIntent();
-        String title = intent.getStringExtra(EXTRA_TITLE);
-        String applicant = intent.getStringExtra(EXTRA_APPLICANT);
-        applicantView.setText(applicant);
-        titleView.setText(title);
+        UserSession userSession = UserSession.getInstance(this);
+        currentPatent = userSession.getPatent();
+
+        if (currentPatent != null) {
+            titleView.setText(currentPatent.getTitle());
+            applicantView.setText(currentPatent.getApplicant().getUsername());
+
+            if (currentPatent.getSubmitDate() != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+                String formattedDate = sdf.format(currentPatent.getSubmitDate());
+                dateView.setText(formattedDate);
+            }
+        }
 
         profileIcon.setOnClickListener(v -> {
             Intent approvedIntent = new Intent(PatentActivity.this, ApplicantProfile.class);
             startActivity(approvedIntent);
         });
-
-        currentPatent = new Patent(title, new User(applicant, UserRole.APPLICANT));
 
         approveBtn.setOnClickListener(v -> {
             currentPatent.setApprover(currentUser);
@@ -308,35 +332,35 @@ public class PatentActivity extends AppCompatActivity {
         finish();
     }
 
-    private User loadUserFromJson(String username) {
-        try {
-            InputStream is = getAssets().open("user_data.json");
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            String json = new String(buffer, StandardCharsets.UTF_8);
-
-            JSONArray users = new JSONArray(json);
-            String trimmedInputUsername = username.trim();
-            Log.d("DEBUG", "Looking for user: [" + trimmedInputUsername + "]");
-
-            for (int i = 0; i < users.length(); i++) {
-                JSONObject obj = users.getJSONObject(i);
-                String jsonUsername = obj.getString("username").trim();
-                Log.d("DEBUG", "Checking JSON username: [" + jsonUsername + "]");
-
-                if (jsonUsername.equals(trimmedInputUsername)) {
-                    UserRole role = obj.getString("role").equalsIgnoreCase("approver") ? UserRole.APPROVER : UserRole.APPLICANT;
-                    return new User(obj.getString("username"), role);
-                }
-            }
-            Toast.makeText(this, "No matching user found in JSON", Toast.LENGTH_SHORT).show();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
+//    private User loadUserFromJson(String username) {
+//        try {
+//            InputStream is = getAssets().open("user_data.json");
+//            int size = is.available();
+//            byte[] buffer = new byte[size];
+//            is.read(buffer);
+//            is.close();
+//            String json = new String(buffer, StandardCharsets.UTF_8);
+//
+//            JSONArray users = new JSONArray(json);
+//            String trimmedInputUsername = username.trim();
+//            Log.d("DEBUG", "Looking for user: [" + trimmedInputUsername + "]");
+//
+//            for (int i = 0; i < users.length(); i++) {
+//                JSONObject obj = users.getJSONObject(i);
+//                String jsonUsername = obj.getString("username").trim();
+//                Log.d("DEBUG", "Checking JSON username: [" + jsonUsername + "]");
+//
+//                if (jsonUsername.equals(trimmedInputUsername)) {
+//                    UserRole role = obj.getString("role").equalsIgnoreCase("approver") ? UserRole.APPROVER : UserRole.APPLICANT;
+//                    return new User(obj.getString("username"), role);
+//                }
+//            }
+//            Toast.makeText(this, "No matching user found in JSON", Toast.LENGTH_SHORT).show();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//        return null;
+//    }
 }
 
 

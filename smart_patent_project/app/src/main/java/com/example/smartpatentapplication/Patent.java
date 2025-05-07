@@ -5,6 +5,7 @@ import android.util.Log;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
+import java.util.TimeZone;
 
 /**
  * Represents a patent with information about its title, applicant, approver, and key dates.
@@ -68,6 +69,7 @@ public class Patent {
         this.status = PatentStatus.SUBMITTED;
 
         SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss", Locale.US);
+        sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
         this.applicateNumber = sdf.format(this.submitDate);
     }
 
