@@ -95,8 +95,8 @@ public class AI_Assistant extends AppCompatActivity {
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
-        TextView answer = findViewById(R.id.answer_output);
         super.onSaveInstanceState(outState);
+        TextView answer = findViewById(R.id.answer_output);
         outState.putString("answer_text", answer.getText().toString());
     }
 

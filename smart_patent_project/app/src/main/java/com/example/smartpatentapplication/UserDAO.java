@@ -51,10 +51,6 @@ public class UserDAO {
                 user.setPassword(password);
                 user.setRole(UserRole.valueOf(role));
                 user.setAddress(address);
-                // The following part need changing by TiLun Meng, because of the change of input
-//                Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
-//                user.setProfilePic(bitmap);
-//                user.setCaseSeqs(updateTree(context, user));
                 updateTree(user, tree -> {
                     user.setCaseSeqs(tree);
                     callback.onUserRetrieved(user);
