@@ -44,13 +44,13 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
 
-| UID        |      Name       |                                                                                                                                                                                                                             Role |
-|:-----------|:---------------:|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| [u7988619] |   [Wenyu DAI]   |                                                         [Project Manager overseeing the entire progress and app development, consolidating UML, data structure, Firebase data, Firebase connection, auto reject, meeting minute] |
-| [u7900816] | [Jingwen ZHANG] |                                                                            [login function, FB authority, state design pattern, factory design pattern, DAO design pattern, preparing final report for the team, meeting minute] |
-| [u7996236] |  [Tilun MENG]   |                                                                                                             [user profile, user data, UI initial design, data stream, auto reject, AVL tree, DAO design pattern, meeting minute] |
-| [u7873868] |  [Zikang TANG]  |                                                                                 [search function including precise search function and fuzzy search function, data structure, data stream, AVL tree, UML design, meeting minute] |
-| [u6285151] |   [Hannah HU]   |                              [patent page, UI initial design, UI consolidation and adjustment, UI orientation, toast function reporting error messages, DAO design pattern, preparing final report for the team, meeting minute] |
+| UID        |      Name       |                                                                                                                                                                                                Role |
+|:-----------|:---------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------:|
+| [u7988619] |   [Wenyu DAI]   |                            [Project Manager overseeing the entire progress and app development, consolidating UML, data structure, Firebase data, Firebase connection, auto reject, meeting minute] |
+| [u7900816] | [Jingwen ZHANG] |                                   [login function, FB-Auth, LLM integration, state design pattern, factory design pattern, DAO design pattern, preparing final report for the team, meeting minute] |
+| [u7996236] |  [Tilun MENG]   |                                                                                [user profile, user data, UI initial design, data stream, auto reject, AVL tree, DAO design pattern, meeting minute] |
+| [u7873868] |  [Zikang TANG]  |                                                    [search function including precise search function and fuzzy search function, data structure, data stream, AVL tree, UML design, meeting minute] |
+| [u6285151] |   [Hannah HU]   | [patent page, UI initial design, UI consolidation and adjustment, UI orientation, toast function reporting error messages, DAO design pattern, preparing final report for the team, meeting minute] |
 
 
 
@@ -106,7 +106,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB Authority
+    - Feature Login, Extra Feature FB-Auth, Surprise feature: LLM Integration
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
       - class ApplicantState: [ApplicantState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java?ref_type=heads)
@@ -117,6 +117,15 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
       - class AuthenticationService: [AuthenticationService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AuthenticationService.java?ref_type=heads)
       - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
+      - class AI_Assistant: [AI_Assistant.java]()
+      - class BaseLLM: [BaseLLM.java]()
+      - class LLMCallback: [LLMCallback.java]()
+      - class GeminiLLM: [GeminiLLM.java]()
+      - class LLMFactory: [LLMFactory.java]()
+      - class AuthenticationServiceTest: [AuthenticationServiceTest.java]()
+      - class LLMFactoryTest: [LLMFactoryTest.java]()
+      - class UserSessionTest: [UserSessionTest.java]()
+      - class UserStateFactoryTest: [UserStateFactoryTest.java]()
     - DAO Design Pattern
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - State Design Pattern
@@ -127,11 +136,14 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
     - Factory Design Pattern
       - class UserStateFactory: [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
+      - class LLMFactory: [LLMFactory.java]()
     - Any other contribution in the code, including UI and data files
       - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
       - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+      - class activity_ai_assistant: [ctivity_ai_assistant.xml]()
       - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
-      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
+      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
+      - class activity_ai_assistant: [ctivity_ai_assistant.xml]()<br><br>
 
 - **Code and App Design**
     - [Factory design pattern, FB Authority, State design pattern, DAO design pattern]
@@ -479,10 +491,14 @@ Implemented in the `QueryParser` class:
 *List all features you have completed in their separate categories with their featureId. THe features must be one of the basic/custom features, or an approved feature from Voice Four Feature.*
 
 ### Basic Features
-1. [LogIn]. Description of the feature ... (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of feature: ... <br>
-   * Description of your implementation: ... <br>
+1. [LogIn]. The app must support user login functionality using existing credentials.  (easy)
+   * Code: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+   * Description of feature: Users can log in by using correct username and password. <br>
+   * Description of your implementation:  
+        * Uses Firebase Authentication to verify the user's email and password
+        * Upon successful authentication, retrieves user information via a custom `AuthenticationService` and manages login state through `UserSession`
+        * Navigates to the main interface (MainActivity) upon successful login; otherwise, displays an error message
+   <br>
 
 2. [DataFiles]. Description  ... ... (...)
    * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
@@ -543,10 +559,18 @@ Feature Category: Privacy <br>
    <br><br>
 
 Feature Category: Firebase Integration <br>
-3. [FB-Auth] Description of the feature (easy)
-   * Code: [Class X, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * [Class B](../src/path/to/class/file.java#L30-85): methods A, B, C, lines of code: 30 to 85
-   * Description of your implementation: ... <br>
+3. [FB-Auth] The app must use Firebase to implement user authentication and authorisation (easy)
+   * Code: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+   * Description of your implementation: 
+     * **Initialize the Authentication Instance**: In the `onCreate` method, the `FirebaseAuth` object is obtained via `FirebaseAuth.getInstance()`
+     * **Perform Login Operation**:
+         * When the login button is clicked, the system reads the input username (email) and password.
+         * It then calls `auth.signInWithEmailAndPassword(username, password)` to perform an asynchronous login with Firebase.
+         * The result is handled via `addOnCompleteListener(...)`:
+             * If authentication succeeds, `AuthenticationService.authenticate()` is called to fetch detailed user data.
+             * If authentication fails, an error message ("Authentication failed.") is displayed to the user.
+   <br>
+
 
 4. [Search-Invalid]. The system handles partially invalid or misspelled search terms by suggesting corrections and attempting to return meaningful results. (medium)
 * **Code:**
@@ -568,9 +592,17 @@ Feature Category: Firebase Integration <br>
 ### Surprise Feature
 
 *Instructions:*
-- If implemented, explain how your solution addresses the task (any detail requirements will be released with the surprise feature specifications).
-- State that "Surprise feature is not implemented" otherwise.
+(1)To ensure the LLM (Large Language Model) module is modular and easily replaceable, we adopted the **Factory Design Pattern**. This pattern provides a centralized method (`LLMFactory.createLLM(context, type)`) to instantiate different implementations of the `BaseLLM` interface, such as `GeminiLLM` or other future models (e.g., OpenAI, HuggingFace). The Factory Pattern decouples the instantiation logic from the rest of the system, enabling developers to add or switch LLM providers without modifying the core application logic. By encapsulating model creation, we achieve flexibility, scalability, and adherence to the Open/Closed Principle. This is particularly suitable for applications that may evolve to support multiple LLM backends or require runtime selection of AI services.
 
+(2)For this patent-related Android application that integrates Gemini (a third-party LLM service) and handles user-submitted public data, we have selected the **Apache License 2.0**. 
+Apache 2.0 is a permissive license that allows modification, redistribution, and commercial use of the software, while also containing explicit patent license terms. This is particularly important in patent-related areas, as it helps reduce legal risks associated with patented technologies and protects developers and users.
+When using Gemini as an external LLM service, Apache 2.0 provides compatibility with proprietary APIs and avoids restrictive copyright requirements that differ from the GPL. It allows applications to interact with closed-source services without opening the entire code base, making it ideal for hybrid systems involving public APIs and sensitive user data.
+Additionally, since the application processes user-submitted content (e.g., patent titles, abstracts), Apache's disclaimers and liability statements ensure that contributors are not legally responsible for user- or AI-generated results.
+
+(3)One of the main ethical concerns regarding the use of large language models (LLMs) in patent applications is the risk of **misleading or inaccurate legal information**. Because LLMs like Gemini generate answers based on probabilistic patterns rather than verified legal expertise, users may interpret the generated text as legitimate legal advice. This could lead to inappropriate patent applications, misunderstandings about legal rights, or loss of intellectual property. According to the **IEEE Code of Ethics (Article 1)**, engineers must “promptly disclose factors that may cause public harm”—in this case, unverified AI-generated results. Developers have an ethical obligation to clearly communicate the limitations of LLMs and ensure that key decisions are not based solely on their results. Appropriate disclaimers, transparency, and user education are essential to mitigate this risk.
+
+(4)Supplement on the implementation of API_URL:
+In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using context.getString(R.string.api_url)`. This separates configuration from code, improving maintainability and enabling environment-specific changes without modifying source files. It also enhances security by avoiding hard-coded values and supports better project structure in Android development.
 <br> <hr>
 
 
