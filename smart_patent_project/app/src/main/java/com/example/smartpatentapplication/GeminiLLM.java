@@ -14,14 +14,20 @@ import okhttp3.Response;
 
 public class GeminiLLM implements BaseLLM{
     private String API_URL;
+    private OkHttpClient client;
 
     public GeminiLLM(String url){
        API_URL=url;
+       client = new OkHttpClient();
+    }
+    public GeminiLLM(String url, OkHttpClient client) {
+        //for test
+        this.API_URL = url;
+        this.client = client;
     }
 
     @Override
     public void ask(String input, LLMCallback callback) {
-        OkHttpClient client = new OkHttpClient();
         MediaType mediaType = MediaType.parse("application/json");
         String json = "{\n" +
                 "  \"contents\": [\n" +
