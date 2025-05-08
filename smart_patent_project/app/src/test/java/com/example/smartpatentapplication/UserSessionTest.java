@@ -10,7 +10,6 @@ import static org.junit.Assert.*;
 
 
 public class UserSessionTest {
-    private Context mockContext;
     private UserSession userSession;
 
     private User test1=new User();
