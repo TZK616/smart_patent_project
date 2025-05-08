@@ -92,7 +92,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        //Click to jump to the login interface
+        //Click to jump to the AI Assistant interface
         CardView aiAssistant=findViewById(R.id.card_ai_assistant);
         aiAssistant.setOnClickListener(new View.OnClickListener() {
             @Override
