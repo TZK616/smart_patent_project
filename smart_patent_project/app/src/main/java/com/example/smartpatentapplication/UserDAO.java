@@ -109,7 +109,7 @@ public class UserDAO {
     public void filterPatentsByUserFromFirebase(User currentUser, AVLCallback callback) {
         FirebaseFirestore db = FirebaseService.getInstance().getDb();
         AVLTree tree = new AVLTree();
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
         sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
 
         String fieldToCheck;
@@ -168,7 +168,7 @@ public class UserDAO {
         FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         Map<String, Object> patentData = new HashMap<>();
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
         sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
 
         patentData.put("Application Number", patent.getApplicateNumber());

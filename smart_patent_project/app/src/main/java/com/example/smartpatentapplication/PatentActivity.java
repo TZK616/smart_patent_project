@@ -215,7 +215,7 @@ public class PatentActivity extends AppCompatActivity {
         }
 
         if (currentPatent.getSubmitDate() != null) {
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
             sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
             String formattedDate = sdf.format(currentPatent.getSubmitDate());
             dateView.setText(formattedDate);
@@ -257,7 +257,7 @@ public class PatentActivity extends AppCompatActivity {
             applicantView.setText(currentPatent.getApplicant().getUsername());
 
             if (currentPatent.getSubmitDate() != null) {
-                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
                 sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
                 String formattedDate = sdf.format(currentPatent.getSubmitDate());
                 dateView.setText(formattedDate);
@@ -330,6 +330,12 @@ public class PatentActivity extends AppCompatActivity {
             intent.putExtra(EXTRA_USERNAME, currentUser.getUsername());
             intent.putExtra(EXTRA_TITLE, currentPatent.getTitle());
             intent.putExtra(EXTRA_APPLICANT, currentPatent.getApplicant().getUsername());
+
+            if (currentPatent.getApproveDate() != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+                sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+                intent.putExtra("EXTRA_APPROVAL_DATE", sdf.format(currentPatent.getApproveDate()));
+            }
         }
         startActivity(intent);
         finish();
