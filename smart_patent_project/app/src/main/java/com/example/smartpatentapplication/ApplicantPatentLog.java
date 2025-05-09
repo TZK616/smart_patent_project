@@ -60,8 +60,10 @@ public class ApplicantPatentLog extends AppCompatActivity {
                 RecyclerView patentList = findViewById(R.id.patent_list);
                 patentList.setLayoutManager(new LinearLayoutManager(this));
                 if (patentCaseSeqs != null) {
-                    List<Patent> patentHistory = new ArrayList<Patent>();
-                    //---
+
+                    List<Patent> patentHistory = null ;
+                    UserSession.getInstance(getApplicationContext()).update();
+
 
 
                     if(user.getRole() == UserRole.APPROVER){
