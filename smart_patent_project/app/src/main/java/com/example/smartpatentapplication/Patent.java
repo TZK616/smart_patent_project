@@ -213,18 +213,8 @@ public class Patent {
      *
      * @return the formatted date as a long, or 0 if no date is available
      */
-    public long subDateInLong() { // Check the null pointer ！！！！！！！！！！！！！！！！！
-        Date date = this.getApproveDate(); // Give priority to using the approved time
-        if (date == null) {
-            date = this.getSubmitDate(); // Roll back to the submission time
-        }
-        if (date == null) {
-            return 0L; // If none of them exist, a return of 0 indicates that it is empty
-        }
-
-        SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddHHmmss");
-        String formatted = sdf.format(date);
-        return Long.parseLong(formatted);
+    public long subDateInLong() {
+        return Long.parseLong(this.applicateNumber); // 或 getApplicateNumber()
     }
 
     public String getApplicateNumber() {
