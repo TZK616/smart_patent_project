@@ -57,10 +57,11 @@ public class LogInActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String username=usernameEdit.getText().toString();
                 String password=passwordEdit.getText().toString();
-                if (username.isEmpty() || password.isEmpty()) {
+                if (username==null||username.trim().isEmpty() || password==null||password.trim().isEmpty()) {
                     Toast.makeText(LogInActivity.this, "Username or password cannot be empty.", Toast.LENGTH_SHORT).show();
                     return;
                 }
+                //use firebase authentication to log in
                 auth.signInWithEmailAndPassword(username, password)
                     .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
