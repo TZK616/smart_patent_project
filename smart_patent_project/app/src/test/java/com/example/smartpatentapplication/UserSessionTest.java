@@ -27,11 +27,9 @@ public class UserSessionTest {
         userSession=UserSession.getInstance(null);
         //set test1
         test1.setUsername("comp2100@anu.edu.au");
-        test1.setPassword("comp2100");
         test1.setRole(UserRole.APPLICANT);
         //set test2
         test2.setUsername("comp6442@anu.edu.au");
-        test2.setPassword("comp6442");
         test2.setRole(UserRole.APPROVER);
     }
 
