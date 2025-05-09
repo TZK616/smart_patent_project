@@ -104,7 +104,6 @@
         android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/spinner"
         app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
     <Spinner
@@ -113,12 +112,12 @@
         android:layout_height="48dp"
         android:layout_marginStart="10dp"
         android:layout_marginTop="5dp"
-        app:layout_constraintStart_toStartOf="@+id/textView2"
+        app:layout_constraintStart_toEndOf="@+id/textView2"
         app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
     <TextView
         android:id="@+id/textView3"
-        android:layout_width="64dp"
+        android:layout_width="104dp"
         android:layout_height="26dp"
         android:layout_marginStart="12dp"
         android:layout_marginTop="11dp"
