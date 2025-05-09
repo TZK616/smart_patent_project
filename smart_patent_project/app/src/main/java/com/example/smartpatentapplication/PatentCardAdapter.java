@@ -45,7 +45,7 @@ public class PatentCardAdapter extends RecyclerView.Adapter<PatentCardAdapter.Vi
             Date approveDate = patent.getApproveDate();
 
             if (approveDate != null) {
-                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
                 sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
                 String formattedApproveDate = sdf.format(approveDate);
                 intent.putExtra("EXTRA_APPROVAL_DATE", formattedApproveDate);
