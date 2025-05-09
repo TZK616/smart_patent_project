@@ -173,7 +173,7 @@ public class PatentSearchService extends AppCompatActivity {
                     Log.d("PatentSearch", "Fuzzy matched patent IDs: " + fuzzyMatchedIds);
                     matchedIds = fuzzyMatchedIds;  
                 } else {
-                    Toast.makeText(this, "No matching patents found", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "No matching patents found even with Fuzzy search", Toast.LENGTH_SHORT).show();
                 }
             }
 
