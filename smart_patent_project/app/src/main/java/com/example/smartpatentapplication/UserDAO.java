@@ -55,7 +55,6 @@ public class UserDAO {
                     user.setCaseSeqs(tree);
                     callback.onUserRetrieved(user);
                 });
-                callback.onUserRetrieved(user);
             }
             else{
                 callback.onUserRetrieved(null);
