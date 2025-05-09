@@ -126,6 +126,8 @@ public class UserDAO {
 
                             String title = doc.getString("Title");
                             String appNo = doc.getString("Application Number");
+                            String applicantName = doc.getString("Applicant Name");
+                            User applicant = new User(applicantName, UserRole.APPLICANT);
 
                             String rawSubmitDate = doc.getString("Application Date");
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
@@ -142,7 +144,7 @@ public class UserDAO {
                             }
                             Log.d("TAG_FIREBASE_PARSE",
                                     "ok  id=" + doc.getId() + "  data=" + doc.getData());
-                            Patent p = new Patent(title, currentUser, appNo, submitDate, checkDate, status);
+                            Patent p = new Patent(title, applicant, appNo, submitDate, checkDate, status);
                             tree.root = tree.insert(tree.root, p);
                         } catch (Exception e) {
                             Log.e("TAG_FIREBASE_PARSE",
