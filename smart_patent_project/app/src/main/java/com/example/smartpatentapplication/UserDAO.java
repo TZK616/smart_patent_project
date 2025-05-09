@@ -42,13 +42,11 @@ public class UserDAO {
         docRef.get().addOnSuccessListener(documentSnapshot -> {
             if (documentSnapshot.exists()){
                 String username = documentSnapshot.getString("username");
-                String password = documentSnapshot.getString("password") ;
                 String role = documentSnapshot.getString("role");
                 String address = documentSnapshot.getString("address");
                 String avatar = documentSnapshot.getString("avatar");
                 User user=new User();
                 user.setUsername(username);
-                user.setPassword(password);
                 user.setRole(UserRole.valueOf(role));
                 user.setAddress(address);
                 updateTree(user, tree -> {
