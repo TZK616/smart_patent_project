@@ -133,7 +133,7 @@ public class UserDAO {
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
                             Date submitDate = sdf.parse(rawSubmitDate);
                             Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);
-//
+
                             Date checkDate = null;
                             PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
                             if(status == PatentStatus.APPROVED || status == PatentStatus.REJECTED){

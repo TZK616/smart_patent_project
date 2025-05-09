@@ -42,7 +42,7 @@ public class PeriodicExecutor {
 
 
         String[] titles = {
-                "anuPatent test", "Wamburun Hall", "Yukeembruk Village",
+                "Patent for Data Stream Presentation Start", "Wamburun Hall", "Yukeembruk Village",
                 "Davey Lodge", "Lena Karmel Lodge", "Kinloch Lodge",
                 "Bruce Hall", "John XXIII college", "ysuite", "academia house"
         };
