@@ -8,7 +8,12 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.card.MaterialCardView;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class PatentCardAdapter extends RecyclerView.Adapter<PatentCardAdapter.ViewHolder> {
 
@@ -37,6 +42,14 @@ public class PatentCardAdapter extends RecyclerView.Adapter<PatentCardAdapter.Vi
             intent.putExtra("EXTRA_MODE", PatentFormMode.PUBLIC_VIEW.name());
             intent.putExtra("EXTRA_TITLE", patent.getTitle());
             intent.putExtra("EXTRA_APPLICANT", patent.getApplier());
+            Date approveDate = patent.getApproveDate();
+
+            if (approveDate != null) {
+                SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
+                sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
+                String formattedApproveDate = sdf.format(approveDate);
+                intent.putExtra("EXTRA_APPROVAL_DATE", formattedApproveDate);
+            }
             context.startActivity(intent);
         });
     }
