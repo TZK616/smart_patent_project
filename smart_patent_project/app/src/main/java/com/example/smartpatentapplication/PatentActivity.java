@@ -205,6 +205,7 @@ public class PatentActivity extends AppCompatActivity {
 
         UserSession userSession = UserSession.getInstance(this);
         currentPatent = userSession.getPatent();
+        currentUser = this.currentUser != null ? currentUser : userSession.user;
 
         Log.d("PatentDebug", "currentPatent = " + currentPatent);
         if (currentPatent != null) {
@@ -229,6 +230,12 @@ public class PatentActivity extends AppCompatActivity {
 
         MaterialButton withdrawBtn = findViewById(R.id.btn_withdraw_submitted);
         withdrawBtn.setOnClickListener(v -> {
+            Log.d("WithdrawCheck", "currentUser = " + (currentUser != null ? currentUser.getUsername() : "null"));
+            Log.d("WithdrawCheck", "applicant = " + (currentPatent.getApplicant() != null ? currentPatent.getApplicant().getUsername() : "null"));
+            Log.d("WithdrawCheck", "equals = " + (currentUser != null && currentUser.equals(currentPatent.getApplicant())));
+            Log.d("WithdrawCheck", "status = " + currentPatent.getStatus());
+            Log.d("WithdrawCheck", "canWithdraw = " + currentPatent.canWithdraw(currentUser));
+
             if (currentPatent != null && currentPatent.canWithdraw(currentUser)) {
                 currentPatent.withdraw();
                 Toast.makeText(this, "Withdrawn", Toast.LENGTH_SHORT).show();
