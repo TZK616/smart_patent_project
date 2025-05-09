@@ -117,12 +117,16 @@ public class UserDAO {
             return;
         }
 
+
         db.collection("patents")
                 .whereEqualTo(fieldToCheck, currentUser.getUsername())
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
                         try {
+                            Log.d("TAG_FIREBASE_PARSE",
+                                    "✅ ok  id=" + doc.getId() + "  data=" + doc.getData());
+
                             String title = doc.getString("Title");
                             String appNo = doc.getString("Application Number");
 
@@ -130,19 +134,29 @@ public class UserDAO {
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
                             Date submitDate = sdf.parse(rawSubmitDate);
                             Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);
-//                            Date submitDate = sdf.parse(doc.getString("Application Date"));
-                            Date checkDate = sdf.parse(doc.getString("Publication Date"));
+//
+                            Date checkDate = null;
                             PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
-
+                            if(status == PatentStatus.APPROVED || status == PatentStatus.REJECTED){
+                                String checkDateStr = doc.getString("Publication Date");
+                                if (checkDateStr != null && !checkDateStr.trim().isEmpty()) {
+                                    checkDate = sdf.parse(checkDateStr);
+                                }
+                            }
+                            Log.d("TAG_FIREBASE_PARSE",
+                                    "✅ ok  id=" + doc.getId() + "  data=" + doc.getData());
                             Patent p = new Patent(title, currentUser, appNo, submitDate, checkDate, status);
                             tree.root = tree.insert(tree.root, p);
                         } catch (Exception e) {
+                            Log.e("TAG_FIREBASE_PARSE",
+                                    "❌ fail id=" + doc.getId() + "  data=" + doc.getData(), e);
                             e.printStackTrace();
                         }
                     }
                     callback.onAVLTreeRetrieved(tree);
                 })
                 .addOnFailureListener(e -> {
+                    Log.e("TAG_FIREBASE_PARSE", "🔥 query failed", e);
                     e.printStackTrace();
                     callback.onAVLTreeRetrieved(null);
                 });

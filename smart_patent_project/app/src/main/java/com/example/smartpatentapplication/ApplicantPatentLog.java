@@ -61,6 +61,9 @@ public class ApplicantPatentLog extends AppCompatActivity {
                 patentList.setLayoutManager(new LinearLayoutManager(this));
                 if (patentCaseSeqs != null) {
                     List<Patent> patentHistory = new ArrayList<Patent>();
+                    //---
+
+
                     if(user.getRole() == UserRole.APPROVER){
                         patentHistory = patentCaseSeqs.inOrder(PatentStatus.SUBMITTED);
                     } else if(user.getRole() == UserRole.APPLICANT){
