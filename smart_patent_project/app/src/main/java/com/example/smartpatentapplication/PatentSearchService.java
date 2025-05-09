@@ -78,9 +78,9 @@ public class PatentSearchService extends AppCompatActivity {
 
 
         TextInputEditText queryInput = findViewById(R.id.textInputEditText);
-        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "bytime" or "byrelevance"
+        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "By Time" or "By Relevance"
 
-        String[] sortOptions = {"bytime", "byrelevance"};
+        String[] sortOptions = {"By Time", "By Relevance"};
         ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, sortOptions);
         sortAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerSort.setAdapter(sortAdapter);
@@ -131,7 +131,7 @@ public class PatentSearchService extends AppCompatActivity {
             }
 
             // get sort way
-            String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
+            String sortType = spinnerSort.getSelectedItem().toString();  // "By Time" or "By Relevance"
 
             // build SearchFilter
             SearchFilter filter = new SearchFilter();
@@ -188,7 +188,7 @@ public class PatentSearchService extends AppCompatActivity {
                 }
 
                 // sort
-                if ("bytime".equalsIgnoreCase(sortType)) {
+                if ("By Time".equalsIgnoreCase(sortType)) {
                     filtered.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // by time dsc
                 }
 
