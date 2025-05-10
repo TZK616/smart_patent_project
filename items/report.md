@@ -214,7 +214,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB Authority
+    - Feature UI, Feature toast error messages, Patent page
         - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class PatentActivity: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
