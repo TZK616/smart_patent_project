@@ -39,7 +39,7 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
         Patent patentDetail = patent.get(position);
         holder.title.setText(patentDetail.getTitle());
 
-        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\napplicant : " + patentDetail.getApplicant().getUsername() + "\napprover : " + patentDetail.getApprover().getUsername() + " \nStatus: " + patentDetail.getStatus());
+        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\napplicant : " + patentDetail.getApplicant().getUsername() + " \nStatus: " + patentDetail.getStatus());
 
         holder.cardView.setOnClickListener(v -> {
             userSession = UserSession.getInstance(context.getApplicationContext());
@@ -57,7 +57,8 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             if (submitDate != null) {
                 SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm z", Locale.US);
                 sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
-                String formattedDate = sdf.format(submitDate);                intent.putExtra("EXTRA_DATE", formattedDate);
+                String formattedDate = sdf.format(submitDate);
+                intent.putExtra("EXTRA_DATE", formattedDate);
             }
 
             Date approveDate = patentDetail.getApproveDate();
@@ -103,5 +104,14 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             cardView = itemView.findViewById(R.id.log_patent);
         }
     }
+
+    public void updateData(List<Patent> newData) {
+        this.patent = newData;
+        notifyDataSetChanged();
+    }
+
+
+
+
 }
 

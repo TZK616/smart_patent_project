@@ -2,9 +2,12 @@ package com.example.smartpatentapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.widget.ImageView;
 import android.widget.Toast;
+
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,12 +18,18 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 public class ApplicantPatentLog extends AppCompatActivity {
 
     private ImageView profileIcon;
     private ImageView homeIcon;
+    private RecyclerView patentList;
+    private PatentLogAdapter adapter;
+
+    private final Handler refreshHandler = new Handler(Looper.getMainLooper());
+    private Runnable refreshRunnable;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,60 +37,99 @@ public class ApplicantPatentLog extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_applicant_patent_log);
 
-        UserSession userSession = UserSession.getInstance(getApplicationContext());
-        User user = userSession.user;
-
         profileIcon = findViewById(R.id.btn_profile);
-        homeIcon = findViewById(R.id.btn_home);
+        homeIcon    = findViewById(R.id.btn_home);
+        patentList  = findViewById(R.id.patent_list);
 
-        // Connect user profile details after clicking profile picture
-        profileIcon.setOnClickListener(v -> {
-            Log.d("ApplicantPatentLog", "Launching Applicant Profile...");
-            Intent intent = new Intent(ApplicantPatentLog.this, ApplicantProfile.class);
-            startActivity(intent);
-        });
+        if (patentList == null) {
+            Toast.makeText(this, "lack: RecyclerView", Toast.LENGTH_LONG).show();
+            return;
+        }
+        patentList.setLayoutManager(new LinearLayoutManager(this));
 
-        // Connect home page after clicking home picture
+        profileIcon.setOnClickListener(v ->
+                startActivity(new Intent(this, ApplicantProfile.class)));
+
         homeIcon.setOnClickListener(v -> {
-            Log.d("ApplicantPatentLog", "Launching Home Page...");
-            Intent intent = new Intent(ApplicantPatentLog.this, MainActivity.class);
+            Intent intent = new Intent(this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
+    }
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            Log.d("ApplicantPatentLog", "user: " + user.getUsername());
-            if (user != null) {
-                Toast.makeText(ApplicantPatentLog.this, "Read user patent history", Toast.LENGTH_SHORT).show();
-                AVLTree patentCaseSeqs = user.getCaseSeqs();
-                Log.d("ApplicantPatentLog", "case seqs: " + patentCaseSeqs);
-                RecyclerView patentList = findViewById(R.id.patent_list);
-                patentList.setLayoutManager(new LinearLayoutManager(this));
-                if (patentCaseSeqs != null) {
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshHandler.removeCallbacksAndMessages(null);
+        refreshPatentList();                              //
+        refreshRunnable = () -> {
+            Log.d("ApplicantPatentLog", "update");
+            refreshPatentList();
+            refreshHandler.postDelayed(refreshRunnable, 18_000);
+        };
+        refreshHandler.postDelayed(refreshRunnable, 18_000);
+    }
 
-                    List<Patent> patentHistory = null ;
-                    UserSession.getInstance(getApplicationContext()).update();
+    @Override
+    protected void onPause() {
+        super.onPause();
+        refreshHandler.removeCallbacks(refreshRunnable);
+    }
 
+    private void refreshPatentList() {
+        Log.d("ApplicantPatentLog", "update...");
 
+        // 可选：如需避免被服务器数据覆盖，注释掉 update()
+        UserSession.getInstance(getApplicationContext()).update(() -> {
+            runOnUiThread(() -> {
+                UserSession session = UserSession.getInstance(getApplicationContext());
+                User user = session.user;
 
-                    if(user.getRole() == UserRole.APPROVER){
-                        patentHistory = patentCaseSeqs.inOrder(PatentStatus.SUBMITTED);
-                    } else if(user.getRole() == UserRole.APPLICANT){
-                        patentHistory = patentCaseSeqs.inOrder();
-                    }
-
-                    //------------------------------
-                    Log.d("ApplicantPatentLog", "Patent list size: " + patentHistory.size());
-
-                    PatentLogAdapter adapter = new PatentLogAdapter(this, patentHistory);
-                    patentList.setAdapter(adapter);
-                    Log.d("ApplicantPatentLog", "RecyclerView adapter set");
-
+                if (user == null) {
+                    Toast.makeText(this, "null", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-            }
-            return insets;
+
+                AVLTree tree = user.getCaseSeqs();
+                List<Patent> listFromTree;
+
+                if (tree == null) {
+                    listFromTree = new ArrayList<>();
+                } else if (user.getRole() == UserRole.APPROVER) {
+                    listFromTree = new ArrayList<>(tree.inOrder(PatentStatus.SUBMITTED));
+                } else {
+                    listFromTree = new ArrayList<>(tree.inOrder());
+                }
+
+                List<Patent> peList = session.getPElist();
+                if (peList == null) peList = new ArrayList<>();
+
+
+                List<Patent> finalList;
+                if (user.getRole() == UserRole.APPROVER) {
+                    LinkedHashMap<String, Patent> map = new LinkedHashMap<>();
+                    for (Patent p : listFromTree) {
+                        map.put(p.getTitle() + p.getApplicant().getUsername(), p);
+                    }
+                    for (Patent p : peList) {
+                        map.put(p.getTitle() + p.getApplicant().getUsername(), p);
+                    }
+                    finalList = new ArrayList<>(map.values());
+                } else {
+                    finalList = new ArrayList<>(listFromTree);
+                }
+                ;
+                updateAdapter(finalList);
+            });
         });
+    }
+
+    private void updateAdapter(List<Patent> data) {
+        if (adapter == null) {
+            adapter = new PatentLogAdapter(this, data);
+            patentList.setAdapter(adapter);
+        } else {
+            adapter.updateData(data); // notifyDataSetChanged()
+        }
     }
 }

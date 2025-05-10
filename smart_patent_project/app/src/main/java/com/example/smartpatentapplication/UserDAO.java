@@ -128,6 +128,7 @@ public class UserDAO {
                             String appNo = doc.getString("Application Number");
 
                             String rawSubmitDate = doc.getString("Application Date");
+                            Log.d("APP_NO","no:"+appNo);
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
                             Date submitDate = sdf.parse(rawSubmitDate);
                             Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);

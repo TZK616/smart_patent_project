@@ -75,6 +75,8 @@ public class LogInActivity extends AppCompatActivity {
                                             Toast.makeText(LogInActivity.this, "Hello, "+user.getUsername()+"!", Toast.LENGTH_SHORT).show();
                                             userSession.login(user);
                                             if ("comp6442@anu.edu.au".equals(user.getUsername())) {
+                                                Log.d("ApplicantPatentLog", "---comp---: " + user.getRole());
+                                                Toast.makeText(LogInActivity.this, "Welcome Approver", Toast.LENGTH_SHORT).show();
                                                 PeriodicExecutor executor = new PeriodicExecutor(getApplicationContext());
                                                 executor.start();
                                             }
