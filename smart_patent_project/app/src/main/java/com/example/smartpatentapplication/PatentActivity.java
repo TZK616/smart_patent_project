@@ -347,36 +347,6 @@ public class PatentActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
-
-//    private User loadUserFromJson(String username) {
-//        try {
-//            InputStream is = getAssets().open("user_data.json");
-//            int size = is.available();
-//            byte[] buffer = new byte[size];
-//            is.read(buffer);
-//            is.close();
-//            String json = new String(buffer, StandardCharsets.UTF_8);
-//
-//            JSONArray users = new JSONArray(json);
-//            String trimmedInputUsername = username.trim();
-//            Log.d("DEBUG", "Looking for user: [" + trimmedInputUsername + "]");
-//
-//            for (int i = 0; i < users.length(); i++) {
-//                JSONObject obj = users.getJSONObject(i);
-//                String jsonUsername = obj.getString("username").trim();
-//                Log.d("DEBUG", "Checking JSON username: [" + jsonUsername + "]");
-//
-//                if (jsonUsername.equals(trimmedInputUsername)) {
-//                    UserRole role = obj.getString("role").equalsIgnoreCase("approver") ? UserRole.APPROVER : UserRole.APPLICANT;
-//                    return new User(obj.getString("username"), role);
-//                }
-//            }
-//            Toast.makeText(this, "No matching user found in JSON", Toast.LENGTH_SHORT).show();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//        return null;
-//    }
 }
 
 

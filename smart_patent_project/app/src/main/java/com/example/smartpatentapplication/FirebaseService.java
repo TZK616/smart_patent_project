@@ -1,14 +1,8 @@
 package com.example.smartpatentapplication;
 
-import android.util.Log;
-
-import androidx.annotation.NonNull;
-
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreSettings;
-
-import java.util.List;
 
 public class FirebaseService {
 
