@@ -1,9 +1,5 @@
 package com.example.smartpatentapplication;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.JsonReader;
 import android.util.Log;
 
 import com.google.firebase.firestore.DocumentReference;
@@ -61,27 +57,6 @@ public class UserDAO {
 
     public interface AVLCallback {
         void onAVLTreeRetrieved(AVLTree tree);
-    }
-
-    /**
-     *
-     * @param context
-     * @param avatarFileName the picture resource
-     * @return the picture  of user in Bitmap
-     */
-    public Bitmap loadBitmapFromDrawable(Context context, String avatarFileName) {
-
-        //String resourceName = avatarFileName.replaceAll("\\.png", "");
-        String resourceName = avatarFileName ;
-
-        @SuppressWarnings("DiscouragedApi")
-        int resId = context.getResources().getIdentifier(resourceName, "drawable", context.getPackageName());
-
-        if (resId != 0) {
-            return BitmapFactory.decodeResource(context.getResources(), resId);
-        } else {
-            return BitmapFactory.decodeResource(context.getResources(), R.drawable.login);
-        }
     }
 
     public void updateTree(User u, AVLCallback callback) {
