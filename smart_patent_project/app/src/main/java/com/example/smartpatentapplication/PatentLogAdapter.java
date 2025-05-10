@@ -39,7 +39,7 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
         Patent patentDetail = patent.get(position);
         holder.title.setText(patentDetail.getTitle());
 
-        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\nname: " + patentDetail.getApplicant().getUsername() + " \nStatus: " + patentDetail.getStatus());
+        holder.details.setText("ID: " + patentDetail.getApplicateNumber() + "\nApplicant : " + patentDetail.getApplicant().getUsername() + " \nStatus: " + patentDetail.getStatus());
 
         holder.cardView.setOnClickListener(v -> {
             userSession = UserSession.getInstance(context.getApplicationContext());
@@ -104,5 +104,14 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             cardView = itemView.findViewById(R.id.log_patent);
         }
     }
+
+    public void updateData(List<Patent> newData) {
+        this.patent = newData;
+        notifyDataSetChanged();
+    }
+
+
+
+
 }
 

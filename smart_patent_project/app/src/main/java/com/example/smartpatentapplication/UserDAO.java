@@ -98,6 +98,7 @@ public class UserDAO {
                             User applicant = new User(applicantName, UserRole.APPLICANT);
 
                             String rawSubmitDate = doc.getString("Application Date");
+                            Log.d("APP_NO","no:"+appNo);
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
                             Date submitDate = null;
                             if (rawSubmitDate != null) {

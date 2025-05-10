@@ -89,6 +89,10 @@ public class AVLTree {
         return node;
     }
 
+    public void insert(Patent p) {
+        root = insert(root, p);
+    }
+
     /***
      * This function is used to (in-order)traverse all nodes
      * @param node The root node of the tree being traversed
