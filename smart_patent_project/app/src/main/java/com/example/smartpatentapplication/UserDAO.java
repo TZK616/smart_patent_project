@@ -10,16 +10,10 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class UserDAO {
@@ -131,7 +125,10 @@ public class UserDAO {
 
                             String rawSubmitDate = doc.getString("Application Date");
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
-                            Date submitDate = sdf.parse(rawSubmitDate);
+                            Date submitDate = null;
+                            if (rawSubmitDate != null) {
+                                submitDate = sdf.parse(rawSubmitDate);
+                            }
                             Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);
 
                             Date checkDate = null;
@@ -140,6 +137,17 @@ public class UserDAO {
                                 String checkDateStr = doc.getString("Publication Date");
                                 if (checkDateStr != null && !checkDateStr.trim().isEmpty()) {
                                     checkDate = sdf.parse(checkDateStr);
+                                }
+                            } else if (status == PatentStatus.SUBMITTED) {
+                                DateTimeFormatter submittedDateFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+                                LocalDateTime submittedTime = LocalDateTime.parse(appNo, submittedDateFormatter);
+                                LocalDateTime now = LocalDateTime.now();
+
+                                Duration duration = Duration.between(submittedTime, now);
+                                if (duration.toMinutes() >= 15) {
+                                    Log.d("Trigger Auto-Rejection", "Submitted more than 15 minutes ago, trigger auto rejection!");
+                                    status = PatentStatus.REJECTED;
+                                    uploadPatent(new Patent(title, applicant, appNo, submitDate, checkDate, status));
                                 }
                             }
                             Log.d("TAG_FIREBASE_PARSE",
@@ -172,8 +180,6 @@ public class UserDAO {
      */
     public void uploadPatent(Patent patent) {
         if (patent == null) return;
-
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         Map<String, Object> patentData = new HashMap<>();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);

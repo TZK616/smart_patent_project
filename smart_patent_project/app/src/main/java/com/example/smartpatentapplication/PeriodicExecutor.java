@@ -8,7 +8,7 @@ import android.util.Log;
 public class PeriodicExecutor {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final long intervalMillis =   30 * 1000 ;                // 3 * 60 * 1000;
+    private final long intervalMillis = 30 * 1000;                // 3 * 60 * 1000;
     private int currentRound = 0;
     private final int maxRounds = 10;
     private boolean isRunning = false;
@@ -18,8 +18,8 @@ public class PeriodicExecutor {
     public PeriodicExecutor(Context context) {
         this.context = context.getApplicationContext();
     }
-    private UserSession userSession ;
-    private User currentUser ;
+    private UserSession userSession;
+    private User currentUser;
     private Patent p ;
 
 
