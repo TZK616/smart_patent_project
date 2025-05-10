@@ -20,8 +20,7 @@ public class PeriodicExecutor {
     }
     private UserSession userSession;
     private User currentUser;
-    private User u ;
-    private Patent p ;
+    private Patent p;
 
 
 
@@ -53,15 +52,11 @@ public class PeriodicExecutor {
             String title = titles[currentRound];
             p = new Patent(title, currentUser);
             p.submit();
-            //userSession.updateUserPatent(p);
-            //userSession.user.caseSeqs.insert(p);
+
             userSession.addPatent(p);
             currentRound++;
         }
-        //Log.d("ApplicantPatentLog", "---insert----: " + userSession.user.caseSeqs.inOrder().size());
-      //  Log.d("ApplicantPatentLog", "---insert----: " + userSession.user.caseSeqs.inOrder(PatentStatus.SUBMITTED).size());
 
-       // currentRound++;
         handler.postDelayed(this::executeNext, intervalMillis);
     }
 

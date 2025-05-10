@@ -31,13 +31,6 @@ public class UserSession {
         return (user != null) ? user.getUsername() : null;
     }
 
-//    public static UserSession getInstance(Context context){
-//        if (instance==null){
-//            instance = new UserSession(context);
-//        }
-//        return instance;
-//    }
-
     public void setState(UserState state){
         this.userState=state;
     }

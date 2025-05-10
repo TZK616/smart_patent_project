@@ -61,7 +61,7 @@ public class ApplicantPatentLog extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         refreshHandler.removeCallbacksAndMessages(null);
-        refreshPatentList();                              //
+        refreshPatentList();
         refreshRunnable = () -> {
             Log.d("ApplicantPatentLog", "update");
             refreshPatentList();
@@ -79,7 +79,6 @@ public class ApplicantPatentLog extends AppCompatActivity {
     private void refreshPatentList() {
         Log.d("ApplicantPatentLog", "update...");
 
-        // 可选：如需避免被服务器数据覆盖，注释掉 update()
         UserSession.getInstance(getApplicationContext()).update(() -> {
             runOnUiThread(() -> {
                 UserSession session = UserSession.getInstance(getApplicationContext());
