@@ -53,14 +53,13 @@ public class UserDAOTest {
                 assertEquals("Username mismatch", testUsername, user.getUsername());
                 assertEquals("UserRole mismatch", UserRole.APPLICANT, user.getRole());
 
-                // 验证 AVLTree 已初始化并加载了专利数据
+                // Verify AVLTree is initiated and load the patent data
                 AVLTree tree = user.getCaseSeqs();
                 assertNotNull("caseSeqs (AVLTree) should not be null", tree);
                 List<Patent> patents = tree.inOrder();
                 assertNotNull("Patent list should not be null", patents);
                 assertFalse("Patent list should not be empty", patents.isEmpty());
 
-                // 可选：验证一个已知专利是否包含在其中
                 boolean foundKnownPatent = false;
                 for (Patent p : patents) {
                     if (p.getTitle().toLowerCase().contains("smart patent") || p.getApplicant().getUsername().equals(testUsername)) {
