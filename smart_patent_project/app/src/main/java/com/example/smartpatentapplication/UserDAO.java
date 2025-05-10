@@ -245,16 +245,6 @@ public class UserDAO {
         }).addOnFailureListener(e->{
             Log.w("Transaction","Failure.",e);
         });
-
-//        dataBase.collection("patents")
-//                .document(patent.getApplicateNumber())
-//                .set(patentData)
-//                .addOnSuccessListener(aVoid -> {
-//                    System.out.println("Patent successfully uploaded or updated!");
-//                })
-//                .addOnFailureListener(e -> {
-//                    System.out.println("Error uploading patent: " + e.getMessage());
-//                });
     }
 }
 
