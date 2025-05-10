@@ -65,9 +65,9 @@ public class ApplicantPatentLog extends AppCompatActivity {
         refreshRunnable = () -> {
             Log.d("ApplicantPatentLog", "update");
             refreshPatentList();
-            refreshHandler.postDelayed(refreshRunnable, 18_000);
+            refreshHandler.postDelayed(refreshRunnable, 3*60*1000);
         };
-        refreshHandler.postDelayed(refreshRunnable, 18_000);
+        refreshHandler.postDelayed(refreshRunnable, 3*60*1000);
     }
 
     @Override
