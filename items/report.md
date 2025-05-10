@@ -169,6 +169,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class UserTest: [UserTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads)
         - class AVLTreeTest: [AVLTreeTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/AVLTreeTest.java?ref_type=heads)
+        - class PeriodicExecutor: [PeriodicExecutor.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/PeriodicExecutor.java?ref_type=heads)
     - DAO Design Pattern
         -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
