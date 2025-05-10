@@ -91,14 +91,12 @@ public class UserSession {
         }
     }
 
-
     public void update() {
         if (user == null) return;
 
         UserDAO dao = new UserDAO();
         dao.updateTree(user, tree -> {
             user.setCaseSeqs(tree);
-
         });
     }
 

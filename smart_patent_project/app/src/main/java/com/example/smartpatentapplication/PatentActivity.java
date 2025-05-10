@@ -205,6 +205,7 @@ public class PatentActivity extends AppCompatActivity {
 
         UserSession userSession = UserSession.getInstance(this);
         currentPatent = userSession.getPatent();
+        currentUser = this.currentUser != null ? currentUser : userSession.user;
 
         Log.d("PatentDebug", "currentPatent = " + currentPatent);
         if (currentPatent != null) {
@@ -229,6 +230,12 @@ public class PatentActivity extends AppCompatActivity {
 
         MaterialButton withdrawBtn = findViewById(R.id.btn_withdraw_submitted);
         withdrawBtn.setOnClickListener(v -> {
+            Log.d("WithdrawCheck", "currentUser = " + (currentUser != null ? currentUser.getUsername() : "null"));
+            Log.d("WithdrawCheck", "applicant = " + (currentPatent.getApplicant() != null ? currentPatent.getApplicant().getUsername() : "null"));
+            Log.d("WithdrawCheck", "equals = " + (currentUser != null && currentUser.equals(currentPatent.getApplicant())));
+            Log.d("WithdrawCheck", "status = " + currentPatent.getStatus());
+            Log.d("WithdrawCheck", "canWithdraw = " + currentPatent.canWithdraw(currentUser));
+
             if (currentPatent != null && currentPatent.canWithdraw(currentUser)) {
                 currentPatent.withdraw();
                 Toast.makeText(this, "Withdrawn", Toast.LENGTH_SHORT).show();
@@ -340,36 +347,6 @@ public class PatentActivity extends AppCompatActivity {
         startActivity(intent);
         finish();
     }
-
-//    private User loadUserFromJson(String username) {
-//        try {
-//            InputStream is = getAssets().open("user_data.json");
-//            int size = is.available();
-//            byte[] buffer = new byte[size];
-//            is.read(buffer);
-//            is.close();
-//            String json = new String(buffer, StandardCharsets.UTF_8);
-//
-//            JSONArray users = new JSONArray(json);
-//            String trimmedInputUsername = username.trim();
-//            Log.d("DEBUG", "Looking for user: [" + trimmedInputUsername + "]");
-//
-//            for (int i = 0; i < users.length(); i++) {
-//                JSONObject obj = users.getJSONObject(i);
-//                String jsonUsername = obj.getString("username").trim();
-//                Log.d("DEBUG", "Checking JSON username: [" + jsonUsername + "]");
-//
-//                if (jsonUsername.equals(trimmedInputUsername)) {
-//                    UserRole role = obj.getString("role").equalsIgnoreCase("approver") ? UserRole.APPROVER : UserRole.APPLICANT;
-//                    return new User(obj.getString("username"), role);
-//                }
-//            }
-//            Toast.makeText(this, "No matching user found in JSON", Toast.LENGTH_SHORT).show();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//        return null;
-//    }
 }
 
 
