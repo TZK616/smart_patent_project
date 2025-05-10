@@ -1,6 +1,12 @@
 package com.example.smartpatentapplication;
 
 public class AuthenticationService {
+    /**
+     *AuthenticationService serves as a wrapper for user-related data access operations.
+     *While Firebase Authentication is used for verifying user credentials,
+     *this service provides an additional layer to retrieve user profile data
+     *from the database (via UserDAO) after successful authentication.
+     */
     private UserDAO userDAO;
     public AuthenticationService(){
         userDAO=new UserDAO();

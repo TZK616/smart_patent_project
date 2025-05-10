@@ -197,7 +197,9 @@ public class PatentSearchService extends AppCompatActivity {
                     cards.add(new PatentCard(
                             p.getTitle(),
                             p.getApplicateNumber(),
-                            p.getApplicant().getUsername()
+                            p.getApplicant().getUsername(),
+                            p.getApproveDate()
+
                     ));
                 }
                 Log.d("PatentSearch", "Total cards in list: " + cards.size());
@@ -221,7 +223,8 @@ public class PatentSearchService extends AppCompatActivity {
                             initialCards.add(new PatentCard(
                                     p.getTitle(),
                                     p.getApplicateNumber(),
-                                    p.getApplicant().getUsername()
+                                    p.getApplicant().getUsername(),
+                                    p.getApproveDate()
                             ));
                         }
                     }

@@ -51,15 +51,10 @@ public class UserDAO {
                 user.setPassword(password);
                 user.setRole(UserRole.valueOf(role));
                 user.setAddress(address);
-                // The following part need changing by TiLun Meng, because of the change of input
-//                Bitmap bitmap = loadBitmapFromDrawable(context, avatarName);
-//                user.setProfilePic(bitmap);
-//                user.setCaseSeqs(updateTree(context, user));
                 updateTree(user, tree -> {
                     user.setCaseSeqs(tree);
                     callback.onUserRetrieved(user);
                 });
-                callback.onUserRetrieved(user);
             }
             else{
                 callback.onUserRetrieved(null);
@@ -110,6 +105,7 @@ public class UserDAO {
         FirebaseFirestore db = FirebaseService.getInstance().getDb();
         AVLTree tree = new AVLTree();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+        sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
 
         String fieldToCheck;
         if (currentUser.getRole() == UserRole.APPLICANT) {
@@ -129,7 +125,12 @@ public class UserDAO {
                         try {
                             String title = doc.getString("Title");
                             String appNo = doc.getString("Application Number");
-                            Date submitDate = sdf.parse(doc.getString("Application Date"));
+
+                            String rawSubmitDate = doc.getString("Application Date");
+                            Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
+                            Date submitDate = sdf.parse(rawSubmitDate);
+                            Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);
+//                            Date submitDate = sdf.parse(doc.getString("Application Date"));
                             Date checkDate = sdf.parse(doc.getString("Publication Date"));
                             PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
 
@@ -163,6 +164,7 @@ public class UserDAO {
 
         Map<String, Object> patentData = new HashMap<>();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
+        sdf.setTimeZone(TimeZone.getTimeZone("Australia/Sydney"));
 
         patentData.put("Application Number", patent.getApplicateNumber());
         patentData.put("Title", patent.getTitle());
