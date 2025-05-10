@@ -38,7 +38,6 @@ public class UserDAO {
                 String username = documentSnapshot.getString("username");
                 String role = documentSnapshot.getString("role");
                 String address = documentSnapshot.getString("address");
-                String avatar = documentSnapshot.getString("avatar");
                 User user=new User();
                 user.setUsername(username);
                 user.setRole(UserRole.valueOf(role));

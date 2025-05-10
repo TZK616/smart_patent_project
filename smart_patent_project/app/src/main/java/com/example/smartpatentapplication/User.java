@@ -14,7 +14,6 @@ public class User {
     String username;
     UserRole role;
     String address;
-    Bitmap profilePic;
     AVLTree caseSeqs;
     String password;
 
@@ -49,13 +48,6 @@ public class User {
     }
     public void setAddress(String address) {
         this.address = address;
-    }
-
-    public Bitmap getProfilePic() {
-        return profilePic;
-    }
-    public void setProfilePic(Bitmap profilePic) {
-        this.profilePic = profilePic;
     }
 
     public AVLTree getCaseSeqs() {

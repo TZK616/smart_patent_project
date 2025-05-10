@@ -1,7 +1,10 @@
 package com.example.smartpatentapplication;
 
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.style.StyleSpan;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,7 +19,7 @@ public class ApplicantProfile extends AppCompatActivity {
     private User currentUser;
     private UserSession userSession;
     private TextView nameText;
-    private ImageView avatarImage;
+    private TextView addressText;
     private CardView historyCard;
     private ImageView homeBtn;
     private CardView logoutBtn;
@@ -31,15 +34,26 @@ public class ApplicantProfile extends AppCompatActivity {
         currentUser = userSession.user;
 
         nameText = findViewById(R.id.ApplicateName);
-        avatarImage = findViewById(R.id.applicationPicture);
+        addressText = findViewById(R.id.addressText);
         historyCard = findViewById(R.id.applicantPatentList);
         homeBtn = findViewById(R.id.btn_home);
         logoutBtn = findViewById(R.id.btn_logout);
 
-        avatarImage.setImageResource(R.drawable.profile);
-
         if (currentUser != null) {
             nameText.setText(currentUser.getUsername());
+            String address = "Address: \n" + currentUser.getAddress();
+            SpannableString spannableAddress = new SpannableString(address);
+            int start = address.indexOf("Address");
+            int end = start + "Address".length();
+
+            spannableAddress.setSpan(
+                    new StyleSpan(Typeface.BOLD),
+                    start,
+                    end,
+                    spannableAddress.SPAN_EXCLUSIVE_EXCLUSIVE
+            );
+
+            addressText.setText(spannableAddress);
         }
 
         historyCard.setOnClickListener(v -> {
