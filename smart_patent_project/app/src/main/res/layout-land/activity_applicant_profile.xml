@@ -80,7 +80,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <TextView
-            android:id="@+id/textView4"
+            android:id="@+id/patentListText"
             android:layout_width="320dp"
             android:layout_height="80dp"
             android:gravity="center"

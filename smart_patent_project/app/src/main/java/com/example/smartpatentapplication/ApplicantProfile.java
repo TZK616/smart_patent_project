@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.style.StyleSpan;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -21,8 +22,10 @@ public class ApplicantProfile extends AppCompatActivity {
     private TextView nameText;
     private TextView addressText;
     private CardView historyCard;
+    private TextView patentListText;
     private ImageView homeBtn;
     private CardView logoutBtn;
+    private String approverPatentListText = "Pending Approvals";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,11 +39,14 @@ public class ApplicantProfile extends AppCompatActivity {
         nameText = findViewById(R.id.ApplicateName);
         addressText = findViewById(R.id.addressText);
         historyCard = findViewById(R.id.applicantPatentList);
+        patentListText = findViewById(R.id.patentListText);
         homeBtn = findViewById(R.id.btn_home);
         logoutBtn = findViewById(R.id.btn_logout);
 
         if (currentUser != null) {
             nameText.setText(currentUser.getUsername());
+
+            // set address
             String address = "Address: \n" + currentUser.getAddress();
             SpannableString spannableAddress = new SpannableString(address);
             int start = address.indexOf("Address");
@@ -50,10 +56,14 @@ public class ApplicantProfile extends AppCompatActivity {
                     new StyleSpan(Typeface.BOLD),
                     start,
                     end,
-                    spannableAddress.SPAN_EXCLUSIVE_EXCLUSIVE
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
             );
-
             addressText.setText(spannableAddress);
+
+            // set text displayed on patent list card
+            if (currentUser.getRole().equals(UserRole.APPROVER)) {
+                patentListText.setText(approverPatentListText);
+            }
         }
 
         historyCard.setOnClickListener(v -> {

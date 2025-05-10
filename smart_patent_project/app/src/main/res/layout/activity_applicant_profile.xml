@@ -77,7 +77,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <TextView
-            android:id="@+id/textView4"
+            android:id="@+id/patentListText"
             android:layout_width="match_parent"
             android:layout_height="80dp"
 
