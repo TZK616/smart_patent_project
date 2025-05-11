@@ -20,7 +20,7 @@ public class PeriodicExecutor {
     }
     private UserSession userSession;
     private User currentUser;
-    private Patent p ;
+    private Patent p;
 
 
 
@@ -40,6 +40,7 @@ public class PeriodicExecutor {
         userSession = UserSession.getInstance(context);
         currentUser = new User("Group6@anu.edu.au",UserRole.APPLICANT) ;
 
+        Log.d("ApplicantPatentLog", "---user----: " + userSession.user.username);
 
         String[] titles = {
                 "Patent for Data Stream Presentation Start", "Wamburun Hall", "Yukeembruk Village",
@@ -51,11 +52,11 @@ public class PeriodicExecutor {
             String title = titles[currentRound];
             p = new Patent(title, currentUser);
             p.submit();
-            userSession.updateUserPatent(p);
-            Log.d("PeriodicExecutor", "Round " + currentRound + ": inserted patent - " + title);
+
+            userSession.addPatent(p);
+            currentRound++;
         }
 
-        currentRound++;
         handler.postDelayed(this::executeNext, intervalMillis);
     }
 

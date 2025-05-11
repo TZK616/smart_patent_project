@@ -32,14 +32,11 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
-- Firebase Repository Link: <[insert-link-to-firebase-repository OR write "I do not use Firebase"](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
+- Firebase Repository Link: <[insert-link-to-firebase-repository](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
    - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [x]
    - Username: comp6442@anu.edu.au	Password: comp6442 [x]
-
-## Schedule of activities
-![ScheduleNew.png](media%2F_examples%2FScheduleNew.png)
 
 ## Team Members and Roles
 The key area(s) of responsibilities for each member
@@ -116,16 +113,15 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserStateFactory: [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
       - class AuthenticationService: [AuthenticationService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AuthenticationService.java?ref_type=heads)
-      - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
-      - class AI_Assistant: [AI_Assistant.java]()
-      - class BaseLLM: [BaseLLM.java]()
-      - class LLMCallback: [LLMCallback.java]()
-      - class GeminiLLM: [GeminiLLM.java]()
-      - class LLMFactory: [LLMFactory.java]()
-      - class AuthenticationServiceTest: [AuthenticationServiceTest.java]()
-      - class LLMFactoryTest: [LLMFactoryTest.java]()
-      - class UserSessionTest: [UserSessionTest.java]()
-      - class UserStateFactoryTest: [UserStateFactoryTest.java]()
+      - class AI_Assistant: [AI_Assistant.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AI_Assistant.java?ref_type=heads)
+      - class BaseLLM: [BaseLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java?ref_type=heads)
+      - class LLMCallback: [LLMCallback.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMCallback.java?ref_type=heads)
+      - class GeminiLLM: [GeminiLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java?ref_type=heads)
+      - class LLMFactory: [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads)
+      - class AuthenticationServiceTest: [AuthenticationServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/AuthenticationServiceTest.java?ref_type=heads)
+      - class LLMFactoryTest: [LLMFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/LLMFactoryTest.java?ref_type=heads)
+      - class UserSessionTest: [UserSessionTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserSessionTest.java?ref_type=heads)
+      - class UserStateFactoryTest: [UserStateFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserStateFactoryTest.java?ref_type=heads)
     - DAO Design Pattern
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - State Design Pattern
@@ -136,17 +132,18 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
     - Factory Design Pattern
       - class UserStateFactory: [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
-      - class LLMFactory: [LLMFactory.java]()
+      - class LLMFactory: [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
       - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
       - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
-      - class activity_ai_assistant: [ctivity_ai_assistant.xml]()
+      - class activity_ai_assistant: [ctivity_ai_assistant.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_ai_assistant.xml?ref_type=heads)
       - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
       - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
-      - class activity_ai_assistant: [ctivity_ai_assistant.xml]()<br><br>
+      - class activity_ai_assistant: [ctivity_ai_assistant.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_ai_assistant.xml?ref_type=heads)<br><br>
 
 - **Code and App Design**
-    - [Factory design pattern, FB Authority, State design pattern, DAO design pattern]
+    - [Factory design pattern, FB-Auth, LLM Integration]
+    - [Factory design pattern, State design pattern, DAO design pattern]
     - [UML initial design] <br><br>
 
 - **Others**: (only if significant and significantly different from an "average contribution")
@@ -169,6 +166,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class UserTest: [UserTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads)
         - class AVLTreeTest: [AVLTreeTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/AVLTreeTest.java?ref_type=heads)
+        - class PeriodicExecutor: [PeriodicExecutor.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/PeriodicExecutor.java?ref_type=heads)
     - DAO Design Pattern
         -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
@@ -216,7 +214,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB Authority
+    - Feature UI, Feature toast error messages, Patent page
         - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class PatentActivity: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
@@ -272,6 +270,8 @@ Smart Patent Application is an all-in-one Android platform designed to help user
 
 Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
 
+AI Assistant: Users can ask AI assistant some question about patents.
+
 Patent Registration: Signed up users (such as lawyers and general users) can submit new patent applications through a guided form.
 
 Patent Management: Users can view or withdraw their submitted patent applications, depending on their role and permissions.
@@ -280,7 +280,8 @@ Login-Based Access Control: Sensitive features like registering patent and manag
 
 This app is ideal for government such as IP Australia to enhance efficiency in terms of managing and overseeing patent registration and management, and for individuals and professionals who want to streamline their patent-related tasks with a smart, structured, and role-aware interface.
 
-![APP.png](media%2F_examples%2FAPP.png)
+![Final UI_1.png](media/_examples/Final%20UI_1.png)
+![Final UI_2.png](media/_examples/Final%20UI_2.png)
 
 ### Problem Statement
 The purpose of the Smart Patent Application is to enhance the efficiency, transparency, and accessibility of the government’s patent registration and management process. By providing a digital platform that streamlines patent search, submission, and monitoring, the application reduces administrative burdens, shortens processing times, and minimizes errors associated with manual systems.
@@ -295,21 +296,28 @@ By modernizing intellectual property workflows, the application serves the dual 
 
 Targets Users including general public users and government approvers
 
-* General public users can search for and view existing patents without logging in.
+* General public users can search for and view existing patents and asking AI assistant without logging in.
 * This is to allow general public users to check if similar ideas have been patented, conduct research, or browse recent innovations.
 * Signed up users can submit and manage their own patent applications.
 * This is to allow signed up users to register new patents and manage submitted applications, including withdrawing them if needed.
 * Approvers such as staff from IP Australia can review submitted patent applications and make approval or rejection decisions based on criteria.
 
-**Use Case 1**: Search for an existing patent
+**Use Case 1**: Search for an existing patent.
 Target User: General user (no login required)
 Scenario: The target user wants to verify whether a patent already exists for a certain idea or technology.
 1. Open the app and access the search bar on the homepage.
-2. Enter a keyword or patent number.
+2. Enter a keyword.
 3. Browse the list of matching patents and view their details.
 4. Outcome: The user gains information on existing patents and avoids duplicate submissions.
 
-**Use Case 2**: Register a new patent
+**Use Case 2**: Ask AI assistant questions about patents.
+Target User: General user (no login required)
+Scenario: The target user wants to ask AI assistant questions about patents.
+1. Open the app and access the AI Assistant bar on the homepage.
+2. Type a question or click the preset questions,and then click on "ASK". 
+3. Outcome: The user gains the answer form AI.
+
+**Use Case 3**: Register a new patent
 Target User: signed up user (login required)
 Scenario: The target user wants to submit a new patent application.
 1. Signed up user logging into their account.
@@ -318,7 +326,7 @@ Scenario: The target user wants to submit a new patent application.
 4. Click “Submit” to submit the application request.
 5. Outcome: The patent application is submitted and enters the review queue for approval.
 
-**Use Case 3**: Withdraw a submitted patent application
+**Use Case 4**: Withdraw a submitted patent application
 Target User: signed up user (login required)
 Scenario: The target user wants to withdraw a submitted patent application that is no longer needed or was submitted by mistake.
 1. Signed up user logging into their account.
@@ -328,7 +336,7 @@ Scenario: The target user wants to withdraw a submitted patent application that 
 5. Click the “Withdraw” button.
 6. Outcome: The application status is updated to “Withdrawn” and it will not proceed to review.
 
-**Use Case 4**: Approve or reject patent applications
+**Use Case 5**: Approve or reject patent applications
 Target User: approver
 Scenario: The approver wants to review and assess submitted patent applications.
 1. Approver logging into their account.
@@ -519,28 +527,30 @@ Implemented in the `QueryParser` class:
 
 
 6. [UXUI]. The app maintains a consistent design language throughout, including colors, fonts, and UI element styles, to provide a cohesive user experience. The app handles orientation changes (portrait to landscape and vice versa) gracefully, ensuring that the layout adjusts appropriately.
-    *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
-    *    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
-    *    - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
-    *    - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
-    *    - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_approver_view.xml?ref_type=heads)
-    *    - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_editable_view.xml?ref_type=heads)
-    *    - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_form_view.xml?ref_type=heads)
-    *    - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_public_view.xml?ref_type=heads)
-    *    - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_submitted_view.xml?ref_type=heads)
-    *    - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_patent_search_service.xml?ref_type=heads)
-    *    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
-    *    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
-    *    - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
-    *    - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
-    *    - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_approver_view.xml?ref_type=heads)
-    *    - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_editable_view.xml?ref_type=heads)
-    *    - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_form_view.xml?ref_type=heads)
-    *    - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_public_view.xml?ref_type=heads)
-    *    - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_submitted_view.xml?ref_type=heads)
-    *    - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_patent_search_service.xml?ref_type=heads)
-    * Description of feature: The app maintains a consistent design language, including font sizes, color scheme, and element spacing across different user modes (such as editable, submitted, approver, public of patent page views). It also handles orientation changes (portrait/landscape) gracefully, preserving layout structure and user inputs.<br>
-    * Description of your implementation: The use of ConstraintLayout ensures adaptive alignment of components, maintaining structure when screen orientation changes. For example, The app uses a shared XML layout (activity_patent_form_view.xml) with distinct ConstraintLayout sections for each user mode. Each layout section is controlled by showOnly(PatentFormMode mode) in Java code, ensuring only the active view is visible while others are hidden. <br>
+    - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+    - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+    - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+    - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_log_in.xml?ref_type=heads)
+    - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_approver_view.xml?ref_type=heads)
+   - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_editable_view.xml?ref_type=heads)
+   - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_form_view.xml?ref_type=heads)
+   - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_public_view.xml?ref_type=heads)
+   - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_submitted_view.xml?ref_type=heads)
+   - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_patent_search_service.xml?ref_type=heads)
+   - class activity_ai_assistant: [ctivity_ai_assistant.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_ai_assistant.xml?ref_type=heads)
+   - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)
+   - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+   - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+   - class activity_log_in: [activity_log_in.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_log_in.xml?ref_type=heads)
+   - class activity_approver_view: [activity_approver_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_approver_view.xml?ref_type=heads)
+   - class activity_editable_view: [activity_editable_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_editable_view.xml?ref_type=heads)
+   - class activity_form_view: [activity_form_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_form_view.xml?ref_type=heads)
+   - class activity_public_view: [activity_public_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_public_view.xml?ref_type=heads)
+   - class activity_submitted_view: [activity_submitted_view.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_submitted_view.xml?ref_type=heads)
+   - class activity_patent_search_service: [activity_patent_search_service.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_patent_search_service.xml?ref_type=heads)
+   - class activity_ai_assistant: [ctivity_ai_assistant.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_ai_assistant.xml?ref_type=heads)
+  * Description of feature: The app maintains a consistent design language, including font sizes, color scheme, and element spacing across different user modes (such as editable, submitted, approver, public of patent page views). It also handles orientation changes (portrait/landscape) gracefully, preserving layout structure and user inputs.<br>
+  * Description of your implementation: The use of ConstraintLayout ensures adaptive alignment of components, maintaining structure when screen orientation changes. For example, The app uses a shared XML layout (activity_patent_form_view.xml) with distinct ConstraintLayout sections for each user mode. Each layout section is controlled by showOnly(PatentFormMode mode) in Java code, ensuring only the active view is visible while others are hidden. <br>
 
 7. [UIFeedback].The UI provides clear and informative feedback for user actions, including error messages to guide users effectively.
    * Description of feature: The UI provides users with clear feedback for every action. When users attempt invalid actions (such as submitting an empty title or withdrawing without permission), the app provides appropriate error messages using Toast. <br>
@@ -592,6 +602,7 @@ Feature Category: Firebase Integration <br>
 ### Surprise Feature
 
 *Instructions:*
+
 (1)To ensure the LLM (Large Language Model) module is modular and easily replaceable, we adopted the **Factory Design Pattern**. This pattern provides a centralized method (`LLMFactory.createLLM(context, type)`) to instantiate different implementations of the `BaseLLM` interface, such as `GeminiLLM` or other future models (e.g., OpenAI, HuggingFace). The Factory Pattern decouples the instantiation logic from the rest of the system, enabling developers to add or switch LLM providers without modifying the core application logic. By encapsulating model creation, we achieve flexibility, scalability, and adherence to the Open/Closed Principle. This is particularly suitable for applications that may evolve to support multiple LLM backends or require runtime selection of AI services.
 
 (2)For this patent-related Android application that integrates Gemini (a third-party LLM service) and handles user-submitted public data, we have selected the **Apache License 2.0**. 
@@ -619,7 +630,35 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
    - *Code coverage: ...*
    - *Types of tests created and descriptions: ...*
 
-2. xxx
+2. Tests for Login
+   - Code:
+     - [AuthenticationServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/AuthenticationServiceTest.java?ref_type=heads) for the [AuthenticationService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AuthenticationService.java?ref_type=heads)
+     - [UserSessionTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserSessionTest.java?ref_type=heads) for the [ApproverState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java?ref_type=heads),[UserState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java?ref_type=heads),[GuestState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java?ref_type=heads),[UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+     - [UserStateFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserStateFactoryTest.java?ref_type=heads) for the [UserStateFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java?ref_type=heads)
+   - *Number of test cases: 15*
+     - AuthenticationServiceTest: 1 
+     - UserSessionTest: 3 
+     - UserStateFactoryTest: 6
+     - UI Testing:5
+   - *Code coverage: 100%*
+   - *Types of tests created and descriptions:*
+     - Unit Tests: Each class’s functionality is verified through isolated and well-structured test methods to ensure correctness.
+     - Asynchronous Callback Testing: `AuthenticationServiceTest` uses a `CountDownLatch` to synchronize the asynchronous callback and validate that user data is retrieved correctly.
+     - Role-based Behavioral Tests: `UserSessionTest` simulates different user roles—applicant, approver, and guest—to verify logical behavior for request, withdraw, approve, and reject operations.
+     - Factory Pattern Testing: `UserStateFactoryTest` validates whether the factory method correctly returns the corresponding state class (`GuestState`, `ApplicantState`, or `ApproverState`) based on the user's role.
+     - UI Testing: Manual UI testing was conducted on the login screen by simulating different input scenarios, including empty username or password fields, and incorrect username or password combinations. Each case was verified to ensure the application responded appropriately—for example, displaying error messages or preventing login—thus confirming that the UI behavior aligns with the expected user experience and validation rules.
+       ![login_test.png](media/_examples/login_test.png)
+
+3. Tests for LLM Integration
+   - Code: [LLMFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/LLMFactoryTest.java?ref_type=heads) for the [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads),[BaseLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java?ref_type=heads),[LLMCallback.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMCallback.java?ref_type=heads),[GeminiLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java?ref_type=heads)
+   - *Number of test cases: 2*
+   - *Code coverage: 100%*
+   - *Types of tests created and descriptions:*
+     - Factory Method Testing: Verifies that the factory correctly instantiates the appropriate `BaseLLM` subclass (GeminiLLM) when given a supported type and throws an exception for unsupported types. 
+     - Mocking External Dependencies: Uses `Mockito` to mock the `Context` and `getString` method, ensuring the test remains isolated from Android resource files and system behavior. 
+     - Exception Testing: Confirms that the factory fails fast and predictably when provided with an invalid LLM type by expecting an `IllegalArgumentException`.
+     - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
+       ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
 
 ...
 
@@ -651,11 +690,11 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
   (each committed within 2 days after the meeting)*
 *Your meetings should also have a reasonable date spanning across Week 6 to 11.*
 
-
-- [Team Meeting 1](Meeting minute/TeamMeeting1.md)
-- [Team Meeting 2](Meeting minute/TeamMeeting2.md)
-- [Team Meeting 3](Meeting minute/TeamMeeting3.md)
-- [Team Meeting 4](Meeting minute/TeamMeeting4.md)
+- [Team Meeting 1](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/Meeting%20minute/TeamMeeting1.md?ref_type=heads)
+- [Team Meeting 2](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/Meeting%20minute/TeamMeeting2.md?ref_type=heads)
+- [Team Meeting 3](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/Meeting%20minute/TeamMeeting3.md?ref_type=heads)
+- [Team Meeting 4](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/Meeting%20minute/TeamMeeting4.md?ref_type=heads)
+- [Team Meeting 5](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/Meeting%20minute/TeamMeeting5.md?ref_type=heads)
 
 <hr>
 

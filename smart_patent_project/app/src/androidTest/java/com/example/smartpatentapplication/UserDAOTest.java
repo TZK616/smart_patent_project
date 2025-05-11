@@ -42,23 +42,71 @@ public class UserDAOTest {
     }
 
     @Test
-    public void testGetUserByUsername() throws InterruptedException {
+    public void testGetUserByUsername_fetchesUserAndTree() throws InterruptedException {
         CountDownLatch latch = new CountDownLatch(1);
         UserDAO dao = new UserDAO();
+        String testUsername = "hu1@patent.edu";
 
-        dao.getUserByUsername(TEST_USERNAME, user -> {
+        dao.getUserByUsername(testUsername, user -> {
             try {
                 assertNotNull("User should not be null", user);
-                assertEquals("Username mismatch", TEST_USERNAME, user.getUsername());
-                assertEquals("User role mismatch", UserRole.APPLICANT, user.getRole());
-                assertNotNull("User address should not be null", user.getAddress());
+                assertEquals("Username mismatch", testUsername, user.getUsername());
+                assertEquals("UserRole mismatch", UserRole.APPLICANT, user.getRole());
+
+                // Verify AVLTree is initiated and load the patent data
+                AVLTree tree = user.getCaseSeqs();
+                assertNotNull("caseSeqs (AVLTree) should not be null", tree);
+                List<Patent> patents = tree.inOrder();
+                assertNotNull("Patent list should not be null", patents);
+                assertFalse("Patent list should not be empty", patents.isEmpty());
+
+                boolean foundKnownPatent = false;
+                for (Patent p : patents) {
+                    if (p.getTitle().toLowerCase().contains("smart patent") || p.getApplicant().getUsername().equals(testUsername)) {
+                        foundKnownPatent = true;
+                        break;
+                    }
+                }
+                assertTrue("Should contain at least one known patent", foundKnownPatent);
+
             } finally {
                 latch.countDown();
             }
         });
 
-        assertTrue("getUserByUsername timed out", latch.await(10, TimeUnit.SECONDS));
+        assertTrue("getUserByUsername() timed out", latch.await(10, TimeUnit.SECONDS));
     }
+
+
+    @Test
+    public void testUpdateTreeFromUpdatedUserDAO() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(1);
+        UserDAO dao = new UserDAO();
+
+        dao.getUserByUsername(TEST_USERNAME, user -> {
+            assertNotNull("User should not be null", user);
+
+            dao.updateTree(user, tree -> {
+                try {
+                    assertNotNull("Returned AVL tree should not be null", tree);
+                    List<Patent> patents = tree.inOrder();
+                    assertNotNull("Patent list should not be null", patents);
+                    assertFalse("Patent list should not be empty", patents.isEmpty());
+
+                    for (Patent p : patents) {
+                        assertNotNull("Patent title should not be null", p.getTitle());
+                        assertNotNull("Application Number should not be null", p.getApplicateNumber());
+                    }
+                } finally {
+                    latch.countDown();
+                }
+            });
+        });
+
+        assertTrue("updateTree timed out", latch.await(10, TimeUnit.SECONDS));
+    }
+
+
 
     @Test
     public void testUpdateTreeForUser() throws InterruptedException {
