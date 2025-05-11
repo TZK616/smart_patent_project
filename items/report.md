@@ -521,7 +521,7 @@ Implemented in the `QueryParser` class:
     - `PatentSearch.java`: `searchForIds()`
     - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
 * **Description of feature:**  
-  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries.
+  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries. Or users can just put few key words, we will find the most related patents(have the most common keywords).
 * **Description of your implementation:**  
   The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
 
@@ -587,14 +587,14 @@ Feature Category: Firebase Integration <br>
     - `PatentSearch.java`: `suggestCorrections()`, `findClosestToken()`, `levenshteinDistance()`
     - `PatentSearchService.java`: fallback logic inside `searchButton.setOnClickListener`
 * **Description of your implementation:**  
-  When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries.
+  When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries. We find the most one similar word, and give the suggestion. So if there are more than one similar words have distance equals 1 or 2, we just give one suggestions.
 
 5. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
     * **Code:**
         - `SearchFilter.java`: `setYears()`, `matches()`
         - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
     * **Description of your implementation:**  
-      Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue).
+      Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
 
 
 <hr>

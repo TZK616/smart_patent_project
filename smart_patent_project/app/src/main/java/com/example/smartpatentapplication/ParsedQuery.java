@@ -1,7 +1,15 @@
 package com.example.smartpatentapplication;
 
 import java.util.List;
-
+/**
+ * ParsedQuery.java
+ *
+ * Author: Zikang Tang (u7873868)
+ *
+ * This class represents a structured query parsed from a user's input string.
+ * It contains a list of keywords to search, and optional year range filters (startYear, endYear).
+ * The class is used as a data model for query processing in the smart patent search system.
+ */
 public class ParsedQuery {
     private List<String> keyword;
     private Integer startYear;
