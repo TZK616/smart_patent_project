@@ -1,25 +1,15 @@
 package com.example.smartpatentapplication;
 
-import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.JsonReader;
 import android.util.Log;
 
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class UserDAO {
@@ -42,13 +32,10 @@ public class UserDAO {
         docRef.get().addOnSuccessListener(documentSnapshot -> {
             if (documentSnapshot.exists()){
                 String username = documentSnapshot.getString("username");
-                String password = documentSnapshot.getString("password") ;
                 String role = documentSnapshot.getString("role");
                 String address = documentSnapshot.getString("address");
-                String avatar = documentSnapshot.getString("avatar");
                 User user=new User();
                 user.setUsername(username);
-                user.setPassword(password);
                 user.setRole(UserRole.valueOf(role));
                 user.setAddress(address);
                 updateTree(user, tree -> {
@@ -70,27 +57,6 @@ public class UserDAO {
 
     public interface AVLCallback {
         void onAVLTreeRetrieved(AVLTree tree);
-    }
-
-    /**
-     *
-     * @param context
-     * @param avatarFileName the picture resource
-     * @return the picture  of user in Bitmap
-     */
-    public Bitmap loadBitmapFromDrawable(Context context, String avatarFileName) {
-
-        //String resourceName = avatarFileName.replaceAll("\\.png", "");
-        String resourceName = avatarFileName ;
-
-        @SuppressWarnings("DiscouragedApi")
-        int resId = context.getResources().getIdentifier(resourceName, "drawable", context.getPackageName());
-
-        if (resId != 0) {
-            return BitmapFactory.decodeResource(context.getResources(), resId);
-        } else {
-            return BitmapFactory.decodeResource(context.getResources(), R.drawable.login);
-        }
     }
 
     public void updateTree(User u, AVLCallback callback) {
@@ -123,26 +89,55 @@ public class UserDAO {
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     for (DocumentSnapshot doc : queryDocumentSnapshots.getDocuments()) {
                         try {
+                            Log.d("TAG_FIREBASE_PARSE",
+                                    "ok  id=" + doc.getId() + "  data=" + doc.getData());
+
                             String title = doc.getString("Title");
                             String appNo = doc.getString("Application Number");
+                            String applicantName = doc.getString("Applicant Name");
+                            User applicant = new User(applicantName, UserRole.APPLICANT);
 
                             String rawSubmitDate = doc.getString("Application Date");
                             Log.d("FirebaseDateCheck", "Raw date string = " + rawSubmitDate);
-                            Date submitDate = sdf.parse(rawSubmitDate);
+                            Date submitDate = null;
+                            if (rawSubmitDate != null) {
+                                submitDate = sdf.parse(rawSubmitDate);
+                            }
                             Log.d("FirebaseDateCheck", "Parsed Date = " + submitDate);
-//                            Date submitDate = sdf.parse(doc.getString("Application Date"));
-                            Date checkDate = sdf.parse(doc.getString("Publication Date"));
-                            PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
 
-                            Patent p = new Patent(title, currentUser, appNo, submitDate, checkDate, status);
+                            Date checkDate = null;
+                            PatentStatus status = PatentStatus.valueOf(doc.getString("Status").toUpperCase());
+                            if(status == PatentStatus.APPROVED || status == PatentStatus.REJECTED){
+                                String checkDateStr = doc.getString("Publication Date");
+                                if (checkDateStr != null && !checkDateStr.trim().isEmpty()) {
+                                    checkDate = sdf.parse(checkDateStr);
+                                }
+                            } else if (status == PatentStatus.SUBMITTED) {
+                                DateTimeFormatter submittedDateFormatter = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
+                                LocalDateTime submittedTime = LocalDateTime.parse(appNo, submittedDateFormatter);
+                                LocalDateTime now = LocalDateTime.now();
+
+                                Duration duration = Duration.between(submittedTime, now);
+                                if (duration.toMinutes() >= 15) {
+                                    Log.d("Trigger Auto-Rejection", "Submitted more than 15 minutes ago, trigger auto rejection!");
+                                    status = PatentStatus.REJECTED;
+                                    uploadPatent(new Patent(title, applicant, appNo, submitDate, checkDate, status));
+                                }
+                            }
+                            Log.d("TAG_FIREBASE_PARSE",
+                                    "ok  id=" + doc.getId() + "  data=" + doc.getData());
+                            Patent p = new Patent(title, applicant, appNo, submitDate, checkDate, status);
                             tree.root = tree.insert(tree.root, p);
                         } catch (Exception e) {
+                            Log.e("TAG_FIREBASE_PARSE",
+                                    "fail id=" + doc.getId() + "  data=" + doc.getData(), e);
                             e.printStackTrace();
                         }
                     }
                     callback.onAVLTreeRetrieved(tree);
                 })
                 .addOnFailureListener(e -> {
+                    Log.e("TAG_FIREBASE_PARSE", "query failed", e);
                     e.printStackTrace();
                     callback.onAVLTreeRetrieved(null);
                 });
@@ -159,8 +154,6 @@ public class UserDAO {
      */
     public void uploadPatent(Patent patent) {
         if (patent == null) return;
-
-        FirebaseFirestore db = FirebaseFirestore.getInstance();
 
         Map<String, Object> patentData = new HashMap<>();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
@@ -227,16 +220,6 @@ public class UserDAO {
         }).addOnFailureListener(e->{
             Log.w("Transaction","Failure.",e);
         });
-
-//        dataBase.collection("patents")
-//                .document(patent.getApplicateNumber())
-//                .set(patentData)
-//                .addOnSuccessListener(aVoid -> {
-//                    System.out.println("Patent successfully uploaded or updated!");
-//                })
-//                .addOnFailureListener(e -> {
-//                    System.out.println("Error uploading patent: " + e.getMessage());
-//                });
     }
 }
 

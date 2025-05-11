@@ -14,7 +14,6 @@ public class User {
     String username;
     UserRole role;
     String address;
-    Bitmap profilePic;
     AVLTree caseSeqs;
     String password;
 
@@ -51,13 +50,6 @@ public class User {
         this.address = address;
     }
 
-    public Bitmap getProfilePic() {
-        return profilePic;
-    }
-    public void setProfilePic(Bitmap profilePic) {
-        this.profilePic = profilePic;
-    }
-
     public AVLTree getCaseSeqs() {
         return caseSeqs;
     }
@@ -72,14 +64,21 @@ public class User {
         caseSeqs.root =  caseSeqs.insert(caseSeqs.root,patent);
     }
 
-    public boolean equals(User u2) {
-        if (this.role != u2.role){
-            return false ;
-        }
-        if (u2 == null || u2.username == null || this.username == null) {
-            return false;
-        } else {
-            return this.username.equals(u2.username);
-        }
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+
+        User other = (User) obj;
+
+        if (role != other.role) return false;
+
+        if (username == null || other.username == null) return false;
+
+        return username.equals(other.username);
+    }
+
+    @Override
+    public int hashCode() {
+        return username != null ? username.hashCode() : 0;
     }
 }
