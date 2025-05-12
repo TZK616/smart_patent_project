@@ -1,14 +1,22 @@
 package com.example.smartpatentapplication;
 
-import android.content.Context;
-
-
 import org.junit.Before;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-
+/**
+ * Unit tests for the UserSession class, covering different user roles and state behaviors.
+ *
+ * Verifies correct transitions and permissions for:
+ * - Applicant: can request and withdraw patents
+ * - Approver: can approve and reject patents
+ * - Guest: has no permission for any actions
+ *
+ * Uses reflection to reset the Singleton instance before each test.
+ *
+ * @author Jingwen Zhang
+ */
 public class UserSessionTest {
     private UserSession userSession;
 

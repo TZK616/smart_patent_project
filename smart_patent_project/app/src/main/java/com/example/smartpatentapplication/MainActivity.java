@@ -68,7 +68,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-        //Click to jump to the login interface
+        /**Click to jump to the login interface
+         * @author: Jingwen Zhang
+         */
         Button login=findViewById(R.id.btn_login);
         login.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -78,7 +80,9 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        //Click to jump to the AI Assistant interface
+        /**Click to jump to the Ai Assistant interface
+         * @author: Jingwen Zhang
+         */
         CardView aiAssistant=findViewById(R.id.card_ai_assistant);
         aiAssistant.setOnClickListener(new View.OnClickListener() {
             @Override

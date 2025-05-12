@@ -1,5 +1,18 @@
 package com.example.smartpatentapplication;
 
+/**
+ * GuestState represents the default state of a user who is not logged in
+ * within the SmartPatentApplication system.
+ *
+ * This class is part of the State Design Pattern used in {@link UserSession}.
+ *
+ * Functional Summary:
+ * -As a guest, the user has no permission to perform patent-related operations.
+ * -If the user logs in with valid credentials, the state transitions to either
+ * ApplicantState or ApproverState based on the user's role.
+ *
+ * @author: Jingwen Zhang
+ */
 public class GuestState extends UserState{
     public GuestState(UserSession userSession) {
         super(userSession);
