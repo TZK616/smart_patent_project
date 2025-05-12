@@ -27,6 +27,16 @@ public class UserDAO {
     }
 
 
+    /**
+     * Fetches a user from Firestore by username and returns the result via callback.
+     * Also loads the user's AVL tree data if found.
+     *
+     * @param targetUsername the username of the user to retrieve
+     * @param callback       the callback to return the resulting User object or null
+     *
+     * @author Jingwen Zhang
+     * updateTree(...) @author: Tilun Meng
+     */
     public void getUserByUsername(String targetUsername,UserCallback callback){
         DocumentReference docRef=dataBase.collection("users").document(targetUsername);
         docRef.get().addOnSuccessListener(documentSnapshot -> {
@@ -51,6 +61,11 @@ public class UserDAO {
         });
     }
 
+    /**
+     * Callback interface for receiving an AVLTree object retrieved asynchronously.
+     *
+     * @author Jingwen Zhang
+     */
     public interface UserCallback {
         void onUserRetrieved(User user);
     }

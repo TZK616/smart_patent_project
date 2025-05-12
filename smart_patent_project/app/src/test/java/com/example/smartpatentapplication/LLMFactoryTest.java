@@ -8,6 +8,14 @@ import android.content.Context;
 
 import org.junit.Test;
 
+/**
+ * Unit tests for the LLMFactory class.
+ *
+ * Verifies that LLM instances are correctly created based on type,
+ * and that unsupported types throw appropriate exceptions.
+ *
+ * @author Jingwen Zhang
+ */
 public class LLMFactoryTest {
     @Test
     public void testCreateGeminiLLM_ReturnsCorrectInstance() {

@@ -12,6 +12,16 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
+/**
+ * Unit test for AuthenticationService using a real Firestore user document.
+ *
+ * Verifies that user data is correctly retrieved and mapped into a User object
+ * via the authenticate() method using a callback.
+ *
+ * Uses CountDownLatch to handle asynchronous operations in a blocking test flow.
+ *
+ * @author Jingwen Zhang
+ */
 public class AuthenticationServiceTest {
     private AuthenticationService authService;
 

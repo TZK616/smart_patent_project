@@ -16,6 +16,21 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.chip.Chip;
 
+/**
+ * AI_Assistant is an Android Activity that provides a simple AI chatbot interface using an LLM (e.g., Gemini).
+ *
+ * Features include:
+ * - A user input field to type custom questions
+ * - Predefined question chips that can autofill the input field
+ * - A button to send the question to the LLM and receive a response
+ * - Real-time UI updates for both responses and error messages
+ * - State preservation to retain responses across activity restarts (e.g., screen rotation)
+ *
+ * This class integrates with a modular LLM backend via the BaseLLM interface and LLMFactory,
+ * allowing easy replacement or extension of the AI model used.
+ *
+ * @author: Jingwen Zhang
+ */
 public class AI_Assistant extends AppCompatActivity {
 
     @Override
@@ -61,6 +76,18 @@ public class AI_Assistant extends AppCompatActivity {
         question3.setOnClickListener(chipClickListener);
         question4.setOnClickListener(chipClickListener);
 
+        /**
+         * Sets up the "Ask" button functionality for the AI Assistant interface.
+         *
+         * When the user clicks the button, this method retrieves the input question from the UI,
+         * creates a Gemini-based LLM instance using the LLMFactory, and sends the question to the model.
+         *
+         * If the input is valid, a placeholder message ("Generating answer...") is displayed while the
+         * LLM processes the input. Upon receiving a response, it cleans the output (e.g., removing asterisks)
+         * and updates the UI with the answer. If an error occurs, an error message is shown via a Toast.
+         *
+         * If no input is provided, the user is prompted to enter a question.
+         */
         Button ask=findViewById(R.id.ask_button);
         ask.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -93,6 +120,12 @@ public class AI_Assistant extends AppCompatActivity {
         });
     }
 
+    /**
+     * Called by the system before the activity is destroyed (e.g., during rotation).
+     * Used to save UI state into the provided Bundle.
+     *
+     * @param outState Bundle in which to place saved state information
+     */
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -100,6 +133,12 @@ public class AI_Assistant extends AppCompatActivity {
         outState.putString("answer_text", answer.getText().toString());
     }
 
+    /**
+     * Called by the system after the activity is recreated.
+     * Used to restore the UI state that was saved in onSaveInstanceState.
+     *
+     * @param savedInstanceState Bundle containing previously saved state
+     */
     @Override
     protected void onRestoreInstanceState(Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
