@@ -9,7 +9,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Set;
-
+/**
+ * PatentSearch.java
+ *
+ * Author: Zikang Tang (u7873868)
+ *
+ * This class handles keyword-based search and token correction in a patent retrieval system.
+ * It leverages an InvertedIndexAVLTree to support efficient search of patents by keywords,
+ * provides similarity correction via Levenshtein distance, and supports frequency-based ranking.
+ */
 public class PatentSearch {
     private FirebaseService firebase;
     private List<String> knownKeywords;
@@ -21,6 +29,16 @@ public class PatentSearch {
     }
 
 
+    /**
+     * Searches for patent IDs based on a parsed query.
+     * Keyword matches are ranked by frequency (number of matching keywords).
+     *
+     * @param query  A ParsedQuery object containing keywords and optional year filters.
+     * @param filter A SearchFilter object (currently unused but extendable).
+     * @param sort   Sort method ("time" or "relevance", currently not used here).
+     *
+     * @return A list of patent IDs sorted by relevance (match frequency).
+     */
     public List<String> searchForIds(ParsedQuery query, SearchFilter filter, String sort){
         Map<String,Integer> patentFrequency = new HashMap<>();
         for(String kw : query.getKeyword()){
@@ -43,6 +61,13 @@ public class PatentSearch {
     }
 
 
+    /**
+     * Suggests corrections for tokens in the input query based on Levenshtein similarity.
+     *
+     * @param query  Raw user query string.
+     *
+     * @return A list of corrected (closest) tokens.
+     */
     public List<String> suggestCorrections(String query) {
         // Return spelling suggestions
         List<String> suggestions = new ArrayList<>();
@@ -54,6 +79,12 @@ public class PatentSearch {
         return suggestions;
     }
 
+    /**
+     * Finds similar (corrected) tokens for a list of input tokens.
+     *
+     * @param inputtokens  List of tokens to correct.
+     * @return A list of closest valid tokens.
+     */
     public List<String> findSimilarTokens(List<String> inputtokens) {
         // Return similar words
         List<String> result = new ArrayList<>();
@@ -65,6 +96,12 @@ public class PatentSearch {
         }
         return new ArrayList<>();
     }
+    /**
+     * Finds the closest known token to a given input based on Levenshtein distance.
+     *
+     * @param token  Input token to correct.
+     * @return Closest known token if within distance ≤ 2; otherwise null.
+     */
     private String findClosestToken(String token){
         String bestMatch = null;
         int minDistance = Integer.MAX_VALUE;
@@ -80,6 +117,14 @@ public class PatentSearch {
         return bestMatch;
     }
 
+    /**
+     * Calculates Levenshtein edit distance between two strings.
+     * Used for token similarity comparison.
+     *
+     * @param a First string
+     * @param b Second string
+     * @return Minimum number of edits (insertions, deletions, substitutions) to convert a → b
+     */
     public int levenshteinDistance(String a , String b){
         int[][] dp = new int[a.length()+1][b.length()+1];
         for(int i =0; i <= a.length(); i++){

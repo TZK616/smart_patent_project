@@ -7,12 +7,28 @@ import com.google.firebase.firestore.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
-
+/**
+ * FirebasePatentDAO.java
+ *
+ * Author: Zikang Tang (u7873868)
+ *
+ * This class provides methods for accessing and modifying patent data
+ * stored in a Firebase Firestore database. It supports querying patents
+ * by ID, loading multiple patents in batches, and uploading new patents.
+ */
 public class FirebasePatentDAO {
 
     private static final String TAG = "FirebasePatentDAO";
     private static final FirebaseFirestore db = FirebaseFirestore.getInstance();
 
+    /**
+     * Retrieves a single patent by its ID from Firestore and returns it via a callback.
+     *
+     * @param patentId  The Firestore document ID of the patent.
+     * @param callback  The callback to return the retrieved Patent object or null.
+     *
+     * Returns: void (uses callback to return result asynchronously)
+     */
     public void getPatentById(String patentId, PatentCallback callback) {
         DocumentReference docRef = FirebaseFirestore.getInstance()
                 .collection("patents")
@@ -49,6 +65,14 @@ public class FirebasePatentDAO {
         });
     }
 
+    /**
+     * Retrieves a list of patents given their document IDs, with batch handling.
+     *
+     * @param ids       A list of Firestore document IDs to retrieve.
+     * @param callback  The callback to return the list of loaded Patent objects.
+     *
+     * Returns: void (uses callback to return result asynchronously)
+     */
     public static void getPatentsByIds(List<String> ids, PatentListCallback callback) {
         List<Patent> results = new ArrayList<>();
         Map<String, Integer> orderMap = new HashMap<>();
@@ -84,6 +108,14 @@ public class FirebasePatentDAO {
         }
     }
 
+    /**
+     * Splits a list of strings into batches of given size.
+     *
+     * @param ids        The original list to split.
+     * @param batchSize  The maximum size of each batch.
+     *
+     * @return A list of sublists, each containing up to batchSize elements.
+     */
     private static List<List<String>> splitIntoBatches(List<String> ids, int batchSize) {
         List<List<String>> batches = new ArrayList<>();
         for (int i = 0; i < ids.size(); i += batchSize) {
@@ -92,6 +124,13 @@ public class FirebasePatentDAO {
         return batches;
     }
 
+    /**
+     * Adds a new patent record to Firestore using the application number as document ID.
+     *
+     * @param patent  The Patent object to add.
+     *
+     * Returns: void
+     */
     public static void addPatent(Patent patent) {
         if (patent == null) return;
 
@@ -109,6 +148,13 @@ public class FirebasePatentDAO {
                 .addOnFailureListener(e -> Log.e(TAG, "Failed to add patent", e));
     }
 
+    /**
+     * Parses a Firestore document into a Patent object.
+     *
+     * @param doc  The Firestore DocumentSnapshot to parse.
+     *
+     * @return A Patent object if parsing is successful, otherwise null.
+     */
     public static Patent parsePatentFromDoc(DocumentSnapshot doc) {
         try {
             String id = doc.getId();

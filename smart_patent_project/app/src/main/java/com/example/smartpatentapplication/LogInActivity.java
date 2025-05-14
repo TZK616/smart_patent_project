@@ -25,6 +25,25 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LogInActivity extends AppCompatActivity {
+    /**
+     * LogInActivity is the login screen of the SmartPatentApplication.
+     *
+     * This activity allows users to log in using Firebase Authentication by entering their email and password.
+     * Upon successful login, it authenticates the user via a custom AuthenticationService and updates the shared UserSession.
+     *
+     * Special handling is applied for the approver account (e.g., comp6442@anu.edu.au),
+     * including the initialization of background tasks via PeriodicExecutor.
+     *
+     * Features:
+     * - Input validation for username and password fields
+     * - Firebase email/password authentication
+     * - Toast-based user feedback for login status
+     * - Session state management through a singleton UserSession
+     * - Redirection to MainActivity upon successful login
+     *
+     * @author: Jingwen Zhang
+     * line 96-101(if ("comp6442@anu.edu.au".equals(user.getUsername())){...}) @author: Wenyu Dai
+     */
     private FirebaseAuth auth;
 
     @Override

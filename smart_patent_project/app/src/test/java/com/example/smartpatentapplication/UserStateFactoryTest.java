@@ -3,6 +3,16 @@ package com.example.smartpatentapplication;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
+/**
+ * Unit tests for the UserStateFactory class.
+ *
+ * Verifies that the correct UserState is created based on user role:
+ * - Null user or null role returns GuestState
+ * - Applicant returns ApplicantState
+ * - Approver returns ApproverState
+ *
+ * @author Jingwen Zhang
+ */
 public class UserStateFactoryTest {
     private UserSession userSession;
 

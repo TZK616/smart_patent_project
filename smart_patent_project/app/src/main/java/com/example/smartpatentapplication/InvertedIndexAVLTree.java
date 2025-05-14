@@ -6,6 +6,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+/**
+ * InvertedIndexAVLTree.java
+ *
+ * Author: Zikang Tang (u7873868)
+ *
+ * This class implements an AVL Tree as an inverted index to store keywords and their associated patent IDs.
+ * Each keyword is mapped to a set of patent IDs. The AVL Tree structure keeps the tree balanced for efficient
+ * insertion and lookup operations.
+ */
 class InvertedIndexAVLTree {
 
     private boolean autoSaveEnabled = false;
@@ -26,6 +35,12 @@ class InvertedIndexAVLTree {
 
     private Node root;
 
+    /**
+     * Inserts a keyword-patentID pair into the AVL tree.
+     *
+     * @param keyword   The keyword to insert.
+     * @param patentID  The patent ID associated with the keyword.
+     */
     public void insert(String keyword, String patentID) {
         root = insert(root, keyword, patentID);
     }
@@ -66,6 +81,13 @@ class InvertedIndexAVLTree {
     }
 
     //This is an interface function called externally
+    /**
+     * Public insert function with autosave feature.
+     *
+     * @param keyword   The keyword to insert.
+     * @param patentID  The associated patent ID.
+     * @param filePath  The file path to save the index if autosave is enabled.
+     */
     public void insert(String keyword, String patentID, String filePath) {
         root = insert(root, keyword, patentID);
         if (autoSaveEnabled && filePath != null && !filePath.isEmpty()) {
@@ -73,7 +95,12 @@ class InvertedIndexAVLTree {
         }
     }
 
-
+    /**
+     * Searches the tree for a keyword.
+     *
+     * @param keyword  The keyword to look up.
+     * @return A set of patent IDs associated with the keyword (or empty set if not found).
+     */
     public Set<String> search(String keyword) {
         Node node = searchNode(root, keyword);
         return node != null ? node.patentIDs : new HashSet<>();

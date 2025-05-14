@@ -1,3 +1,19 @@
+/**
+ * PatentSearchService.java
+ *
+ * Author: Zikang Tang (u7873868)
+ *
+ * This class defines an Android Activity that serves as the frontend interface for patent searching.
+ * Users can input keywords, apply filters (e.g., publication year), choose sorting methods,
+ * and receive suggestions if no matches are found.
+ *
+ * Features:
+ * - Loads an inverted index tree from memory.
+ * - Tokenizes and parses user queries.
+ * - Filters and sorts search results from Firebase.
+ * - Supports fuzzy search with spelling correction (Levenshtein distance).
+ * - Displays patent results via a RecyclerView with custom cards.
+ */
 package com.example.smartpatentapplication;
 
 /**

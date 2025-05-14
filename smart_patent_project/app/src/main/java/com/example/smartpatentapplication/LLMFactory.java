@@ -2,14 +2,16 @@ package com.example.smartpatentapplication;
 
 import android.content.Context;
 
+/**
+ * LLMFactory is a factory class responsible for creating instances of different
+ * Large Language Model (LLM) implementations based on a specified type.
+ *
+ * This allows flexible integration of multiple LLM backends (e.g., Gemini, future models)
+ * without changing the core logic that consumes them.
+ *
+ * @author: Jingwen Zhang
+ */
 public class LLMFactory {
-    /**
-     * Creates an instance of an LLM integration based on the given type.
-     * @param context the application or activity context
-     * @param type the desired LLM type
-     * @return an instance of the corresponding {@link BaseLLM} implementation
-     * @throws IllegalArgumentException if the given type is unsupported
-     */
     public static BaseLLM createLLM(Context context,String type){
         if (type.equalsIgnoreCase("Gemini")){
             String url=context.getString(R.string.gemini_url);
