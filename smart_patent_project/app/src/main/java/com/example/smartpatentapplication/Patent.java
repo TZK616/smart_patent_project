@@ -11,6 +11,8 @@ import java.util.TimeZone;
  * Represents a patent with information about its title, applicant, approver, and key dates.
  * Provides methods for submitting, approving, rejecting, and withdrawing patents,
  * along with permission checks for users based on their role and the patent's status.
+ *
+ * @author Hannah Hu
  */
 public class Patent {
     // The title of the patent

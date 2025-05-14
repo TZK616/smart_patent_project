@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Patent Activity
+ * Creates clickable icon behaviors and loads patent data upon requests.
+ *
+ * @author Hannah Hu
+ */
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;

@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Main Activity
+ * Creates clickable icon behaviors and loads user data after login.
+ *
+ * @author Tilun Meng, Hannah Hu
+ */
+
 import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
