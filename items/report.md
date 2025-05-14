@@ -660,6 +660,13 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
        ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
 
+3. Tests for Firebase Connection
+    - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
+    - *Number of test cases:* 1
+    - *Code coverage:* 100%
+    - *Type of test:* Unit Test
+    - *Test descriptions:* Try to get user's information based on user's name, and check if the fetched information is correct.
+
 4. Test for AVL Inverted-Index Core
    - Code: [InvertedIndexAVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads)
    - Test class: InvertedIndexAVLTreeTest.java

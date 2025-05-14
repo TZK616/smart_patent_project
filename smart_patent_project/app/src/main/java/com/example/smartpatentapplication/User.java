@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * User
+ * Stores user data and information
+ *
+ * @author Tilun Meng, Hannah Hu
+ */
+
 import android.content.Context;
 import android.graphics.Bitmap;
 
