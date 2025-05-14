@@ -5,10 +5,15 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+/**
+ * Script to implement Data Stream
+ *
+ * @author Tilun Meng
+ */
 public class PeriodicExecutor {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final long intervalMillis = 30 * 1000;                // 3 * 60 * 1000;
+    private final long intervalMillis = 3* 60 * 1000;                // 3 * 60 * 1000;
     private int currentRound = 0;
     private final int maxRounds = 10;
     private boolean isRunning = false;

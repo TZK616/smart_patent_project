@@ -20,6 +20,9 @@ import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -85,10 +88,13 @@ public class UserDAOTest {
 
         dao.getUserByUsername(TEST_USERNAME, user -> {
             assertNotNull("User should not be null", user);
+            assertEquals(TEST_USERNAME, user.getUsername());
+            assertNotNull("User role should not be null", user.getRole());
 
             dao.updateTree(user, tree -> {
                 try {
                     assertNotNull("Returned AVL tree should not be null", tree);
+
                     List<Patent> patents = tree.inOrder();
                     assertNotNull("Patent list should not be null", patents);
                     assertFalse("Patent list should not be empty", patents.isEmpty());
@@ -96,16 +102,27 @@ public class UserDAOTest {
                     for (Patent p : patents) {
                         assertNotNull("Patent title should not be null", p.getTitle());
                         assertNotNull("Application Number should not be null", p.getApplicateNumber());
+                        assertNotNull("Submit date should not be null", p.getSubmitDate());
+                        assertNotNull("Status should not be null", p.getStatus());
+
+                        if (p.getStatus() == PatentStatus.REJECTED && p.getSubmitDate() != null) {
+                            long minutesSinceSubmit = Duration.between(
+                                    LocalDateTime.parse(p.getApplicateNumber(), DateTimeFormatter.ofPattern("yyyyMMddHHmmss")),
+                                    LocalDateTime.now()
+                            ).toMinutes();
+                            assertTrue("REJECTED status should only be triggered after 15 minutes", minutesSinceSubmit >= 15);
+                        }
                     }
+                } catch (Exception e) {
+                    fail("Unexpected exception during callback: " + e.getMessage());
                 } finally {
                     latch.countDown();
                 }
             });
         });
 
-        assertTrue("updateTree timed out", latch.await(10, TimeUnit.SECONDS));
+        assertTrue("updateTree timed out", latch.await(15, TimeUnit.SECONDS));
     }
-
 
 
     @Test
