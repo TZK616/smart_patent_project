@@ -129,6 +129,13 @@ public class PatentSearchService extends AppCompatActivity {
             String rawQuery = queryInput.getText().toString().trim();
             Log.d("PatentSearch", "Raw query: " + rawQuery);
 
+            if (rawQuery.isEmpty()) {
+                cards.clear();
+                adapter.notifyDataSetChanged();
+                Toast.makeText(this, "Please enter the key words before searching", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             // tokenize + parse
             List<String> tokens = queryTokenizer.tokenize(rawQuery);
             Log.d("PatentSearch", "Tokens: " + tokens);
