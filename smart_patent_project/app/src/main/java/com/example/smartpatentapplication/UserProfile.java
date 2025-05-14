@@ -1,5 +1,13 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Fetches user profile including their profile information and their patents.
+ * For applicants, fetch all historical patents created by this user.
+ * For approvers, fetch the patents that pending to be reviewed.
+ *
+ * @author Wenyu Dai, Tilun Meng
+ */
+
 import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
@@ -15,7 +23,7 @@ import androidx.cardview.widget.CardView;
 
 import com.google.firebase.auth.FirebaseAuth;
 
-public class ApplicantProfile extends AppCompatActivity {
+public class UserProfile extends AppCompatActivity {
 
     private User currentUser;
     private UserSession userSession;
@@ -67,18 +75,18 @@ public class ApplicantProfile extends AppCompatActivity {
         }
 
         historyCard.setOnClickListener(v -> {
-            Intent intent = new Intent(ApplicantProfile.this, ApplicantPatentLog.class);
+            Intent intent = new Intent(UserProfile.this, UserPatentLog.class);
             startActivity(intent);
         });
 
         homeBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(ApplicantProfile.this, MainActivity.class);
+            Intent intent = new Intent(UserProfile.this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
         });
 
         logoutBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(ApplicantProfile.this, MainActivity.class);
+            Intent intent = new Intent(UserProfile.this, MainActivity.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             FirebaseAuth.getInstance().signOut();
             userSession.logout();

@@ -40,7 +40,7 @@ public class PeriodicExecutor {
         userSession = UserSession.getInstance(context);
         currentUser = new User("Group6@anu.edu.au",UserRole.APPLICANT) ;
 
-        Log.d("ApplicantPatentLog", "---user----: " + userSession.user.username);
+        Log.d("UserPatentLog", "---user----: " + userSession.user.username);
 
         String[] titles = {
                 "Patent for Data Stream Presentation Start", "Wamburun Hall", "Yukeembruk Village",

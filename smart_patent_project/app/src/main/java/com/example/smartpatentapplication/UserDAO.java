@@ -1,5 +1,11 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Creates DAO pattern for users, fetch and modify user data stored in firebase.
+ *
+ * @author Wenyu Dai, Hannah Hu, Tilun Meng, Jingwen Zhang
+ */
+
 import android.util.Log;
 
 import androidx.annotation.NonNull;

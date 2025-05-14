@@ -16,7 +16,11 @@
  */
 package com.example.smartpatentapplication;
 
-import static android.text.util.Rfc822Tokenizer.tokenize;
+/**
+ * Creates patent search service for the app.
+ *
+ * @author Zikang Tang, Wenyu Dai
+ */
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -43,7 +47,6 @@ import com.google.firebase.firestore.Query;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Map;
 
 public class PatentSearchService extends AppCompatActivity {
 

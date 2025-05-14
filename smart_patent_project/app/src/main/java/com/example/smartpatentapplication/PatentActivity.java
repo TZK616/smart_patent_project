@@ -178,7 +178,7 @@ public class PatentActivity extends AppCompatActivity {
         }
 
         profileIcon.setOnClickListener(v -> {
-            Intent intent = new Intent(PatentActivity.this, ApplicantProfile.class);
+            Intent intent = new Intent(PatentActivity.this, UserProfile.class);
             startActivity(intent);
         });
 
@@ -224,7 +224,7 @@ public class PatentActivity extends AppCompatActivity {
         }
 
         profileIcon.setOnClickListener(v -> {
-            Intent submittedIntent = new Intent(PatentActivity.this, ApplicantProfile.class);
+            Intent submittedIntent = new Intent(PatentActivity.this, UserProfile.class);
             startActivity(submittedIntent);
         });
 
@@ -272,7 +272,7 @@ public class PatentActivity extends AppCompatActivity {
         }
 
         profileIcon.setOnClickListener(v -> {
-            Intent approvedIntent = new Intent(PatentActivity.this, ApplicantProfile.class);
+            Intent approvedIntent = new Intent(PatentActivity.this, UserProfile.class);
             startActivity(approvedIntent);
         });
 

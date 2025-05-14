@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     android:drawingCacheQuality="auto"
-    tools:context=".ApplicantProfile">
+    tools:context=".UserProfile">
 
 
     <ImageView
