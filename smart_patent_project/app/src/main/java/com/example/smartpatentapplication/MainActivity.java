@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Main Activity
+ * Creates clickable icon behaviors and loads user data after login.
+ *
+ * @author Wenyu Dai, Hannah Hu, Tilun Meng, Zikang Tang, Jingwen Zhang
+ */
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -92,7 +99,7 @@ public class MainActivity extends AppCompatActivity {
         // Connect user profile details after clicking profile picture
         iconAfterLogin.setOnClickListener(v -> {
             Log.d("MainActivity", "Launching Applicant Profile...");
-            Intent intent = new Intent(MainActivity.this, ApplicantProfile.class);
+            Intent intent = new Intent(MainActivity.this, UserProfile.class);
             startActivity(intent);
         });
 

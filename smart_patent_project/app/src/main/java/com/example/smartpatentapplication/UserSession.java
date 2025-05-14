@@ -80,7 +80,7 @@ public class UserSession {
         if (user != null) {
             user.insertPatentToUser(p);
         }else {
-            Log.d("ApplicantPatentLog", "__NULL__: " );
+            Log.d("UserPatentLog", "__NULL__: " );
         }
     }
 
@@ -103,10 +103,6 @@ public class UserSession {
                 onUpdated.run();
             }
         });
-    }
-
-    public void setPElist(List<Patent> PElist) {
-        this.PElist = PElist;
     }
 
     public List<Patent> getPElist() {

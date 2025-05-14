@@ -1,5 +1,11 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Tests firebase connection.
+ *
+ * @author Wenyu Dai
+ */
+
 import org.junit.Before;
 import org.junit.Test;
 
