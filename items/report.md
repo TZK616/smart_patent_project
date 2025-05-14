@@ -76,6 +76,16 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
       - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+      - python script for data preparation:
+          - [prepare-patent-data.py](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/prepare-patent-data.py?ref_type=heads)
+      - json files:
+        - [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/user_data.json?ref_type=heads)
+        - [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/patent_data.json?ref_type=heads)
+      - javascript scripts to push local data to firebase:
+        - [import.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import.js?ref_type=heads)
+        - [importAuthData.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/importAuthData.js?ref_type=heads)
+        - [import_inverse_index.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import_inverse_index.js?ref_type=heads)
+* **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/) 
     - DAO Design Pattern 
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
