@@ -80,23 +80,6 @@ public class PatentSearch {
     }
 
     /**
-     * Finds similar (corrected) tokens for a list of input tokens.
-     *
-     * @param inputtokens  List of tokens to correct.
-     * @return A list of closest valid tokens.
-     */
-    public List<String> findSimilarTokens(List<String> inputtokens) {
-        // Return similar words
-        List<String> result = new ArrayList<>();
-        for(String token : inputtokens){
-            String suggestion = findClosestToken(token);
-            if(suggestion != null){
-                result.add(suggestion);
-            }
-        }
-        return new ArrayList<>();
-    }
-    /**
      * Finds the closest known token to a given input based on Levenshtein distance.
      *
      * @param token  Input token to correct.

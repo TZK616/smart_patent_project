@@ -9,9 +9,13 @@ package com.example.smartpatentapplication;
 
 import android.util.Log;
 
+import androidx.annotation.NonNull;
+
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.SetOptions;
 
 import java.text.SimpleDateFormat;
 import java.time.Duration;
@@ -89,7 +93,7 @@ public class UserDAO {
      *  update avltree from Firebase patents collection
      * @param currentUser the user who login
      */
-    public void filterPatentsByUserFromFirebase(User currentUser, AVLCallback callback) {
+    public void filterPatentsByUserFromFirebase(@NonNull User currentUser, AVLCallback callback) {
         FirebaseFirestore db = FirebaseService.getInstance().getDb();
         AVLTree tree = new AVLTree();
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.US);
@@ -199,6 +203,7 @@ public class UserDAO {
         List<String> tokens = tokenizer.tokenize(patent.getTitle());
         ParsedQuery query = parser.parse(tokens);
         List<String> keywords = query.getKeyword();
+        keywords.replaceAll(s -> s.toLowerCase().trim());
         String patentId = patent.getApplicateNumber();
 
         for (String keyword : keywords) {
@@ -233,7 +238,11 @@ public class UserDAO {
 
                 Map<String, Object> indexData = new HashMap<>();
                 indexData.put("doc_ids", currentIds);
-                transaction.set(indexRef, indexData);
+                transaction.set(
+                        indexRef,
+                        Collections.singletonMap("doc_ids",
+                                FieldValue.arrayUnion(patentId)),
+                        SetOptions.merge());
             }
 
             return null;
