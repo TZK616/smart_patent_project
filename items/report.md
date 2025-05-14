@@ -1,4 +1,4 @@
-# [G06 - DHMZT] Report
+# [G06 - DHMZT Lab] Report
 
 The following is a report template to help your team successfully provide all the details necessary for your report in a structured and organised manner. Please give a straightforward and concise report that best demonstrates your project. Note that a good report will give a better impression of your project to the reviewers.
 
@@ -73,8 +73,8 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - Feature DataFiles, Extra Feature Transaction Approval, Extra Feature FB persistent data 
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class FirebaseService:  [FirebaseService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebaseService.java?ref_type=heads)
-      - class ApplicantPatentLog: [ApplicantPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantPatentLog.java?ref_type=heads)
-      - class ApplicantProfile: [ApplicantProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantProfile.java?ref_type=heads)
+      - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
+      - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
     - DAO Design Pattern 
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
@@ -156,8 +156,8 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - Feature Login, Extra Feature FB Authority
         - class AVLNode: [AVLNode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads)
         - class AVLTree: [AVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads)
-        - class ApplicantPatentLog: [ApplicantPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantPatentLog.java?ref_type=heads)
-        - class ApplicantProfile: [ApplicantProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantProfile.java?ref_type=heads)
+        - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
+        - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
         - class PatentLog: [PatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLog.java?ref_type=heads)
         - class PatentLogAdapter: [PatentLogAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
         - class User: [User.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads)
@@ -349,7 +349,7 @@ Scenario: The approver wants to review and assess submitted patent applications.
 
 ### Application UML
 
-![ClassDiagramExample](media/_examples/UMLupdated.png) <br>
+![ClassDiagramExample](media/_examples/UML-v3.0.png) <br>
 
 <hr>
 
@@ -371,7 +371,7 @@ This is an important section of your report and should include all technical dec
 
 *[What data structures did your team utilise? Where and why?]*
 
-Here is a partial (short) example for the subsection `Data Structures`:*
+Here is a partial (short) example for the subsection `Data Structures`:
 
 *I used the following data structures in my project:*
 
@@ -396,8 +396,6 @@ Here is a partial (short) example for the subsection `Data Structures`:*
         * Easily extendable for fuzzy search and typo tolerance (e.g., using Levenshtein distance)
 
 
-5...
-
 <hr>
 
 ### Design Patterns
@@ -409,25 +407,36 @@ Here is a partial (short) example for the subsection `Data Structures`:*
    * *Reasons:*
       * ... -->
 
-1. *Factory Design Pattern*
+1. *Factory Design Pattern - User State*
     * *Objective: used to create different types of UserState objects in the app*
     * *Code Locations: defined in [Class UserStateFactory](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserStateFactory.java), [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
     * *Reasons:*
       * When calling the UserStateFactory.createUserState() method, the caller does not need to be concerned with the internal logic used to evaluate the user's role or login status. 
       * This abstraction effectively achieves two key design goals: encapsulating internal logic and maintaining clear separation of responsibilities based on user roles.
-2. *State Design Pattern*
+2. *Factory Design Pattern - AI Assistant*
+    * *Objective: used to connect different LLMs to the app*
+    * *Code Locations: defined in [Class LLMFactory](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java), [Class BaseLLM](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java), [Class GeminiLLM](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java)*
+    * *Reasons:*
+        * This design enables scalability and makes it easier to integrate other LLMs into the app in the future.
+3. *State Design Pattern*
     * *Objective: used to create different states of user and determines which activities the user can do in different states(login or logout? guest or applicant or approver?)*
     * *Code Locations: defined in [Class UserState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java), [Class GuestState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java), [Class ApplicantState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java), and [Class ApproverState](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java)*
     * *Reasons:*
       * This cleanly separates role-based behavior from UI logic. 
       * It also simplifies state transitions, avoids conditional complexity, and makes it easy to extend the system with new user roles.
-3. *DAO Design Pattern*
+4. *DAO Design Pattern - UserDAO*
     * *Objective: responsible for abstracting and encapsulating all access to user-related data stored in the database*
     * *Code Locations: defined in [Class UserDAO](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java)*
     * *Reasons:*
       * Data can be accessed indirectly through the UserDAO.
       * This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
-4. *Singleton Design Pattern*
+5. *DAO Design Pattern - FirebaseDAO*
+   * *Objective: responsible for abstracting and encapsulating all access to patent-related information in database*
+   * *Code Locations: defined in [Class FirebasePatentDAO](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebasePatentDAO.java)*
+   * *Reasons:*
+       * Data can be accessed indirectly through the FirebasePatentDAO.
+       * This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
+6. *Singleton Design Pattern*
     * *Objective: ensures that only one user is logged into the application at any given time*
     * *Code Locations: defined in [Class UserSession](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java)*
     * *Reasons:*
@@ -500,30 +509,52 @@ Implemented in the `QueryParser` class:
 
 ### Basic Features
 1. [LogIn]. The app must support user login functionality using existing credentials.  (easy)
-   * Code: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
-   * Description of feature: Users can log in by using correct username and password. <br>
-   * Description of your implementation:  
+   * **Code**: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+   * **Description of feature:** Users can log in by using correct username and password. <br>
+   * **Description of your implementation:** 
         * Uses Firebase Authentication to verify the user's email and password
         * Upon successful authentication, retrieves user information via a custom `AuthenticationService` and manages login state through `UserSession`
         * Navigates to the main interface (MainActivity) upon successful login; otherwise, displays an error message
    <br>
 
-2. [DataFiles]. Description  ... ... (...)
-   * Code to the Data File [users_interaction.json](link-to-file), [search-queries.xml](link-to-file), ...
-   * Link to the Firebase repo: ...
+2. [DataFiles]. Prepared data for users and 2700+ historical patent list, and upload them to firebase. (easy)
+   * **Code to the Data File:** 
+     * [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/user_data.json?ref_type=heads)
+     * [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/patent_data.json?ref_type=heads)
+     * [prepare-patent-data.py](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/prepare-patent-data.py?ref_type=heads)
+     * [import.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import.js?ref_type=heads)
+     * [importAuthData.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/importAuthData.js?ref_type=heads)
+     * [import_inverse_index.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import_inverse_index.js?ref_type=heads)
+   * **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/)
+   * **Description of your implementation:**
+     * The raw data was from 2019.csv on [taggle dataset](https://www.kaggle.com/datasets/aryansingh0909/indian-patent-dataset).
+     * Cleaned the raw data by: 
+       * Removed useless columns in our app, 
+       * Deleted rows including non-English characters, 
+       * Changed column names to align with our app
+     * Generate patent_data.json by:
+       * Randomly pick 2700 rows of data.
+       * Assign an Application Number to each row based on the Application Date. Since the original CSV file only contains dates without specific times, I generate a random time for each entry and combine it with the date to create an Application Number.
+       * Remove duplicated Application Numbers as it should be the primary key of the table and does not allow duplication.
+     * Uploaded json file to Firebase using JavaScript files listed above.
 
+3. [LoadShowData]
+   * @Meng Tilun
+
+4. [DataStream]
+    * @Meng Tilun
 
 5. [Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
-* **Code:**
-    - `QueryTokenizer.java`: `tokenize()`
-    - `QueryParser.java`: `parse()`
-    - `ParsedQuery.java`: data structure for parsed output
-    - `PatentSearch.java`: `searchForIds()`
-    - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
-* **Description of feature:**  
-  Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries. Or users can just put few key words, we will find the most related patents(have the most common keywords).
-* **Description of your implementation:**  
-  The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
+   * **Code:**
+       - `QueryTokenizer.java`: `tokenize()`
+       - `QueryParser.java`: `parse()`
+       - `ParsedQuery.java`: data structure for parsed output
+       - `PatentSearch.java`: `searchForIds()`
+       - `PatentSearchService.java`: main logic in `onCreate()` and `searchButton.setOnClickListener`
+   * **Description of feature:**  
+     Users can input queries like `"AI patents from 2015 to 2020"` or `"blockchain before 2018"` to retrieve relevant patent entries.
+   * **Description of your implementation:**  
+     The input is first tokenized by `QueryTokenizer` to remove punctuation and normalize casing. Then `QueryParser` interprets the tokens using a custom CFG grammar to extract meaningful keywords and optional year constraints. The `PatentSearch` class retrieves matching patent IDs using an `InvertedIndexAVLTree`, and the results are displayed in a `RecyclerView` in the UI via `PatentSearchService`.
 
 
 6. [UXUI]. The app maintains a consistent design language throughout, including colors, fonts, and UI element styles, to provide a cohesive user experience. The app handles orientation changes (portrait to landscape and vice versa) gracefully, ensuring that the layout adjusts appropriately.
@@ -558,20 +589,10 @@ Implemented in the `QueryParser` class:
 
 
 ### Custom Features
-Feature Category: Privacy <br>
-1. [Privacy-Request]. Description of the feature  (easy)
-   * Code: [Class X, methods Z, Y](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43) and Class Y, ...
-   * Description of your implementation: ... <br>
-     <br>
-
-2. [Privacy-Block]. Description ... ... (medium)
-   ... ...
-   <br><br>
-
-Feature Category: Firebase Integration <br>
-3. [FB-Auth] The app must use Firebase to implement user authentication and authorisation (easy)
-   * Code: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
-   * Description of your implementation: 
+**Feature Category: Firebase Integration** <br>
+1. [FB-Auth] The app must use Firebase to implement user authentication and authorisation (easy)
+   * **Code:** [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+   * **Description of your implementation:**
      * **Initialize the Authentication Instance**: In the `onCreate` method, the `FirebaseAuth` object is obtained via `FirebaseAuth.getInstance()`
      * **Perform Login Operation**:
          * When the login button is clicked, the system reads the input username (email) and password.
@@ -579,23 +600,55 @@ Feature Category: Firebase Integration <br>
          * The result is handled via `addOnCompleteListener(...)`:
              * If authentication succeeds, `AuthenticationService.authenticate()` is called to fetch detailed user data.
              * If authentication fails, an error message ("Authentication failed.") is displayed to the user.
-   <br>
 
+2. [FB-Persist] The app must use Firebase to persist all data utilised within the app. (easy)
+    * **Code to the Data File:**
+      * [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/user_data.json?ref_type=heads)
+      * [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/patent_data.json?ref_type=heads)
+      * [invertedindexavltree.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/invertedindexavltree.json?ref_type=heads)
+      * [prepare-patent-data.py](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/prepare-patent-data.py?ref_type=heads)
+      * [import.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import.js?ref_type=heads)
+      * [importAuthData.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/importAuthData.js?ref_type=heads)
+      * [import_inverse_index.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import_inverse_index.js?ref_type=heads)
+    * **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/)
+    * **Description of your implementation:**
+        * Uploaded all local json files to Firebase using JavaScript files listed above.
+        * Moved all the local json files from the smart_patent_project/ folder to item/ folder as a record. We do not read these data files anymore, we keep them as a record.
 
-4. [Search-Invalid]. The system handles partially invalid or misspelled search terms by suggesting corrections and attempting to return meaningful results. (medium)
-* **Code:**
-    - `PatentSearch.java`: `suggestCorrections()`, `findClosestToken()`, `levenshteinDistance()`
-    - `PatentSearchService.java`: fallback logic inside `searchButton.setOnClickListener`
-* **Description of your implementation:**  
-  When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries. We find the most one similar word, and give the suggestion. So if there are more than one similar words have distance equals 1 or 2, we just give one suggestions.
+**Feature Category: Search-related features** <br>
+3. [Search-Invalid]. The system handles partially invalid or misspelled search terms by suggesting corrections and attempting to return meaningful results. (medium)
+   * **Code:**
+       - `PatentSearch.java`: `suggestCorrections()`, `findClosestToken()`, `levenshteinDistance()`
+       - `PatentSearchService.java`: fallback logic inside `searchButton.setOnClickListener`
+   * **Description of your implementation:**  
+       - When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries.
 
-5. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
+4. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
     * **Code:**
         - `SearchFilter.java`: `setYears()`, `matches()`
         - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
     * **Description of your implementation:**  
       Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
 
+**Feature Category: Resource Management**
+5. [Transaction-Approval]. Transaction approval. Transactions may require approval from a user. Your app may implement an approval mechanism where a user receives a notification to confirm or approve the transaction after a booking or a transaction is made. If the transfer is rejected or not approved for a long time (e.g., not approved within 24 hours), then the resource must be transferred back. (hard)
+   * **Code:**
+        - Updated `filterPatentsByUserFromFirebase()` in [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+   * **Description of your implementation:**
+       - Our app includes three user roles: **guest**, **applicant**, and **approver**.  
+         The approval/rejection feature already exists. In this task, we focused on adding **auto-rejection**.
+       - On the user profile page:
+           - When an **applicant** clicks `History Patent Log`, or
+           - When an **approver** clicks `Pending Approvals`,  
+             the app calls the method `filterPatentsByUserFromFirebase()` to fetch the user's patent data from Firebase.
+       - What users see:
+           - **Applicants** see all of their past applications.
+           - **Approvers** see all patents pending their approval.  
+             (In our setup, the only approver is `comp6442@anu.edu.au`)
+       - In the `filterPatentsByUserFromFirebase()` method:
+           - The app checks if a patent was submitted more than **15 minutes ago**.
+           - If so, the status of that patent is set to `Rejected`, and this update is saved to Firebase.
+       - We set the **auto-rejection time limit to 15 minutes** to make testing easier.
 
 <hr>
 
@@ -622,13 +675,13 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
 *[What features have you tested? What is your testing coverage?]*
 *Please provide details (see rubrics) including some screenshots of your testing summary, showing the achieved testing coverage. Feel free to provide further details on your tests.*
 
-*Here is an example:*
+<!-- *Here is an example:*
 
 1. Tests for Search
    - Code: [TokenizerTest Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java) for the [Tokenizer Class, entire file](https://gitlab.cecs.anu.edu.au/comp2100/group-project/ga-23s2/-/blob/main/items/media/_examples/Dummy.java#L22-43)
    - *Number of test cases: ...*
    - *Code coverage: ...*
-   - *Types of tests created and descriptions: ...*
+   - *Types of tests created and descriptions: ...* -->
 
 2. Tests for Login
    - Code:
@@ -671,14 +724,14 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
 *[Where are the known errors and bugs? What consequences might they lead to?]*
 *List all the known errors and bugs here. If we find bugs/errors that your team does not know of, it shows that your testing is not thorough.*
 
-*Here is an example:*
+<!-- *Here is an example:*
 
 1. *Bug 1:*
     - *A space bar (' ') in the sign in email will crash the application.*
-    - ...
+    - ... -->
 
-2. *Bug 2:*
-3. ...
+1. *Bug 1:*
+    - I wouldn’t call it a bug. It’s more of a limitation: our fuzzy search only matches tokens that differ by at most two characters.
 
 <br> <hr>
 
