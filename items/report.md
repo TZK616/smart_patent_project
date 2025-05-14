@@ -683,7 +683,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
    - *Code coverage: ...*
    - *Types of tests created and descriptions: ...* -->
 
-2. Tests for Login
+1. Tests for Login
    - Code:
      - [AuthenticationServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/AuthenticationServiceTest.java?ref_type=heads) for the [AuthenticationService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AuthenticationService.java?ref_type=heads)
      - [UserSessionTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserSessionTest.java?ref_type=heads) for the [ApproverState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApproverState.java?ref_type=heads),[UserState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserState.java?ref_type=heads),[GuestState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GuestState.java?ref_type=heads),[UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
@@ -702,7 +702,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - UI Testing: Manual UI testing was conducted on the login screen by simulating different input scenarios, including empty username or password fields, and incorrect username or password combinations. Each case was verified to ensure the application responded appropriately—for example, displaying error messages or preventing login—thus confirming that the UI behavior aligns with the expected user experience and validation rules.
        ![login_test.png](media/_examples/login_test.png)
 
-3. Tests for LLM Integration
+2. Tests for LLM Integration
    - Code: [LLMFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/LLMFactoryTest.java?ref_type=heads) for the [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads),[BaseLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java?ref_type=heads),[LLMCallback.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMCallback.java?ref_type=heads),[GeminiLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java?ref_type=heads)
    - *Number of test cases: 2*
    - *Code coverage: 100%*
@@ -712,6 +712,13 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Exception Testing: Confirms that the factory fails fast and predictably when provided with an invalid LLM type by expecting an `IllegalArgumentException`.
      - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
        ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
+
+3. Tests for Firebase Connection
+    - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
+    - *Number of test cases:* 1
+    - *Code coverage:* 100%
+    - *Type of test:* Unit Test
+    - *Test descriptions:* Try to get user's information based on user's name, and check if the fetched information is correct.
 
 ...
 
