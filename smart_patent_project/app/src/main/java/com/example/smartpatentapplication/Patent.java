@@ -1,12 +1,5 @@
 package com.example.smartpatentapplication;
 
-/**
- * Main Activity
- * Creates clickable icon behaviors and loads user data after login.
- *
- * @author Hannah Hu
- */
-
 import android.util.Log;
 
 import java.text.SimpleDateFormat;
@@ -18,6 +11,8 @@ import java.util.TimeZone;
  * Represents a patent with information about its title, applicant, approver, and key dates.
  * Provides methods for submitting, approving, rejecting, and withdrawing patents,
  * along with permission checks for users based on their role and the patent's status.
+ *
+ * @author Hannah Hu
  */
 public class Patent {
     // The title of the patent

@@ -1,8 +1,8 @@
 package com.example.smartpatentapplication;
 
 /**
- * Main Activity
- * Creates clickable icon behaviors and loads user data after login.
+ * Patent Form Mode
+ * Creates four different patent form modes.
  *
  * @author Hannah Hu
  */

@@ -1,8 +1,8 @@
 package com.example.smartpatentapplication;
 
 /**
- * Main Activity
- * Creates clickable icon behaviors and loads user data after login.
+ * User
+ * Stores user data and information
  *
  * @author Tilun Meng, Hannah Hu
  */
