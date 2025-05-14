@@ -61,7 +61,6 @@ public class InvertedIndexAVLTreeTest {
         tree.insert("b", "P3");
 
         assertEquals("b", rootKeyword(tree));
-        // 验证结构完整
         assertEquals(new HashSet<>(Arrays.asList("P1")), tree.search("c"));
         assertEquals(new HashSet<>(Arrays.asList("P2")), tree.search("a"));
     }
