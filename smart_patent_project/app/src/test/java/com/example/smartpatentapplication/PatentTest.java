@@ -5,6 +5,8 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
+import java.util.Date;
+
 // Unit tests for the Patent class.
 public class PatentTest {
 
@@ -191,5 +193,76 @@ public class PatentTest {
     public void testCanWithdrawApplicantButWrongStatus() {
         patent.setPatentStatus(PatentStatus.APPROVED); 
         assertFalse(patent.canWithdraw(Hannah));
+    }
+    /**
+     * Test the application number generation and conversion to long after submission.
+     */
+    @Test
+    public void testSubDateInLong() {
+        patent.submit();
+        long result = patent.subDateInLong();
+        assertTrue(result > 0); // Just check it returns a valid long timestamp
+    }
+
+    /**
+     * Test getting application number after submission.
+     */
+    @Test
+    public void testGetApplicateNumber() {
+        patent.submit();
+        String number = patent.getApplicateNumber();
+        assertNotNull(number);
+    }
+
+    /**
+     * Test constructor that initializes with submitDate, checkDate, and status = APPROVED.
+     */
+    @Test
+    public void testConstructorApprovedSetsApproveDate() {
+        Date now = new Date();
+        Patent p = new Patent("Approved Patent", Hannah, "123456", now, now, PatentStatus.APPROVED);
+        assertEquals(now, p.getApproveDate());
+    }
+
+    /**
+     * Test constructor that initializes with submitDate, checkDate, and status = WITHDRAWN.
+     */
+    @Test
+    public void testConstructorWithdrawnSetsWithdrawDate() {
+        Date now = new Date();
+        Patent p = new Patent("Withdrawn Patent", Hannah, "123456", now, now, PatentStatus.WITHDRAWN);
+        assertEquals(now, p.getWithdrawDate());
+    }
+
+    /**
+     * Test canApprove() with specific email "comp6442@anu.edu.au".
+     */
+    @Test
+    public void testCanApproveBySpecialEmailUser() {
+        User specialUser = new User("CompAdmin", UserRole.APPROVER);
+        specialUser.setUsername("comp6442@anu.edu.au");
+
+        patent.submit();
+        assertTrue(patent.canApprove(specialUser));
+    }
+
+    /**
+     * Test the setSubmitDate() method, only intended for JUnit testing.
+     */
+    @Test
+    public void testSetSubmitDateForJUnit() {
+        Date customDate = new Date();
+        patent.setSubmitDate(customDate);
+        assertEquals(customDate, patent.getSubmitDate());
+    }
+
+    /**
+     * Test the setApplicant() method and ensure getter reflects the change.
+     */
+    @Test
+    public void testSetAndGetApplicant() {
+        User newApplicant = new User("Alice", UserRole.APPLICANT);
+        patent.setApplicant(newApplicant);
+        assertEquals(newApplicant, patent.getApplicant());
     }
 }
