@@ -1,10 +1,15 @@
+"""
+This file is created to prepare 2700+ rows of data for Smart Patent App.
+The original dataset is 2019.csv from https://www.kaggle.com/datasets/aryansingh0909/indian-patent-dataset
+I removed most of the columns and kept only the necessary information.
+I also removed invalid entries, such as those with empty applicants or non-English titles.
+
+Author: Wenyu Dai
+"""
+
 import pandas as pd
 import random
 from datetime import datetime
-
-# 0. The original dataset is 2019.csv from https://www.kaggle.com/datasets/aryansingh0909/indian-patent-dataset
-# I removed most of the columns and kept only the necessary information.
-# I also removed invalid entries, such as those with empty applicants or non-English titles.
 
 # 1. Read 2019.csv
 csv_path = "./2019.csv"

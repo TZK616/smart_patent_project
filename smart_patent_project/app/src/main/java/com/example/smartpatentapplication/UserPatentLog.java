@@ -1,5 +1,13 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Prepares patent logs for applicants and approvers.
+ * Applicants get the historical patents they requested.
+ * Approvers get the patents waiting to review.
+ *
+ * @author Wenyu Dai, Tilun Meng
+ */
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -11,9 +19,6 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,7 +26,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-public class ApplicantPatentLog extends AppCompatActivity {
+public class UserPatentLog extends AppCompatActivity {
 
     private ImageView profileIcon;
     private ImageView homeIcon;
@@ -48,7 +53,7 @@ public class ApplicantPatentLog extends AppCompatActivity {
         patentList.setLayoutManager(new LinearLayoutManager(this));
 
         profileIcon.setOnClickListener(v ->
-                startActivity(new Intent(this, ApplicantProfile.class)));
+                startActivity(new Intent(this, UserProfile.class)));
 
         homeIcon.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
@@ -63,7 +68,7 @@ public class ApplicantPatentLog extends AppCompatActivity {
         refreshHandler.removeCallbacksAndMessages(null);
         refreshPatentList();
         refreshRunnable = () -> {
-            Log.d("ApplicantPatentLog", "update");
+            Log.d("UserPatentLog", "update");
             refreshPatentList();
             refreshHandler.postDelayed(refreshRunnable, 3*60*1000);
         };
@@ -77,7 +82,7 @@ public class ApplicantPatentLog extends AppCompatActivity {
     }
 
     private void refreshPatentList() {
-        Log.d("ApplicantPatentLog", "update...");
+        Log.d("UserPatentLog", "update...");
 
         UserSession.getInstance(getApplicationContext()).update(() -> {
             runOnUiThread(() -> {

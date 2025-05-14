@@ -27,7 +27,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ApplicantProfile"
+            android:name=".UserProfile"
             android:exported="false"
             android:label="@string/title_activity_applicate_profile"
             android:theme="@style/Theme.SmartPatentApplication" />
@@ -41,7 +41,7 @@
             android:name=".LogInActivity"
             android:exported="false" />
         <activity
-            android:name=".ApplicantPatentLog"
+            android:name=".UserPatentLog"
             android:exported="false" />
     </application>
 
