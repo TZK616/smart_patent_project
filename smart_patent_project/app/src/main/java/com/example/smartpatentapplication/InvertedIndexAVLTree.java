@@ -45,16 +45,6 @@ class InvertedIndexAVLTree {
         root = insert(root, keyword, patentID);
     }
 
-    public void exportToMap(Map<String, List<String>> outputMap) {
-        exportRecursive(root, outputMap);
-    }
-
-    private void exportRecursive(Node node, Map<String, List<String>> map) {
-        if (node == null) return;
-        exportRecursive(node.left, map);
-        map.put(node.keyword, new ArrayList<>(node.patentIDs));
-        exportRecursive(node.right, map);
-    }
 
     private Node insert(Node node, String keyword, String patentID) {
         if (node == null) {
@@ -76,24 +66,7 @@ class InvertedIndexAVLTree {
         return balance(node);
     }
 
-    public void setAutoSaveEnabled(boolean enabled) {
-        this.autoSaveEnabled = enabled;
-    }
 
-    //This is an interface function called externally
-    /**
-     * Public insert function with autosave feature.
-     *
-     * @param keyword   The keyword to insert.
-     * @param patentID  The associated patent ID.
-     * @param filePath  The file path to save the index if autosave is enabled.
-     */
-    public void insert(String keyword, String patentID, String filePath) {
-        root = insert(root, keyword, patentID);
-        if (autoSaveEnabled && filePath != null && !filePath.isEmpty()) {
-            InvertedIndexSaver.saveToFile(this, filePath);
-        }
-    }
 
     /**
      * Searches the tree for a keyword.
