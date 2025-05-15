@@ -109,7 +109,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - [FB data connection and data structure]
     - [MainActivity connecting to other pages]
     - [Git Lab management]
-    - [code review] <br><br>
+    - [Code review] <br><br>
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
@@ -844,9 +844,10 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Type of test:* Manual test
     - *Test descriptions:*
         - Case 1: Submit a patent request on an applicant account, then go to `History Patent Log` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
-          
+          ![auto-rejection-screenshot1.png](media/Screenshots/auto-rejection-screenshot1.png)
         - Case 2: Submit a patent request on an applicant account, then log out and login an approver account, go to `Pending Approval` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
-          ...
+          ![auto-rejection-screenshot2.png](media/Screenshots/auto-rejection-screenshot2.png)
+          ![auto-rejection-screenshot3.png](media/Screenshots/auto-rejection-screenshot3.png)
 
 <br> <hr>
 
