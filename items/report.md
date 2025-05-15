@@ -654,12 +654,11 @@ Implemented in the `QueryParser` class:
        - When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries.
 
 4. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
-
-    * **Code:**
-        - `SearchFilter.java`: `setYears()`, `matches()`
-        - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
-    * **Description of your implementation:**  
-      Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
+   * **Code:**
+       - `SearchFilter.java`: `setYears()`, `matches()`
+       - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
+   * **Description of your implementation:**  
+       - Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
 
 **Feature Category: Resource Management** <br>
 5. [Transaction-Approval]. Transaction approval. Transactions may require approval from a user. Your app may implement an approval mechanism where a user receives a notification to confirm or approve the transaction after a booking or a transaction is made. If the transfer is rejected or not approved for a long time (e.g., not approved within 24 hours), then the resource must be transferred back. (hard)
