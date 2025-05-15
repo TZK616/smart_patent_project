@@ -571,7 +571,7 @@ Implemented in the `QueryParser` class:
       * **Description of feature:**
       * When users open their personal patent pages, they can be automatically updated; in addition, they can participate in the simulated data flow during the approval process.
       * **Description of your implementation:**
-      * To implement automatic updates, the Handler starts a 3-minute timed task in onResume() to execute refreshPatentList(). After the task is completed, it schedules itself again and removes the task in onPause().
+      * To implement automatic updates, the Handler starts a **3-minute** timed task in onResume() to execute refreshPatentList(). After the task is completed, it schedules itself again and removes the task in onPause().
       * In order to realize data flow simulation, the PeriodicExecutor class is activated after login to continuously add fake pending patents for the approver.
 
 5. [Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
@@ -863,6 +863,9 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
 
 1. *Limitation 1:*
     - I wouldn’t call it a bug. It’s more of a limitation: our fuzzy search only matches tokens that differ by at most two characters.
+
+2. *Limitation 2:*
+    - We allow duplicated titles in patent, because in real-world dataset, this is allowed. However, in real-world dataset, they would use a `Detailed Description` column to distinguish the difference between patents that share the same name. But in our application, we removed the descriptions due to database storage limitation.
 
 <br> <hr>
 
