@@ -730,7 +730,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Role-based Behavioral Tests: `UserSessionTest` simulates different user roles—applicant, approver, and guest—to verify logical behavior for request, withdraw, approve, and reject operations.
      - Factory Pattern Testing: `UserStateFactoryTest` validates whether the factory method correctly returns the corresponding state class (`GuestState`, `ApplicantState`, or `ApproverState`) based on the user's role.
      - UI Testing: Manual UI testing was conducted on the login screen by simulating different input scenarios, including empty username or password fields, and incorrect username or password combinations. Each case was verified to ensure the application responded appropriately—for example, displaying error messages or preventing login—thus confirming that the UI behavior aligns with the expected user experience and validation rules.
-       ![login_test.png](media/_examples/login_test.png)
+     ![login_test.png](media/_examples/login_test.png)
 
 2. Tests for LLM Integration
    - Code: [LLMFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/LLMFactoryTest.java?ref_type=heads) for the [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads),[BaseLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java?ref_type=heads),[LLMCallback.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMCallback.java?ref_type=heads),[GeminiLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java?ref_type=heads)
@@ -741,7 +741,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Mocking External Dependencies: Uses `Mockito` to mock the `Context` and `getString` method, ensuring the test remains isolated from Android resource files and system behavior. 
      - Exception Testing: Confirms that the factory fails fast and predictably when provided with an invalid LLM type by expecting an `IllegalArgumentException`.
      - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
-       ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
+    ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
 
 3. Tests for Firebase Connection
     - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
