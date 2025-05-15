@@ -849,6 +849,33 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
           ![auto-rejection-screenshot2.png](media/Screenshots/auto-rejection-screenshot2.png)
           ![auto-rejection-screenshot3.png](media/Screenshots/auto-rejection-screenshot3.png)
 
+14. Test for Patent
+    - Code: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads), [PatentFormMode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentFormMode.java?ref_type=heads)
+    - Test class: PatentTest.java
+    - *Number of test methods: 23*
+    - *Coverage achieved: 98 % lines, 96 % methods*
+    - *Types of tests created and descriptions:*
+        - Testing whether applicant is able to submit a patent application and then have the option to withdraw the application.
+        - Testing whether the assigned approver is able to consider the application by either approving or rejecting it.
+
+15. Test for PatentActivity
+    - Code: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
+    - Test class: manual test
+    - *Number of test methods: N/A, manual test*
+    - *Coverage achieved: Manual testing only*
+    - *Types of tests created and descriptions:*
+        - Testing whether applicant is able to submit a patent application and then have the option to withdraw the application. Whether such information is reflected correctly in FB.
+        - Testing whether the assigned approver is able to consider the application by either approving or rejecting it. Whether such information is reflected correctly in FB.
+        - ![patent_loggedin.png](media%2FScreenshots%2Fpatent_loggedin.png)
+        - ![patent_register.png](media%2FScreenshots%2Fpatent_register.png)
+        - ![patent_applied.png](media%2FScreenshots%2Fpatent_applied.png)
+        - ![patent_withdrawn.png](media%2FScreenshots%2Fpatent_withdrawn.png)
+        - ![patent_approver.png](media%2FScreenshots%2Fpatent_approver.png)
+        - ![patent_approved.png](media%2FScreenshots%2Fpatent_approved.png)
+        - ![patent_approved_FB.png](media%2FScreenshots%2Fpatent_approved_FB.png)
+        - ![patent_rejected.png](media%2FScreenshots%2Fpatent_rejected.png)
+        - ![patent_rejected_FB.png](media%2FScreenshots%2Fpatent_rejected_FB.png)
+
 <br> <hr>
 
 ## Summary of Known Errors and Bugs
