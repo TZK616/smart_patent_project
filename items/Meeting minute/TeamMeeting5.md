@@ -1,6 +1,6 @@
 # DHMTZ Lab
 
-## Team Meeting 4 - May 3, 2025 (15:00–16:00)
+## Team Meeting 5 - May 3, 2025 (15:00–16:00)
 **Absent:** Everyone was present  
 **Scribe:** Tilun Meng
 
@@ -10,13 +10,13 @@ Stand-up meeting process:
 - The team worked together to deal with logical problems arising from interconnection and discussed some technical difficulties
 
 ## Agenda Items
-| Number | Item |
-|--------|------|
-| [01] | Personal development progress report |
-| [02] | Summarize the logic problems found when connecting the code and testing |
-| [03] | Assign the task of discovering logic problems |
-| [04] Discussed the solution to the problem of Firebase |
-| [05] | Proposed more detailed requirements for code testing |
+| Number                              | Item                                                                    |
+|-------------------------------------|-------------------------------------------------------------------------|
+| [01]                                | Personal development progress report                                    |
+| [02]                                | Summarize the logic problems found when connecting the code and testing |
+| [03]                                | Assign the task of discovering logic problems                           |
+| [04]                                | Discussed the solution to the problem of Firebase                       |
+| [05]                                | Proposed more detailed requirements for code testing                    |
 
 ## Meeting Minutes
 
