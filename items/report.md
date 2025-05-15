@@ -109,7 +109,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - [FB data connection and data structure]
     - [MainActivity connecting to other pages]
     - [Git Lab management]
-    - [code review] <br><br>
+    - [Code review] <br><br>
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
