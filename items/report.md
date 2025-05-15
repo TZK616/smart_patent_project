@@ -727,9 +727,18 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
     - *Number of test cases:* 1
     - *Code coverage:* 100%
-    - *Type of test:* Unit Test
-    - *Test descriptions:* Try to get user's information based on user's name, and check if the fetched information is correct.
+    - *Type of test:* Android Test
+    - *Test descriptions:* To get user's information based on user's name, and check if the fetched information is correct.
 
+4. Tests for [Transaction-Approval]
+    - *Code:* N/A (Tested Manually from Front-End)
+    - *Number of test cases:* 2
+    - *Code coverage:* 100%
+    - *Type of test:* Manual test
+    - *Test descriptions:*
+      - Case 1: Submit a patent request on an applicant account, then go to `History Patent Log` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
+        - 
+      - Case 2: Submit a patent request on an applicant account, then log out and login an approver account, go to `Pending Approval` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
 ...
 
 <br> <hr>
