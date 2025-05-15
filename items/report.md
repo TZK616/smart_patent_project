@@ -741,7 +741,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Mocking External Dependencies: Uses `Mockito` to mock the `Context` and `getString` method, ensuring the test remains isolated from Android resource files and system behavior. 
      - Exception Testing: Confirms that the factory fails fast and predictably when provided with an invalid LLM type by expecting an `IllegalArgumentException`.
      - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
-     ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
+    ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
 
 3. Tests for Firebase Connection
     - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
