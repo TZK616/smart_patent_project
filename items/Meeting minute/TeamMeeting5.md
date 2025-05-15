@@ -1,6 +1,6 @@
 # DHMTZ Lab
 
-## Team Meeting 4 - May 3, 2025 (15:00–16:00)
+## Team Meeting 5 - May 3, 2025 (15:00–16:00)
 **Absent:** Everyone was present  
 **Scribe:** Tilun Meng
 
