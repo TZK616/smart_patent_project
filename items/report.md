@@ -70,7 +70,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 1. **u7988619, Wenyu DAI**  I have 20% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - Feature [DataFiles], Custom Feature[FB-Persist], Custom Feature [Transaction-Approval]
+    - Key author for: Feature **[DataFiles]**, Custom Feature **[FB-Persist]**, and Custom Feature **[Transaction-Approval] (co-author Tilun Meng)**
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class FirebaseService:  [FirebaseService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebaseService.java?ref_type=heads)
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
@@ -113,7 +113,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature [LogIn], Custom Feature [FB-Auth], Surprise feature [LLM Integration]
+    - Key author for: Feature **[LogIn]**, Custom Feature **[FB-Auth]**, and Surprise feature **[LLM Integration]**
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
       - class ApplicantState: [ApplicantState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java?ref_type=heads)
@@ -163,7 +163,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
   
 3. **u7996236, Tilun MENG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature [LoadShowData], Feature [DataStream], Custom Feature [Transaction-Approval]
+    - Key author for: Feature **[LoadShowData]**, Feature **[DataStream]**, and Custom Feature **[Transaction-Approval] (co-author Wenyu Dai)**
         - class AVLNode: [AVLNode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads)
         - class AVLTree: [AVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads)
         - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
@@ -197,7 +197,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 4. **u7873868, Zikang TANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature [Search], Custom Feature [Search-Invalid], Custom Feature [Search-Filter]
+    - Key author for: Feature **[Search]**, Custom Feature **[Search-Invalid]**, and Custom Feature **[Search-Filter]**
         - class InvertedIndexAVLTree: [InvertedIndexAVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads)
         - class InvertedIndexLoader: [InvertedIndexLoader.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexLoader.java?ref_type=heads)
         - class InvertedIndexSaver: [InvertedIndexSaver.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexSaver.java?ref_type=heads)
@@ -224,7 +224,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature [UXUI], Feature [UIFeedback], Logics of Patent Detail page
+    - Key author for: Feature **[UXUI]**, Feature **[UIFeedback]**, and Logics of Patent Detail page
         - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class PatentActivity: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
