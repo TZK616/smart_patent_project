@@ -798,21 +798,21 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Type of test:* Unit Test
 
 9. Tests for User Class
-    - *Code:*[`UserTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads) for the [`User.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads), [`Patent.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
+    - *Code:* [`UserTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads) for the [`User.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads), [`Patent.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
     - * Number of test cases: 9
     - *Code coverage:*  Line coverage: 100%, Branch coverage: 100%
     - *Type of test:* Unit Test
 
 10. Tests for UserDAO Logic
-    - *Code:*[`UserDAOTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserDAOTest.java?ref_type=heads) for the [`UserDAO.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - *Code:* [`UserDAOTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserDAOTest.java?ref_type=heads) for the [`UserDAO.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - *Number of test cases:* 6
     - *Type of test:* Android Test
     - *Test descriptions:* To get user's information based on user's name, and check if the fetched information is correct.
 
 11. Tests Profile & Patent Log Display
-    - *Code:*[`UserProfile.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads), [`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
-    - *Number of test cases:* *Manual testing only*
-    - *ypes of tests created and descriptions:*
+    - *Code:* [`UserProfile.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads), [`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
+    - *Number of test cases: Manual testing only*
+    - *Types of tests created and descriptions:*
       - Profile Display Verification:** Confirmed that after login, the `UserProfile` screen correctly displays the current user's email and address as fetched from Firebase.
       - Patent History Listing:** Ensured the `UserPatentLog` activity loads all historical patents submitted by the current user, showing application ID, title, and status, with correct UI formatting handled by `PatentLogAdapter`.
       - Detailed Patent View and Withdraw Functionality:** Tapping on a submitted patent opens a detailed view where the `Withdraw` button is shown only for patents in `SUBMITTED` status. Confirmed visual accuracy and state-aware UI rendering.
@@ -824,8 +824,8 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
    </p>
 
 12. Tests for User Stream
-    - *Code:*[`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads), [`PeriodicExecutor.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PeriodicExecutor.java?ref_type=heads)
-    - *Number of test cases:* *Manual testing with auto-triggered behavior*
+    - *Code:* [`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads), [`PeriodicExecutor.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PeriodicExecutor.java?ref_type=heads)
+    - *Number of test cases: Manual testing with auto-triggered behavior*
     - *Types of tests created and descriptions:*
       - Approver Role Rendering:** Confirmed that approver account (`comp6442@anu.edu.au`) is correctly recognized and greeted with a personalized profile and Pending Approvals interface.
       - Auto-Submission Simulation:** Verified that `PeriodicExecutor` successfully injects a dummy `SUBMITTED` patent for the approver every 3 minutes, visible immediately on the approval list.
@@ -840,11 +840,11 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
 13. Tests for [Transaction-Approval]
     - *Code:* N/A (Tested Manually from Front-End)
     - *Number of test cases:* 2
-    - *Code coverage:* 100%
+    - *Code coverage:* Manual testing only
     - *Type of test:* Manual test
     - *Test descriptions:*
         - Case 1: Submit a patent request on an applicant account, then go to `History Patent Log` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
-          - 
+          
         - Case 2: Submit a patent request on an applicant account, then log out and login an approver account, go to `Pending Approval` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
           ...
 
