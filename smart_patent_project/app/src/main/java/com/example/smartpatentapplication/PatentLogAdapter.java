@@ -1,8 +1,7 @@
 package com.example.smartpatentapplication;
 
 /**
- * Main Activity
- * Creates clickable icon behaviors and loads user data after login.
+ * This class is used to bind the patent to the profile page in the expected way.
  *
  * @author Tilun Meng, Hannah Hu
  */

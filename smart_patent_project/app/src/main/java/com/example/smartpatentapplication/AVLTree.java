@@ -8,8 +8,8 @@ import java.util.List;
 /***
  * This class implements AVLtree that stores patent data
  * @author Tilun Meng
- * @version 1.0
- * @since 13 Apr
+ * @version 2.0
+ * @since 9 May
  */
 
 public class AVLTree {
