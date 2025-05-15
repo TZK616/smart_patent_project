@@ -740,24 +740,66 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Type of test:* Unit Test
     - *Test descriptions:* Try to get user's information based on user's name, and check if the fetched information is correct.
 
-4. Tests for AVL Tree Functionality
+4. Test for AVL Inverted-Index Core
+   - Code: [InvertedIndexAVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads)
+   - Test class: InvertedIndexAVLTreeTest.java
+   - *Number of test methods: 7*
+   - *Coverage achieved: 100 % lines, 89 % branches*
+   - *Types of tests created and descriptions:*
+     - All four AVL rotations (LL, LR, RL, RR) by constructing minimal counter-examples. 
+     - Duplicate‐keyword insertion and “keyword-not-found” paths. 
+     - Alphabetic ordering returned by getAllKeywords(). 
+     - Reflection is used to inspect the private root field to assert exact tree shape without exposing internals in production code.
+
+5. Test for Tokenizer & Parser
+   - Code: [QueryTokenizer.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryTokenizer.java?ref_type=heads), [QueryParser.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/QueryParser.java?ref_type=heads)
+   - Test class: QueryParserTest.java 
+   - *Number of test methods: 11*
+   - *Coverage achieved: 96 % lines, 94 % branches*
+   - *Types of tests created and descriptions:*
+     - Parsing of single years, year ranges, and natural-language phrases (“before 2020”, “from 2010 to 2020”). 
+     - Handling of stop-words and empty queries. 
+     - Sanitisation rules in QueryTokenizer (removal of punctuation, lower-casing).
+
+6. Test for End-to-End Patent Search
+   - Code: [PatentSearch.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentSearch.java?ref_type=heads) (uses [InvertedIndexAVLTree](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads), [SearchFilter](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/SearchFilter.java?ref_type=heads))
+   - Test class: PatentSearchSuiteTest.java 
+   - *Number of test methods: 7*
+   - *Coverage achieved: 100 % lines, 92 % branches*
+   - *Types of tests created and descriptions:*
+     - Relevance ranking based on term frequency (multi-keyword queries). 
+     - Levenshtein-distance spelling correction (suggestCorrections). 
+     - Filter combination logic and edge cases (empty filter list, null dates).
+
+7. Test for Firestore Integration
+   - Code: [InvertedIndexFirebaseUpdater.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexFirebaseUpdater.java?ref_type=heads), [InvertedIndexFirebaseLoader.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexFirebaseLoader.java?ref_type=heads)
+   - Test class: PatentSearchAndIndexProdTest.java 
+   - *Number of test methods: 2*
+   - *Coverage achieved: 68 % lines for the two Firebase helper classes*
+   - *Types of tests created and descriptions:*
+     - Live Firestore round-trip: write a temporary (keyword → patentID) mapping, load it back via the loader, and verify presence in the returned AVL tree. 
+     - Roll-back protocol: the original document (if any) is snap-shotted in @BeforeClass and restored (or deleted) in @AfterClass, limiting the test to two writes and leaving the production collection pristine. 
+     - A sanity check on PatentSearch is included to ensure the live-loaded index can be queried.
+
+...
+8. Tests for AVL Tree Functionality
     - *Code:* [`AVLTreeTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/AVLTreeTest.java?ref_type=heads) for the [`AVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads), [`AVLNode.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads), and [`Patent.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
     - *Number of test cases:* 10
     - *Code coverage:* Line coverage: 100%, Branch coverage: 91%
     - *Type of test:* Unit Test
 
-5. Tests for User Class
+9. Tests for User Class
     - *Code:*[`UserTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserTest.java?ref_type=heads) for the [`User.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/User.java?ref_type=heads), [`Patent.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
     - * Number of test cases: 9
     - *Code coverage:*  Line coverage: 100%, Branch coverage: 100%
     - *Type of test:* Unit Test
 
-6. Tests for UserDAO Logic
+10. Tests for UserDAO Logic
     - *Code:*[`UserDAOTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserDAOTest.java?ref_type=heads) for the [`UserDAO.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - *Number of test cases:* 6
     - *Type of test:* Android Test
 
-7. Tests Profile & Patent Log Display
+11. Tests Profile & Patent Log Display
     - *Code:*[`UserProfile.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads), [`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
     - *Number of test cases:* *Manual testing only*
     - *ypes of tests created and descriptions:*
@@ -771,8 +813,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
         <img src="media/_examples/DataShow_3.png" width="30%" />
    </p>
 
-
-8. Tests for User Stream
+12. Tests for User Stream
     - *Code:*[`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads), [`PeriodicExecutor.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PeriodicExecutor.java?ref_type=heads)
     - *Number of test cases:* *Manual testing with auto-triggered behavior*
     - *Types of tests created and descriptions:*
