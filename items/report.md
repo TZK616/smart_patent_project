@@ -70,7 +70,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 1. **u7988619, Wenyu DAI**  I have 20% contribution, as follows: <br>
   - **Code Contribution in the final App**
-    - Feature DataFiles, Extra Feature Transaction Approval, Extra Feature FB persistent data 
+    - Feature [DataFiles], Custom Feature[FB-Persist], Custom Feature [Transaction-Approval]
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class FirebaseService:  [FirebaseService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebaseService.java?ref_type=heads)
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
@@ -113,7 +113,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 2. **u7900816, Jingwen ZHANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB-Auth, Surprise feature: LLM Integration
+    - Feature [LogIn], Custom Feature [FB-Auth], Surprise feature [LLM Integration]
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
       - class ApplicantState: [ApplicantState.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/ApplicantState.java?ref_type=heads)
@@ -163,7 +163,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
   
 3. **u7996236, Tilun MENG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB Authority
+    - Feature [LoadShowData], Feature [DataStream], Custom Feature [Transaction-Approval]
         - class AVLNode: [AVLNode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads)
         - class AVLTree: [AVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads)
         - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
@@ -197,7 +197,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 4. **u7873868, Zikang TANG**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature Login, Extra Feature FB Authority
+    - Feature [Search], Custom Feature [Search-Invalid], Custom Feature [Search-Filter]
         - class InvertedIndexAVLTree: [InvertedIndexAVLTree.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexAVLTree.java?ref_type=heads)
         - class InvertedIndexLoader: [InvertedIndexLoader.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexLoader.java?ref_type=heads)
         - class InvertedIndexSaver: [InvertedIndexSaver.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/InvertedIndexSaver.java?ref_type=heads)
@@ -224,7 +224,7 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 5. **u6285151, Hannah HU**  I have 20% contribution, as follows: <br>
 - **Code Contribution in the final App**
-    - Feature UI, Feature toast error messages, Patent page
+    - Feature [UXUI], Feature [UIFeedback], Logics of Patent Detail page
         - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
         - class Patent: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
         - class PatentActivity: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
@@ -654,11 +654,11 @@ Implemented in the `QueryParser` class:
        - When no exact matches are found, the system computes Levenshtein distance between each query token and known indexed keywords. If similar words are found (distance ≤ 2), a suggested corrected query is shown to the user via `Toast`, improving usability in cases of typos or partial queries.
 
 4. [Search-Filter]. The app allows users to filter search results by start year and sort results by either time or relevance using UI controls. (easy)
-    * **Code:**
-        - `SearchFilter.java`: `setYears()`, `matches()`
-        - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
-    * **Description of your implementation:**  
-      Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
+   * **Code:**
+       - `SearchFilter.java`: `setYears()`, `matches()`
+       - `PatentSearchService.java`: UI filter logic using Spinner for year and sorting options
+   * **Description of your implementation:**  
+       - Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
 
 **Feature Category: Resource Management** <br>
 5. [Transaction-Approval]. Transaction approval. Transactions may require approval from a user. Your app may implement an approval mechanism where a user receives a notification to confirm or approve the transaction after a booking or a transaction is made. If the transfer is rejected or not approved for a long time (e.g., not approved within 24 hours), then the resource must be transferred back. (hard)
