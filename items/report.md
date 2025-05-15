@@ -76,6 +76,16 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
       - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+      - python script for data preparation:
+          - [prepare-patent-data.py](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/prepare-patent-data.py?ref_type=heads)
+      - json files:
+        - [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/user_data.json?ref_type=heads)
+        - [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/patent_data.json?ref_type=heads)
+      - javascript scripts to push local data to firebase:
+        - [import.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import.js?ref_type=heads)
+        - [importAuthData.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/importAuthData.js?ref_type=heads)
+        - [import_inverse_index.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import_inverse_index.js?ref_type=heads)
+* **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/) 
     - DAO Design Pattern 
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
@@ -430,7 +440,7 @@ Here is a partial (short) example for the subsection `Data Structures`:
     * *Reasons:*
       * Data can be accessed indirectly through the UserDAO.
       * This improves maintainability, enables easier testing, and allows changes to the data layer without affecting higher-level components.
-5. *DAO Design Pattern - FirebaseDAO*
+5. *DAO Design Pattern - FirebasePatentDAO*
    * *Objective: responsible for abstracting and encapsulating all access to patent-related information in database*
    * *Code Locations: defined in [Class FirebasePatentDAO](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebasePatentDAO.java)*
    * *Reasons:*
@@ -561,7 +571,7 @@ Implemented in the `QueryParser` class:
       * **Description of feature:**
       * When users open their personal patent pages, they can be automatically updated; in addition, they can participate in the simulated data flow during the approval process.
       * **Description of your implementation:**
-      * To implement automatic updates, the Handler starts a 3-minute timed task in onResume() to execute refreshPatentList(). After the task is completed, it schedules itself again and removes the task in onPause().
+      * To implement automatic updates, the Handler starts a **3-minute** timed task in onResume() to execute refreshPatentList(). After the task is completed, it schedules itself again and removes the task in onPause().
       * In order to realize data flow simulation, the PeriodicExecutor class is activated after login to continuously add fake pending patents for the approver.
 
 5. [Search]. The app supports user queries to search for patents using keywords and temporal expressions. Queries are interpreted via a formal grammar using a tokenizer and parser to extract keywords and year constraints. (medium)
@@ -650,7 +660,7 @@ Implemented in the `QueryParser` class:
     * **Description of your implementation:**  
       Users can choose a start year from a `Spinner` and the app will filter patents approved from that year up to the current year. Filtering is applied by `SearchFilter.matches()`. A second `Spinner` enables sorting either "bytime" (descending approval date) or "byrelevance" (based on keyword frequency using a priority queue). After you choose the year filter and the priority filter, you need to push the search button again to get the newest results. If you don't choose the two filter, we assume the results are of all time and listed by relevance. 
 
-**Feature Category: Resource Management**
+**Feature Category: Resource Management** <br>
 5. [Transaction-Approval]. Transaction approval. Transactions may require approval from a user. Your app may implement an approval mechanism where a user receives a notification to confirm or approve the transaction after a booking or a transaction is made. If the transfer is rejected or not approved for a long time (e.g., not approved within 24 hours), then the resource must be transferred back. (hard)
    * **Code:**
         - Updated `filterPatentsByUserFromFirebase()` in [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
@@ -781,7 +791,6 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Roll-back protocol: the original document (if any) is snap-shotted in @BeforeClass and restored (or deleted) in @AfterClass, limiting the test to two writes and leaving the production collection pristine. 
      - A sanity check on PatentSearch is included to ensure the live-loaded index can be queried.
 
-...
 8. Tests for AVL Tree Functionality
     - *Code:* [`AVLTreeTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/AVLTreeTest.java?ref_type=heads) for the [`AVLTree.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLTree.java?ref_type=heads), [`AVLNode.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/AVLNode.java?ref_type=heads), and [`Patent.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads)
     - *Number of test cases:* 10
@@ -798,6 +807,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Code:*[`UserDAOTest.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/UserDAOTest.java?ref_type=heads) for the [`UserDAO.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - *Number of test cases:* 6
     - *Type of test:* Android Test
+    - *Test descriptions:* To get user's information based on user's name, and check if the fetched information is correct.
 
 11. Tests Profile & Patent Log Display
     - *Code:*[`UserProfile.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads), [`UserPatentLog.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads), [`PatentLogAdapter.java`](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
@@ -827,6 +837,17 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
         <img src="media/_examples/DataStream_3.png" width="30%" />
   </p>
 
+13. Tests for [Transaction-Approval]
+    - *Code:* N/A (Tested Manually from Front-End)
+    - *Number of test cases:* 2
+    - *Code coverage:* 100%
+    - *Type of test:* Manual test
+    - *Test descriptions:*
+        - Case 1: Submit a patent request on an applicant account, then go to `History Patent Log` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
+          - 
+        - Case 2: Submit a patent request on an applicant account, then log out and login an approver account, go to `Pending Approval` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
+          ...
+
 <br> <hr>
 
 ## Summary of Known Errors and Bugs
@@ -840,8 +861,11 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *A space bar (' ') in the sign in email will crash the application.*
     - ... -->
 
-1. *Bug 1:*
+1. *Limitation 1:*
     - I wouldn’t call it a bug. It’s more of a limitation: our fuzzy search only matches tokens that differ by at most two characters.
+
+2. *Limitation 2:*
+    - We allow duplicated titles in patent, because in real-world dataset, this is allowed. However, in real-world dataset, they would use a `Detailed Description` column to distinguish the difference between patents that share the same name. But in our application, we removed the descriptions due to database storage limitation.
 
 <br> <hr>
 
