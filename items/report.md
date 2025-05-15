@@ -276,7 +276,11 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 *[What is your application, what does it do? Include photos or diagrams if necessary]*
 
-Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. The app offers the following key features:
+Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. 
+
+**In our application, we have two user roles: applicant and approver. We set comp2100@anu.edu.au as an applicant, and comp6442@anu.edu.au	as an approver.**
+
+The app offers the following key features:
 
 Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
 
