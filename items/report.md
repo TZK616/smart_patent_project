@@ -865,16 +865,11 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
     - *Coverage achieved: Manual testing only*
     - *Types of tests created and descriptions:*
         - Testing whether applicant is able to submit a patent application and then have the option to withdraw the application. Whether such information is reflected correctly in FB.
+          - ![patent-activity-applicant-submit.png](media%2FScreenshots%2Fpatent-activity-applicant-submit.png)
+          - ![patent-activity-applicant-withdraw.png](media%2FScreenshots%2Fpatent-activity-applicant-withdraw.png)
         - Testing whether the assigned approver is able to consider the application by either approving or rejecting it. Whether such information is reflected correctly in FB.
-        - ![patent_loggedin.png](media%2FScreenshots%2Fpatent_loggedin.png)
-        - ![patent_register.png](media%2FScreenshots%2Fpatent_register.png)
-        - ![patent_applied.png](media%2FScreenshots%2Fpatent_applied.png)
-        - ![patent_withdrawn.png](media%2FScreenshots%2Fpatent_withdrawn.png)
-        - ![patent_approver.png](media%2FScreenshots%2Fpatent_approver.png)
-        - ![patent_approved.png](media%2FScreenshots%2Fpatent_approved.png)
-        - ![patent_approved_FB.png](media%2FScreenshots%2Fpatent_approved_FB.png)
-        - ![patent_rejected.png](media%2FScreenshots%2Fpatent_rejected.png)
-        - ![patent_rejected_FB.png](media%2FScreenshots%2Fpatent_rejected_FB.png)
+          - ![patent-activity-applicant-approve.png](media%2FScreenshots%2Fpatent-activity-applicant-approve.png)
+          - ![patent-activity-applicant-reject.png](media%2FScreenshots%2Fpatent-activity-applicant-reject.png)
 
 <br> <hr>
 
