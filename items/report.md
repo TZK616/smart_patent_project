@@ -73,10 +73,13 @@ Note that the core criteria of contribution is based on `code contribution` (the
     - Key author for: Feature **[DataFiles]**, Custom Feature **[FB-Persist]**, and Custom Feature **[Transaction-Approval] (co-author Tilun Meng)**
       - class MainActivity: [MainActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/MainActivity.java?ref_type=heads)
       - class FirebaseService:  [FirebaseService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/FirebaseService.java?ref_type=heads)
+      - class LogInActivity: [LogInActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LogInActivity.java?ref_type=heads)
+      - class PatentCardAdapter: [PatentCardAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentCardAdapter.java?ref_type=heads)
+      - class PatentLogAdapter: [PatentLogAdapter.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentLogAdapter.java?ref_type=heads)
+      - class PatentSearchService: [PatentSearchService.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentSearchService.java?ref_type=heads)
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
       - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
-
     - DAO Design Pattern 
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
