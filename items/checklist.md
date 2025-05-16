@@ -12,7 +12,7 @@ The following markdown document is a checklist of items you **should** complete 
 - [X] All Team Meeting Minutes (at least 4, with links in the report). 
 - [ ] Create ONE video named  `features.mp4` that demonstrates each implemented feature (basic + custom features), in the same order as listed in the report (and a general overview too, is time permits). Max. 4 minutes.
 - [X] A working standalone **APK** that can be loaded and execute correctly on an AVD (see [demo video](https://gitlab.cecs.anu.edu.au/comp2100/student-resources/comp2100-lab-videos/-/blob/main/gp-resources/GPAPKGenerationGuide.mp4?ref_type=heads)).
-- [ ] **Report**: Completed the markdown report document titled [report.md](report.md).
+- [X] **Report**: Completed the markdown report document titled [report.md](report.md).
 - [X] **Statement of Originality**: All members have read and signed the [statement of originality](statement-of-originality.yml). Failure to do so will result in zero marks.
 - [X] All external code, assets or help received outside the group is documented in the [statement of originality](statement-of-originality.yml) and relevant parts in the code.
 
@@ -35,7 +35,7 @@ in the templates for both report and meeting minutes before submitting.
 
 ## Individual Reflections
 Please note that each member must complete their individual submissions for the following items on Wattle (same due date as the project submission).
-- [ ] All members have submitted their peer- and self-evaluation and individual reflection as instructed on Wattle.
+- [X] All members have submitted their peer- and self-evaluation and individual reflection as instructed on Wattle.
 
 ## Helpful (Optional)
 The following are some optional items that are conducive to your final marks. These are not necessary for your final submission but will assist in achieving a higher overall mark. Feel free to add additional items here for your own team to keep track of!
