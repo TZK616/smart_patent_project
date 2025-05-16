@@ -734,7 +734,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Role-based Behavioral Tests: `UserSessionTest` simulates different user roles—applicant, approver, and guest—to verify logical behavior for request, withdraw, approve, and reject operations.
      - Factory Pattern Testing: `UserStateFactoryTest` validates whether the factory method correctly returns the corresponding state class (`GuestState`, `ApplicantState`, or `ApproverState`) based on the user's role.
      - UI Testing: Manual UI testing was conducted on the login screen by simulating different input scenarios, including empty username or password fields, and incorrect username or password combinations. Each case was verified to ensure the application responded appropriately—for example, displaying error messages or preventing login—thus confirming that the UI behavior aligns with the expected user experience and validation rules.
-       ![login_test.png](media/_examples/login_test.png)
+     ![login_test.png](media/_examples/login_test.png)
 
 2. Tests for LLM Integration
    - Code: [LLMFactoryTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/test/java/com/example/smartpatentapplication/LLMFactoryTest.java?ref_type=heads) for the [LLMFactory.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMFactory.java?ref_type=heads),[BaseLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/BaseLLM.java?ref_type=heads),[LLMCallback.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/LLMCallback.java?ref_type=heads),[GeminiLLM.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/GeminiLLM.java?ref_type=heads)
@@ -745,7 +745,7 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
      - Mocking External Dependencies: Uses `Mockito` to mock the `Context` and `getString` method, ensuring the test remains isolated from Android resource files and system behavior. 
      - Exception Testing: Confirms that the factory fails fast and predictably when provided with an invalid LLM type by expecting an `IllegalArgumentException`.
      - UI Testing: Manual UI testing was conducted on the AI Assistant interface to verify Gemini model integration. The tests confirmed that user queries receive valid responses, answers are properly displayed, and clicking preset questions correctly fills the input field for submission.
-       ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
+    ![ai_assistant_test.png](media/_examples/ai_assistant_test.png)
 
 3. Tests for Firebase Connection
     - *Code:* [FirebaseServiceTest.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/androidTest/java/com/example/smartpatentapplication/FirebaseServiceTest.java)
@@ -852,6 +852,28 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
         - Case 2: Submit a patent request on an applicant account, then log out and login an approver account, go to `Pending Approval` page, wait and see if this patent's status will be automatically set from `Submitted` to `Rejected` after 15 minutes.
           ![auto-rejection-screenshot2.png](media/Screenshots/auto-rejection-screenshot2.png)
           ![auto-rejection-screenshot3.png](media/Screenshots/auto-rejection-screenshot3.png)
+
+14. Test for Patent
+    - Code: [Patent.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/Patent.java?ref_type=heads), [PatentFormMode.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentFormMode.java?ref_type=heads)
+    - Test class: PatentTest.java
+    - *Number of test methods: 23*
+    - *Coverage achieved: 98 % lines, 96 % methods*
+    - *Types of tests created and descriptions:*
+        - Testing whether applicant is able to submit a patent application and then have the option to withdraw the application.
+        - Testing whether the assigned approver is able to consider the application by either approving or rejecting it.
+
+15. Test for PatentActivity
+    - Code: [PatentActivity.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/PatentActivity.java?ref_type=heads)
+    - Test class: manual test
+    - *Number of test methods: N/A, manual test*
+    - *Coverage achieved: Manual testing only*
+    - *Types of tests created and descriptions:*
+        - Testing whether applicant is able to submit a patent application and then have the option to withdraw the application. Whether such information is reflected correctly in FB.
+          - ![patent-activity-applicant-submit.png](media%2FScreenshots%2Fpatent-activity-applicant-submit.png)
+          - ![patent-activity-applicant-withdraw.png](media%2FScreenshots%2Fpatent-activity-applicant-withdraw.png)
+        - Testing whether the assigned approver is able to consider the application by either approving or rejecting it. Whether such information is reflected correctly in FB.
+          - ![patent-activity-applicant-approve.png](media%2FScreenshots%2Fpatent-activity-applicant-approve.png)
+          - ![patent-activity-applicant-reject.png](media%2FScreenshots%2Fpatent-activity-applicant-reject.png)
 
 <br> <hr>
 
