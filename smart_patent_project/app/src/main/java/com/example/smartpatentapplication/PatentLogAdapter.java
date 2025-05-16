@@ -78,8 +78,10 @@ public class PatentLogAdapter extends RecyclerView.Adapter<PatentLogAdapter.View
             if (currentUser != null && currentUser.getUsername().equals(patentDetail.getApplicant().getUsername())) {
                 if (patentDetail.isEditableBy(currentUser)) {
                     mode = PatentFormMode.EDITABLE_VIEW;
-                } else {
+                } else if (patentDetail.getPatentStatus().equals(PatentStatus.SUBMITTED.toString())) {
                     mode = PatentFormMode.SUBMITTED_VIEW;
+                } else {
+                    mode = PatentFormMode.PUBLIC_VIEW;
                 }
             } else if (patentDetail.canApprove(currentUser)) {
                 mode = PatentFormMode.APPROVER_VIEW;
