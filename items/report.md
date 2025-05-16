@@ -874,8 +874,8 @@ In `LLMFactory`, `API_URL` is retrieved from `res/values/strings.xml using conte
           - ![patent-activity-applicant-submit.png](media%2FScreenshots%2Fpatent-activity-applicant-submit.png)
           - ![patent-activity-applicant-withdraw.png](media%2FScreenshots%2Fpatent-activity-applicant-withdraw.png)
         - Testing whether the assigned approver is able to consider the application by either approving or rejecting it. Whether such information is reflected correctly in FB.
-          - ![patent-activity-applicant-approve.png](media%2FScreenshots%2Fpatent-activity-applicant-approve.png)
-          - ![patent-activity-applicant-reject.png](media%2FScreenshots%2Fpatent-activity-applicant-reject.png)
+          - ![patent-activity-approver-approve.png](media%2FScreenshots%2Fpatent-activity-approver-approve.png)
+          - ![patent-activity-approver-reject.png](media%2FScreenshots%2Fpatent-activity-approver-reject.png)
 
 <br> <hr>
 
