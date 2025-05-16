@@ -4,7 +4,7 @@ import java.util.List;
 /**
  * ParsedQuery.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class represents a structured query parsed from a user's input string.
  * It contains a list of keywords to search, and optional year range filters (startYear, endYear).

@@ -3,7 +3,7 @@ package com.example.smartpatentapplication;
 /**
  * This class is used to bind the patent to the profile page in the expected way.
  *
- * @author Tilun Meng, Hannah Hu
+ * @author Tilun Meng, Hannah Hu, Wenyu Dai
  */
 
 import android.content.Context;

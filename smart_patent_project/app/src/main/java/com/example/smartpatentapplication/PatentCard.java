@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * PatentCard.java
+ *
+ * This class prepares information for each patent in search service
+ * @Author: Hannah Hu, Zikang Tang
+ */
+
 import java.util.Date;
 
 public class PatentCard {

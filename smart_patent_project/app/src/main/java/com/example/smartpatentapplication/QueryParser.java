@@ -1,7 +1,7 @@
 /**
  * QueryParser.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class parses a list of input tokens into a structured ParsedQuery object.
  * It extracts relevant search keywords while identifying possible date ranges

@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * InvertedIndexFirebaseLoader.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class is responsible for loading an inverted index (AVL tree) structure from a Firebase Firestore collection.
  * The collection "inverted_index" stores keywords as document IDs and a list of associated patent IDs as field "doc_ids".

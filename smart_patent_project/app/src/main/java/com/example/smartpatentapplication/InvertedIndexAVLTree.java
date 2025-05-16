@@ -9,7 +9,7 @@ import java.util.Set;
 /**
  * InvertedIndexAVLTree.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class implements an AVL Tree as an inverted index to store keywords and their associated patent IDs.
  * Each keyword is mapped to a set of patent IDs. The AVL Tree structure keeps the tree balanced for efficient

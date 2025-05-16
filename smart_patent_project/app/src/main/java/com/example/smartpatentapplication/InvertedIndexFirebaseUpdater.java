@@ -12,7 +12,7 @@ import java.util.Map;
 /**
  * InvertedIndexFirebaseUpdater.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class provides a utility to update the inverted index stored in Firebase Firestore.
  * Specifically, it adds a (keyword, patentId) association to the "inverted_index" collection.

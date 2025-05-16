@@ -20,7 +20,8 @@ import java.util.List;
  * @author Jingwen Zhang
  *
  * getLoggedInUsername(), updateUserPatent(Patent p), update(), setPElist(List<Patent> PElist),getPElist()
- * addPatent(Patent p) @author: Tilun Meng
+ * addPatent(Patent p)
+ * @author: Tilun Meng
  */
 public class UserSession {
     UserState userState;

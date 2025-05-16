@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * PatentCardAdapter.java
+ *
+ * This class prepares all the information for patent search service
+ * @Author: Wenyu Dai, Hannah Hu, Zikang Tang
+ */
+
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
