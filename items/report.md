@@ -32,7 +32,7 @@ Note that you should have removed ALL TEMPLATE/INSTRUCTION textes in your submis
 
 *Instruction: please place the CORRECT link to your firebase repository here (with comp21006442@gmail.com added as an Editor)*
 
-- Firebase Repository Link: <[insert-link-to-firebase-repository](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
+- Firebase Repository Link: <[smart-patent-application-firebase-link](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data)>
    - Confirm: [X] I have already added comp21006442@gmail.com as a Editor to the Firebase project prior to due date.
 - Two user accounts for markers' access are usable on the app's APK (do not change the username and password unless there are exceptional circumstances. Note that they are not real e-mail addresses in use):
    - Username: comp2100@anu.edu.au	Password: comp2100 [x]
@@ -77,7 +77,6 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
 
-* **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/) 
     - DAO Design Pattern 
       -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
     - Any other contribution in the code, including UI and data files
