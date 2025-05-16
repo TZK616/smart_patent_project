@@ -10,7 +10,7 @@ The following markdown document is a checklist of items you **should** complete 
 ## Documents (all non-android files) located in a folder named `items`
 - [X] A conflict resolution protocol is documented and well-defined.
 - [X] All Team Meeting Minutes (at least 4, with links in the report). 
-- [ ] Create ONE video named  `features.mp4` that demonstrates each implemented feature (basic + custom features), in the same order as listed in the report (and a general overview too, is time permits). Max. 4 minutes.
+- [X] Create ONE video named  `features.mp4` that demonstrates each implemented feature (basic + custom features), in the same order as listed in the report (and a general overview too, is time permits). Max. 4 minutes.
 - [X] A working standalone **APK** that can be loaded and execute correctly on an AVD (see [demo video](https://gitlab.cecs.anu.edu.au/comp2100/student-resources/comp2100-lab-videos/-/blob/main/gp-resources/GPAPKGenerationGuide.mp4?ref_type=heads)).
 - [X] **Report**: Completed the markdown report document titled [report.md](report.md).
 - [X] **Statement of Originality**: All members have read and signed the [statement of originality](statement-of-originality.yml). Failure to do so will result in zero marks.
