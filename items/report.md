@@ -278,17 +278,17 @@ Note that the core criteria of contribution is based on `code contribution` (the
 
 Smart Patent Application is an all-in-one Android platform designed to help users to search, register, and manage patents efficiently. 
 
-**In our application, we have two user roles: applicant and approver. We set comp2100@anu.edu.au as an applicant, and comp6442@anu.edu.au	as an approver.**
+**In our application, we have three user roles: Guest, Applicant, and Approver. We set comp2100@anu.edu.au as an applicant, and comp6442@anu.edu.au as an approver.**
 
 The app offers the following key features:
 
-Patent Search: Users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
+Patent Search: All users can perform keyword-based and filterable patent searches using an intelligent inverted index structure for fast and relevant results.
 
-AI Assistant: Users can ask AI assistant some question about patents.
+AI Assistant: All users can ask AI assistant some question about patents.
 
-Patent Registration: Signed up users (such as lawyers and general users) can submit new patent applications through a guided form.
+Patent Registration: Applicants (such as lawyers and general users) can submit new patent applications through a guided form.
 
-Patent Management: Users can view or withdraw their submitted patent applications, depending on their role and permissions.
+Patent Management: Applicants can view or withdraw their submitted patent applications. Approvers can approve or reject applicants' requests.
 
 Login-Based Access Control: Sensitive features like registering patent and managing patent are only available after secure login, while patent search is available to anyone including guest users.
 
