@@ -76,6 +76,11 @@ Note that the core criteria of contribution is based on `code contribution` (the
       - class UserPatentLog: [UserPatentLog.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserPatentLog.java?ref_type=heads)
       - class UserProfile: [UserProfile.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserProfile.java?ref_type=heads)
       - class UserSession: [UserSession.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserSession.java?ref_type=heads)
+
+* **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/) 
+    - DAO Design Pattern 
+      -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
+    - Any other contribution in the code, including UI and data files
       - python script for data preparation:
           - [prepare-patent-data.py](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/prepare-patent-data.py?ref_type=heads)
       - json files:
@@ -85,18 +90,13 @@ Note that the core criteria of contribution is based on `code contribution` (the
         - [import.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import.js?ref_type=heads)
         - [importAuthData.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/importAuthData.js?ref_type=heads)
         - [import_inverse_index.js](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/items/firebase/import_inverse_index.js?ref_type=heads)
-* **Link to the Firebase repo:** [Firebase_Repo](https://console.firebase.google.com/project/smart-patent-application/firestore/databases/-default-/data/) 
-    - DAO Design Pattern 
-      -  class UserDAO: [UserDAO.java](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/java/com/example/smartpatentapplication/UserDAO.java?ref_type=heads)
-    - Any other contribution in the code, including UI and data files
-      - class user_data: [user_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/assets/user_data.json?ref_type=heads)
-      - class patent_data: [patent_data.json](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/assets/patent_data.json?ref_type=heads)
-      - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
-      - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
-      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
-      - class activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
-      - class activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
-      - class activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
+      - xml interfaces:
+        - activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_profile.xml?ref_type=heads)
+        - activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_applicant_patent_log.xml?ref_type=heads)
+        - activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout/activity_main.xml?ref_type=heads)
+        - activity_applicant_profile: [activity_applicant_profile.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_profile.xml?ref_type=heads)
+        - activity_applicant_patent_log: [activity_applicant_patent_log.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_applicant_patent_log.xml?ref_type=heads)
+        - activity_main: [activity_main.xml](https://gitlab.cecs.anu.edu.au/u7988619/gp-25s1/-/blob/main/smart_patent_project/app/src/main/res/layout-land/activity_main.xml?ref_type=heads)<br><br>
 
   - **Code and App Design** 
     - [DAO design pattern, FB data structures, FB persistent data, JSON data preparation]
