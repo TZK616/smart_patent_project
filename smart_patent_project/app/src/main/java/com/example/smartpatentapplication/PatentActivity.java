@@ -192,7 +192,13 @@ public class PatentActivity extends AppCompatActivity {
         submitBtn.setOnClickListener(v -> {
             String title = titleInput.getText().toString().trim();
             if (title.isEmpty()) {
-                Toast.makeText(this, "Please input title", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Please enter a title", Toast.LENGTH_SHORT).show();
+                return;
+            } else if (title.length() > 255) {
+                Toast.makeText(this, "Title must not exceed 255 characters", Toast.LENGTH_SHORT).show();
+                return;
+            } else if (!title.matches("^[a-zA-Z0-9\\-\\s]+$")) {
+                Toast.makeText(this, "Only English letters, digits, spaces, and hyphens are allowed", Toast.LENGTH_SHORT).show();
                 return;
             }
             currentPatent = new Patent(title, currentUser);
