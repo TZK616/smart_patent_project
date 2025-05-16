@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * FirebasePatentDAO.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class provides methods for accessing and modifying patent data
  * stored in a Firebase Firestore database. It supports querying patents

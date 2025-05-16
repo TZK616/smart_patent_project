@@ -1,9 +1,6 @@
 package com.example.smartpatentapplication;
 
-import android.content.Context;
-
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +9,7 @@ import java.util.Set;
 /**
  * PatentSearch.java
  *
- * Author: Zikang Tang (u7873868)
+ * @Author: Zikang Tang (u7873868)
  *
  * This class handles keyword-based search and token correction in a patent retrieval system.
  * It leverages an InvertedIndexAVLTree to support efficient search of patents by keywords,
