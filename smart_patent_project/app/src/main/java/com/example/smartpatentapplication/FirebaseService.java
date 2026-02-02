@@ -1,14 +1,12 @@
 package com.example.smartpatentapplication;
 
-import android.util.Log;
+/**
+ * Creates a service to connect with firebase.
+ *
+ * @author Wenyu Dai
+ */
 
-import androidx.annotation.NonNull;
-
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.FirebaseFirestoreSettings;
-
-import java.util.List;
 
 public class FirebaseService {
 
@@ -20,17 +18,15 @@ public class FirebaseService {
         db = FirebaseFirestore.getInstance();
     }
 
-    // singleton
+    /**
+     * Uses singleton to prevent multi-connections to the firebase
+     * @return FirebaseService
+     */
     public static synchronized FirebaseService getInstance() {
         if (instance == null) {
             instance = new FirebaseService();
         }
         return instance;
-    }
-
-    // for async functions
-    public interface FirestoreCallback<T> {
-        void onCallback(T result);
     }
 
     public FirebaseFirestore getDb() {

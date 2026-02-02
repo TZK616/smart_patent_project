@@ -1,6 +1,21 @@
 package com.example.smartpatentapplication;
 
-import static android.text.util.Rfc822Tokenizer.tokenize;
+/**
+ * PatentSearchService.java
+ *
+ * @Author: Zikang Tang (u7873868), Wenyu Dai (u7988619)
+ *
+ * This class defines an Android Activity that serves as the frontend interface for patent searching.
+ * Users can input keywords, apply filters (e.g., publication year), choose sorting methods,
+ * and receive suggestions if no matches are found.
+ *
+ * Features:
+ * - Loads an inverted index tree from memory.
+ * - Tokenizes and parses user queries.
+ * - Filters and sorts search results from Firebase.
+ * - Supports fuzzy search with spelling correction (Levenshtein distance).
+ * - Displays patent results via a RecyclerView with custom cards.
+ */
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -27,7 +42,6 @@ import com.google.firebase.firestore.Query;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
-import java.util.Map;
 
 public class PatentSearchService extends AppCompatActivity {
 
@@ -78,9 +92,9 @@ public class PatentSearchService extends AppCompatActivity {
 
 
         TextInputEditText queryInput = findViewById(R.id.textInputEditText);
-        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "bytime" or "byrelevance"
+        Spinner spinnerSort = findViewById(R.id.spinner);         // sort: "By Time" or "By Relevance"
 
-        String[] sortOptions = {"bytime", "byrelevance"};
+        String[] sortOptions = {"By Time", "By Relevance"};
         ArrayAdapter<String> sortAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, sortOptions);
         sortAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinnerSort.setAdapter(sortAdapter);
@@ -113,6 +127,13 @@ public class PatentSearchService extends AppCompatActivity {
             String rawQuery = queryInput.getText().toString().trim();
             Log.d("PatentSearch", "Raw query: " + rawQuery);
 
+            if (rawQuery.isEmpty()) {
+                cards.clear();
+                adapter.notifyDataSetChanged();
+                Toast.makeText(this, "Please enter the key words before searching", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
             // tokenize + parse
             List<String> tokens = queryTokenizer.tokenize(rawQuery);
             Log.d("PatentSearch", "Tokens: " + tokens);
@@ -131,7 +152,7 @@ public class PatentSearchService extends AppCompatActivity {
             }
 
             // get sort way
-            String sortType = spinnerSort.getSelectedItem().toString();  // "bytime" or "byrelevance"
+            String sortType = spinnerSort.getSelectedItem().toString();  // "By Time" or "By Relevance"
 
             // build SearchFilter
             SearchFilter filter = new SearchFilter();
@@ -167,8 +188,13 @@ public class PatentSearchService extends AppCompatActivity {
                 if (!suggestions.isEmpty()) {
                     String suggestedQuery = String.join(" ", suggestions);
                     Toast.makeText(this, "No results. Did you mean: " + suggestedQuery + "?", Toast.LENGTH_LONG).show();
+                    List<String> fuzzyTokens = queryTokenizer.tokenize(suggestedQuery);
+                    ParsedQuery fuzzyParsedQuery = queryParser.parse(fuzzyTokens);
+                    List<String> fuzzyMatchedIds = patentSearch.searchForIds(fuzzyParsedQuery, filter, sortType);
+                    Log.d("PatentSearch", "Fuzzy matched patent IDs: " + fuzzyMatchedIds);
+                    matchedIds = fuzzyMatchedIds;  
                 } else {
-                    Toast.makeText(this, "No matching patents found", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "No matching patents found even with Fuzzy search", Toast.LENGTH_SHORT).show();
                 }
             }
 
@@ -183,7 +209,7 @@ public class PatentSearchService extends AppCompatActivity {
                 }
 
                 // sort
-                if ("bytime".equalsIgnoreCase(sortType)) {
+                if ("By Time".equalsIgnoreCase(sortType)) {
                     filtered.sort((a, b) -> b.getApproveDate().compareTo(a.getApproveDate())); // by time dsc
                 }
 
@@ -192,7 +218,9 @@ public class PatentSearchService extends AppCompatActivity {
                     cards.add(new PatentCard(
                             p.getTitle(),
                             p.getApplicateNumber(),
-                            p.getApplicant().getUsername()
+                            p.getApplicant().getUsername(),
+                            p.getApproveDate()
+
                     ));
                 }
                 Log.d("PatentSearch", "Total cards in list: " + cards.size());
@@ -216,7 +244,8 @@ public class PatentSearchService extends AppCompatActivity {
                             initialCards.add(new PatentCard(
                                     p.getTitle(),
                                     p.getApplicateNumber(),
-                                    p.getApplicant().getUsername()
+                                    p.getApplicant().getUsername(),
+                                    p.getApproveDate()
                             ));
                         }
                     }

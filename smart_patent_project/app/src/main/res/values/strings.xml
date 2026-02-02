@@ -2,4 +2,5 @@
     <string name="app_name">SmartPatentApplication</string>
     <string name="title_activity_applicate_profile">ApplicateProfile</string>
     <string name="title_activity_patent_search_service">Patent Search</string>
+    <string name="gemini_url">https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=AIzaSyDtbSt8210TN_yn3nmO_Yd9z3fI-qU5v1o</string>
 </resources>

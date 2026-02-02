@@ -1,3 +1,9 @@
+/**
+ * Import local json file to database.
+ *
+ * @author Wenyu Dai
+ */
+
 const admin = require('firebase-admin');
 const fs = require('fs');
 

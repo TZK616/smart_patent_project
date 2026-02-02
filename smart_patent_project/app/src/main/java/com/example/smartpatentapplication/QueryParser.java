@@ -1,3 +1,12 @@
+/**
+ * QueryParser.java
+ *
+ * @Author: Zikang Tang (u7873868)
+ *
+ * This class parses a list of input tokens into a structured ParsedQuery object.
+ * It extracts relevant search keywords while identifying possible date ranges
+ * (e.g., "after 2010", "2005-2015", "from 2010 to 2020") from user queries.
+ */
 package com.example.smartpatentapplication;
 
 import java.util.ArrayList;
@@ -11,6 +20,12 @@ public class QueryParser {
             "the", "a", "an", "of", "in", "on", "at", "by", "for", "and", "or", "but", "to", "with",
             "before", "after", "from", "since", "until", "in"
     ));
+    /**
+     * Parses a list of query tokens into a ParsedQuery object, including keyword and year range.
+     *
+     * @param tokens  A list of words extracted from raw query input.
+     * @return A ParsedQuery object containing search keywords and optional start/end years.
+     */
     public ParsedQuery parse(List<String> tokens) {
         List<String> keywords = new ArrayList<>();
         Integer startYear = null;

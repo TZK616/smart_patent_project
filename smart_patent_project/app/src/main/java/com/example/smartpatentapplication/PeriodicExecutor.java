@@ -5,10 +5,15 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
+/**
+ * Script to implement Data Stream
+ *
+ * @author Tilun Meng
+ */
 public class PeriodicExecutor {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final long intervalMillis =   30 * 1000 ;                // 3 * 60 * 1000;
+    private final long intervalMillis = 3* 60 * 1000;                // 3 * 60 * 1000;
     private int currentRound = 0;
     private final int maxRounds = 10;
     private boolean isRunning = false;
@@ -18,9 +23,9 @@ public class PeriodicExecutor {
     public PeriodicExecutor(Context context) {
         this.context = context.getApplicationContext();
     }
-    private UserSession userSession ;
-    private User currentUser ;
-    private Patent p ;
+    private UserSession userSession;
+    private User currentUser;
+    private Patent p;
 
 
 
@@ -40,9 +45,10 @@ public class PeriodicExecutor {
         userSession = UserSession.getInstance(context);
         currentUser = new User("Group6@anu.edu.au",UserRole.APPLICANT) ;
 
+        Log.d("UserPatentLog", "---user----: " + userSession.user.username);
 
         String[] titles = {
-                "anuPatent test", "Wamburun Hall", "Yukeembruk Village",
+                "Patent for Data Stream Presentation Start", "Wamburun Hall", "Yukeembruk Village",
                 "Davey Lodge", "Lena Karmel Lodge", "Kinloch Lodge",
                 "Bruce Hall", "John XXIII college", "ysuite", "academia house"
         };
@@ -51,11 +57,11 @@ public class PeriodicExecutor {
             String title = titles[currentRound];
             p = new Patent(title, currentUser);
             p.submit();
-            userSession.updateUserPatent(p);
-            Log.d("PeriodicExecutor", "Round " + currentRound + ": inserted patent - " + title);
+
+            userSession.addPatent(p);
+            currentRound++;
         }
 
-        currentRound++;
         handler.postDelayed(this::executeNext, intervalMillis);
     }
 

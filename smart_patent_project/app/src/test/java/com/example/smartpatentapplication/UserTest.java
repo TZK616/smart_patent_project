@@ -1,72 +1,98 @@
 package com.example.smartpatentapplication;
-
-import android.graphics.Bitmap;
-import android.graphics.Bitmap.Config;
-
 import org.junit.Before;
 import org.junit.Test;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 import static org.junit.Assert.*;
 
 public class UserTest {
 
     private User user;
+    private User otherUser;
+    private Patent samplePatent;
 
     @Before
-    public void setUp() {
-        user = new User();
-        user.setUsername("alice@example.com");
-        user.setPassword("123456");
-        user.setRole(UserRole.APPLICANT);
-        user.setAddress("Sydney");
-        user.setCaseSeqs(new AVLTree());
+    public void setUp() throws Exception {
+        user = new User("user1@anu.edu.au", UserRole.APPLICANT);
+        otherUser = new User("user2@anu.edu.au", UserRole.APPROVER);
 
-
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date date = sdf.parse("2023-01-01");
+        String appNo = new SimpleDateFormat("yyyyMMddHHmmss").format(date);
+        samplePatent = new Patent("Sample", user, appNo, date, date, PatentStatus.SUBMITTED);
     }
-
     @Test
-    public void testUsernameAndPassword() {
-        assertEquals("alice@example.com", user.getUsername());
-        assertEquals("123456", user.getPassword());
-    }
-
-    @Test
-    public void testRoleAndAddress() {
-        assertEquals(UserRole.APPLICANT, user.getRole());
-        assertEquals("Sydney", user.getAddress());
-    }
-
-
-    @Test
-    public void testCaseSeqsEmpty() {
+    public void testInsertPatentToUserCreatesTree() {
+        assertNull(user.getCaseSeqs());
+        user.insertPatentToUser(samplePatent);
         assertNotNull(user.getCaseSeqs());
-        assertTrue(user.getCaseSeqs().inOrder(user.getCaseSeqs().root).isEmpty());
+        assertEquals(1, user.getCaseSeqs().inOrder().size());
     }
+    @Test
+    public void testInsertPatentToUserAppendsToExistingTree() throws Exception {
+        user.insertPatentToUser(samplePatent);
 
+        Patent p2 = new Patent("Another", user,
+                "20240101010101",
+                new SimpleDateFormat("yyyyMMddHHmmss").parse("20240101010101"),
+                new Date(),
+                PatentStatus.APPROVED);
+
+        user.insertPatentToUser(p2);
+
+        assertEquals(2, user.getCaseSeqs().inOrder().size());
+    }
     @Test
     public void testEqualsSameUsernameAndRole() {
-        User another = new User("alice@example.com", UserRole.APPLICANT);
-        assertTrue(user.equals(another));
+        User u1 = new User("abc@anu.edu.au", UserRole.APPLICANT);
+        User u2 = new User("abc@anu.edu.au", UserRole.APPLICANT);
+        assertTrue(u1.equals(u2));
     }
-
     @Test
     public void testEqualsDifferentUsername() {
-        User another = new User("bob@example.com", UserRole.APPLICANT);
-        assertFalse(user.equals(another));
+        assertFalse(user.equals(otherUser));
     }
-
-    @Test
-    public void testEqualsNullCases() {
-        User another = new User(null, UserRole.APPLICANT);
-        assertFalse(user.equals(another));
-
-        user.setUsername(null);
-        assertFalse(user.equals(new User("alice@example.com", UserRole.APPLICANT)));
-    }
-
     @Test
     public void testEqualsDifferentRole() {
-        User approver = new User("alice@example.com", UserRole.APPROVER);
-        assertFalse(user.equals(approver));
+        User diffRole = new User("user1@anu.edu.au", UserRole.APPROVER);
+        assertFalse(user.equals(diffRole));
+    }
+    @Test
+    public void testEqualsAgainstNullAndDifferentClass() {
+        assertFalse(user.equals(null));
+        assertFalse(user.equals("not a user"));
+    }
+    @Test
+    public void testEqualsWhenUsernameIsNull() {
+        User nullUser1 = new User();
+        User nullUser2 = new User();
+        nullUser1.setRole(UserRole.APPLICANT);
+        nullUser2.setRole(UserRole.APPLICANT);
+        assertFalse(nullUser1.equals(nullUser2));
+    }
+    @Test
+    public void testHashCodeWithAndWithoutUsername() {
+        assertEquals("user1@anu.edu.au".hashCode(), user.hashCode());
+
+        User nullNameUser = new User();
+        assertEquals(0, nullNameUser.hashCode());
+    }
+    @Test
+    public void testSettersAndGetters() {
+        user.setUsername("tester@anu.edu.au");
+        user.setPassword("secure");
+        user.setRole(UserRole.APPROVER);
+        user.setAddress("Canberra");
+
+        assertEquals("tester@anu.edu.au", user.getUsername());
+        assertEquals("secure", user.getPassword());
+        assertEquals(UserRole.APPROVER, user.getRole());
+        assertEquals("Canberra", user.getAddress());
+
+        AVLTree tree = new AVLTree();
+        user.setCaseSeqs(tree);
+        assertEquals(tree, user.getCaseSeqs());
     }
 }

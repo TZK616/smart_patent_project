@@ -1,5 +1,27 @@
 package com.example.smartpatentapplication;
 
+/**
+ * LogInActivity is the login screen of the SmartPatentApplication.
+ *
+ * This activity allows users to log in using Firebase Authentication by entering their email and password.
+ * Upon successful login, it authenticates the user via a custom AuthenticationService and updates the shared UserSession.
+ *
+ * Special handling is applied for the approver account (e.g., comp6442@anu.edu.au),
+ * including the initialization of background tasks via PeriodicExecutor.
+ *
+ * Features:
+ * - Input validation for username and password fields
+ * - Firebase email/password authentication
+ * - Toast-based user feedback for login status
+ * - Session state management through a singleton UserSession
+ * - Redirection to MainActivity upon successful login
+ *
+ * @author: Jingwen Zhang
+ *
+ * line 96-101(if ("comp6442@anu.edu.au".equals(user.getUsername())){...})
+ * @author: Wenyu Dai
+ */
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
@@ -57,6 +79,11 @@ public class LogInActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String username=usernameEdit.getText().toString();
                 String password=passwordEdit.getText().toString();
+                if (username==null||username.trim().isEmpty() || password==null||password.trim().isEmpty()) {
+                    Toast.makeText(LogInActivity.this, "Username or password cannot be empty.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //use firebase authentication to log in
                 auth.signInWithEmailAndPassword(username, password)
                     .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                         @Override
@@ -69,12 +96,12 @@ public class LogInActivity extends AppCompatActivity {
                                         if (user!=null){
                                             Toast.makeText(LogInActivity.this, "Hello, "+user.getUsername()+"!", Toast.LENGTH_SHORT).show();
                                             userSession.login(user);
-                                            // --------- #
                                             if ("comp6442@anu.edu.au".equals(user.getUsername())) {
+                                                Log.d("UserPatentLog", "---comp---: " + user.getRole());
+                                                Toast.makeText(LogInActivity.this, "Welcome Approver", Toast.LENGTH_SHORT).show();
                                                 PeriodicExecutor executor = new PeriodicExecutor(getApplicationContext());
                                                 executor.start();
                                             }
-
 
                                             Intent intent=new Intent(LogInActivity.this, MainActivity.class);
                                             startActivity(intent);

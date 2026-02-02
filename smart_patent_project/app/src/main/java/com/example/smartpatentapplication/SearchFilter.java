@@ -1,5 +1,15 @@
 package com.example.smartpatentapplication;
 
+/**
+ * SearchFilter.java
+ *
+ * @Author: Zikang Tang (u7873868)
+ *
+ * This class defines a simple filter for patent search results,
+ * based on approval year. It supports setting a list of active years
+ * and checking whether a given patent matches the year constraint.
+ */
+
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;

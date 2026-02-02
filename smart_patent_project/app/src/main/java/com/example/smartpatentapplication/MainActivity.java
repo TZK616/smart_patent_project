@@ -1,5 +1,12 @@
 package com.example.smartpatentapplication;
 
+/**
+ * Main Activity
+ * Creates clickable icon behaviors and loads user data after login.
+ *
+ * @author Wenyu Dai, Hannah Hu, Tilun Meng, Zikang Tang, Jingwen Zhang
+ */
+
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -47,20 +54,6 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("MainActivity", "Starting...");
 
-        // Initialize the inverted index (with file size check)
-//        if (globalIndexTree == null) {
-//            File localIndex = new File(getFilesDir(), "invertedindexavltree.json");
-//
-//            if (localIndex.exists() && localIndex.length() > 10) {
-//                Log.d("MainActivity", "Loading index from local file: " + localIndex.getAbsolutePath());
-//                globalIndexTree = InvertedIndexLoader.loadFromFile(localIndex.getAbsolutePath());
-//            } else {
-//                Log.d("MainActivity", "Loading index from assets");
-//                globalIndexTree = InvertedIndexLoader.loadFromAssets(this);
-//                InvertedIndexSaver.saveToFile(globalIndexTree, localIndex.getAbsolutePath());
-//                Log.d("MainActivity", "Saved index to local file: " + localIndex.getAbsolutePath());
-//            }
-//        }
         Log.d("MainActivity", "Loading index from Firebase...");
         InvertedIndexFirebaseLoader.loadFromFirebase(tree->{
             globalIndexTree = tree;
@@ -82,7 +75,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
-        //Click to jump to the login interface
+        /**Click to jump to the login interface
+         * @author: Jingwen Zhang
+         */
         Button login=findViewById(R.id.btn_login);
         login.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -92,7 +87,9 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        //Click to jump to the login interface
+        /**Click to jump to the Ai Assistant interface
+         * @author: Jingwen Zhang
+         */
         CardView aiAssistant=findViewById(R.id.card_ai_assistant);
         aiAssistant.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -106,7 +103,7 @@ public class MainActivity extends AppCompatActivity {
         // Connect user profile details after clicking profile picture
         iconAfterLogin.setOnClickListener(v -> {
             Log.d("MainActivity", "Launching Applicant Profile...");
-            Intent intent = new Intent(MainActivity.this, ApplicantProfile.class);
+            Intent intent = new Intent(MainActivity.this, UserProfile.class);
             startActivity(intent);
         });
 
